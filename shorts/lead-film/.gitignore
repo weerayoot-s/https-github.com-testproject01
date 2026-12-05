@@ -1,0 +1,4 @@
+node_modules
+.venv
+renders/
+audio/narration_16k.raw
