@@ -1,0 +1,203 @@
+1
+00:00:00,244 --> 00:00:02,522
+Every GPS satellite above you
+
+2
+00:00:02,522 --> 00:00:04,189
+carries an atomic clock set
+
+3
+00:00:04,189 --> 00:00:05,726
+wrong on purpose.
+
+4
+00:00:05,726 --> 00:00:06,920
+Before launch...
+
+5
+00:00:06,920 --> 00:00:09,300
+engineers make it tick slow.
+
+6
+00:00:09,300 --> 00:00:09,957
+You see,
+
+7
+00:00:09,957 --> 00:00:11,272
+your phone finds you by
+
+8
+00:00:11,272 --> 00:00:12,161
+timing.
+
+9
+00:00:12,161 --> 00:00:13,503
+Each satellite calls out the
+
+10
+00:00:13,503 --> 00:00:14,244
+time,
+
+11
+00:00:14,244 --> 00:00:15,151
+and the signal takes a
+
+12
+00:00:15,151 --> 00:00:16,605
+moment to arrive.
+
+13
+00:00:16,605 --> 00:00:18,087
+Light travels about a foot
+
+14
+00:00:18,087 --> 00:00:19,920
+every billionth of a second.
+
+15
+00:00:19,920 --> 00:00:21,170
+So a clock off by
+
+16
+00:00:21,170 --> 00:00:22,466
+one millionth...
+
+17
+00:00:22,466 --> 00:00:23,772
+misses you by a thousand
+
+18
+00:00:23,772 --> 00:00:24,642
+feet.
+
+19
+00:00:24,642 --> 00:00:26,939
+Now it's 1977.
+
+20
+00:00:26,939 --> 00:00:28,087
+The first atomic clock in
+
+21
+00:00:28,087 --> 00:00:29,151
+orbit goes up,
+
+22
+00:00:29,151 --> 00:00:30,846
+carrying a correction nobody has
+
+23
+00:00:30,846 --> 00:00:31,976
+switched on.
+
+24
+00:00:31,976 --> 00:00:33,911
+Because Einstein predicted this clock
+
+25
+00:00:33,911 --> 00:00:34,781
+would drift.
+
+26
+00:00:34,781 --> 00:00:35,726
+And back then,
+
+27
+00:00:35,726 --> 00:00:37,448
+some still doubted him.
+
+28
+00:00:37,448 --> 00:00:39,050
+It's racing around the planet,
+
+29
+00:00:39,050 --> 00:00:40,503
+so it should tick slower.
+
+30
+00:00:40,503 --> 00:00:41,587
+But it's far from Earth's
+
+31
+00:00:41,587 --> 00:00:42,374
+gravity,
+
+32
+00:00:42,374 --> 00:00:43,272
+and up there,
+
+33
+00:00:43,272 --> 00:00:44,837
+time runs faster.
+
+34
+00:00:44,837 --> 00:00:46,605
+So for about three weeks,
+
+35
+00:00:46,605 --> 00:00:47,772
+they leave it off and
+
+36
+00:00:47,772 --> 00:00:48,494
+watch.
+
+37
+00:00:48,494 --> 00:00:49,800
+Gravity wins.
+
+38
+00:00:49,800 --> 00:00:51,355
+The clock runs fast...
+
+39
+00:00:51,355 --> 00:00:52,827
+just as predicted.
+
+40
+00:00:52,827 --> 00:00:54,568
+Thirty-eight millionths of a second
+
+41
+00:00:54,568 --> 00:00:55,318
+a day.
+
+42
+00:00:55,318 --> 00:00:57,179
+Miles of error by tomorrow.
+
+43
+00:00:57,179 --> 00:00:59,559
+So every GPS clock since
+
+44
+00:00:59,559 --> 00:01:01,383
+ticks slow on the ground...
+
+45
+00:01:01,383 --> 00:01:02,272
+to keep time in the
+
+46
+00:01:02,272 --> 00:01:03,253
+sky.
+
+47
+00:01:03,253 --> 00:01:04,476
+Next time your map finds
+
+48
+00:01:04,476 --> 00:01:05,985
+you on the first try...
+
+49
+00:01:05,985 --> 00:01:07,300
+that's Einstein,
+
+50
+00:01:07,300 --> 00:01:08,401
+checked by a clock,
+
+51
+00:01:08,401 --> 00:01:09,522
+in your pocket.
