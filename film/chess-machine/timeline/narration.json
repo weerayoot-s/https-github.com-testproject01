@@ -1,0 +1,319 @@
+{
+ "fps": 30,
+ "duration": 63.349,
+ "tempo": 1.1,
+ "lines": [
+  {
+   "line": 1,
+   "text": "In 1770, a wooden machine sat down at a chessboard and beat a human. For eighty years, nobody could prove how.",
+   "start": 0.25,
+   "end": 8.621,
+   "pauses": [
+    1.692,
+    4.195,
+    5.49,
+    7.01
+   ],
+   "phrases": [
+    {
+     "text": "In 1770,",
+     "start": 0.25,
+     "end": 1.692
+    },
+    {
+     "text": "a wooden machine",
+     "start": 1.692,
+     "end": 2.893
+    },
+    {
+     "text": "sat down at a chessboard",
+     "start": 2.893,
+     "end": 4.195
+    },
+    {
+     "text": "and beat a human.",
+     "start": 4.195,
+     "end": 5.49
+    },
+    {
+     "text": "For eighty years,",
+     "start": 5.49,
+     "end": 7.01
+    },
+    {
+     "text": "nobody could prove how.",
+     "start": 7.01,
+     "end": 8.621
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "text": "Its builder opened the cabinet, door by door. Inside: gears and brass, packed tight.",
+   "start": 8.871,
+   "end": 15.527,
+   "pauses": [
+    10.627,
+    12.017,
+    13.124,
+    14.623
+   ],
+   "phrases": [
+    {
+     "text": "Its builder opened the cabinet,",
+     "start": 8.871,
+     "end": 11.464
+    },
+    {
+     "text": "door by door.",
+     "start": 11.464,
+     "end": 12.017
+    },
+    {
+     "text": "Inside: gears and brass,",
+     "start": 12.017,
+     "end": 14.623
+    },
+    {
+     "text": "packed tight.",
+     "start": 14.623,
+     "end": 15.527
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "text": "Then the machine lifted its arm... and beat almost everyone who played it.",
+   "start": 15.777,
+   "end": 20.187,
+   "pauses": [
+    17.827,
+    18.893
+   ],
+   "phrases": [
+    {
+     "text": "Then the machine",
+     "start": 15.777,
+     "end": 16.83
+    },
+    {
+     "text": "lifted its arm...",
+     "start": 16.83,
+     "end": 17.827
+    },
+    {
+     "text": "and beat almost everyone",
+     "start": 17.827,
+     "end": 18.893
+    },
+    {
+     "text": "who played it.",
+     "start": 18.893,
+     "end": 20.187
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "text": "Some blamed magnets. Some swore a person was hiding inside. But every time they looked, they saw only machinery.",
+   "start": 20.437,
+   "end": 28.085,
+   "pauses": [
+    22.103,
+    24.881,
+    26.439
+   ],
+   "phrases": [
+    {
+     "text": "Some blamed magnets.",
+     "start": 20.437,
+     "end": 22.103
+    },
+    {
+     "text": "Some swore a person",
+     "start": 22.103,
+     "end": 23.232
+    },
+    {
+     "text": "was hiding inside.",
+     "start": 23.232,
+     "end": 24.881
+    },
+    {
+     "text": "But every time they looked,",
+     "start": 24.881,
+     "end": 26.439
+    },
+    {
+     "text": "they saw only machinery.",
+     "start": 26.439,
+     "end": 28.085
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "text": "It toured for decades, all the way to America. The trick held.",
+   "start": 28.335,
+   "end": 32.669,
+   "pauses": [
+    29.943,
+    31.609
+   ],
+   "phrases": [
+    {
+     "text": "It toured for decades,",
+     "start": 28.335,
+     "end": 29.943
+    },
+    {
+     "text": "all the way to America.",
+     "start": 29.943,
+     "end": 31.609
+    },
+    {
+     "text": "The trick held.",
+     "start": 31.609,
+     "end": 32.669
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "text": "Here's the secret. Most of that clockwork... was stage dressing.",
+   "start": 32.919,
+   "end": 37.241,
+   "pauses": [
+    34.113,
+    35.889
+   ],
+   "phrases": [
+    {
+     "text": "Here's the secret.",
+     "start": 32.919,
+     "end": 34.113
+    },
+    {
+     "text": "Most of that clockwork...",
+     "start": 34.113,
+     "end": 35.889
+    },
+    {
+     "text": "was stage dressing.",
+     "start": 35.889,
+     "end": 37.241
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "text": "A chess master sat hidden inside, sliding out of sight as each door opened. Magnets showed him the moves. Levers moved the arm.",
+   "start": 37.491,
+   "end": 46.664,
+   "pauses": [
+    39.769,
+    42.679,
+    44.857
+   ],
+   "phrases": [
+    {
+     "text": "A chess master sat hidden inside,",
+     "start": 37.491,
+     "end": 39.769
+    },
+    {
+     "text": "sliding out of sight",
+     "start": 39.769,
+     "end": 41.499
+    },
+    {
+     "text": "as each door opened.",
+     "start": 41.499,
+     "end": 42.679
+    },
+    {
+     "text": "Magnets showed him the moves.",
+     "start": 42.679,
+     "end": 44.857
+    },
+    {
+     "text": "Levers moved the arm.",
+     "start": 44.857,
+     "end": 46.664
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "text": "In 1854, a fire destroyed the machine. Only then did the people who knew finally explain it.",
+   "start": 46.914,
+   "end": 53.99,
+   "pauses": [
+    48.365,
+    50.536,
+    52.726
+   ],
+   "phrases": [
+    {
+     "text": "In 1854,",
+     "start": 46.914,
+     "end": 48.365
+    },
+    {
+     "text": "a fire destroyed the machine.",
+     "start": 48.365,
+     "end": 50.536
+    },
+    {
+     "text": "Only then did the people who knew",
+     "start": 50.536,
+     "end": 52.726
+    },
+    {
+     "text": "finally explain it.",
+     "start": 52.726,
+     "end": 53.99
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "text": "So next time a machine seems impossibly smart... ask: is it thinking, or is someone sitting in the box?",
+   "start": 54.24,
+   "end": 61.849,
+   "pauses": [
+    54.73,
+    57.752,
+    58.592,
+    59.953
+   ],
+   "phrases": [
+    {
+     "text": "So next time a machine",
+     "start": 54.24,
+     "end": 56.003
+    },
+    {
+     "text": "seems impossibly smart...",
+     "start": 56.003,
+     "end": 57.752
+    },
+    {
+     "text": "ask: is it thinking,",
+     "start": 57.752,
+     "end": 59.286
+    },
+    {
+     "text": "or is someone",
+     "start": 59.286,
+     "end": 59.953
+    },
+    {
+     "text": "sitting in the box?",
+     "start": 59.953,
+     "end": 61.849
+    }
+   ]
+  }
+ ]
+}

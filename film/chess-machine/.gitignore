@@ -1,0 +1,4 @@
+node_modules
+renders/*/frames
+audio/*/trim*.wav
+audio/*/tempo*.wav
