@@ -1,0 +1,5 @@
+00:00.265  blend            | Read blend: "/home/user/https-github.com-testproject01/shorts/pigeons/scenes/pigeons.blend"
+00:12.250  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00001.png'
+frame 1 t=0.00s 11.9s
+00:23.745  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00002.png'
+frame 2 t=0.03s 11.5s

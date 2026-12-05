@@ -1,0 +1,1457 @@
+{
+ "audio": "audio/narration_arthur_v2.mp3",
+ "duration": 76.225,
+ "syllables_per_second": 4.01,
+ "lines": [
+  {
+   "line": 1,
+   "text": "A pigeon spins in circles. Two turns, sometimes three. It's sure the dance brings food. It doesn't.",
+   "start": 0.0,
+   "end": 8.21
+  },
+  {
+   "line": 2,
+   "text": "It's 1948. The psychologist B. F. Skinner puts hungry pigeons, one at a time, into a small box.",
+   "start": 8.433,
+   "end": 16.862
+  },
+  {
+   "line": 3,
+   "text": "Inside, a feeder on a timer drops food every fifteen seconds... whatever the bird is doing.",
+   "start": 17.093,
+   "end": 23.771
+  },
+  {
+   "line": 4,
+   "text": "No trick to learn. No button to peck. So nothing special should happen. Surely.",
+   "start": 24.015,
+   "end": 29.999
+  },
+  {
+   "line": 5,
+   "text": "But six of the eight birds invent a ritual. One spins anticlockwise. Another pokes its head into a corner.",
+   "start": 30.289,
+   "end": 38.618
+  },
+  {
+   "line": 6,
+   "text": "Here's how. Food happens to arrive just as the bird is turning. So it turns a little more.",
+   "start": 38.897,
+   "end": 45.593
+  },
+  {
+   "line": 7,
+   "text": "Fifteen seconds later... food again. It's still turning. To a pigeon, that's proof.",
+   "start": 45.867,
+   "end": 52.492
+  },
+  {
+   "line": 8,
+   "text": "Each lucky accident makes the move more likely, until it's dancing for a timer that never cared.",
+   "start": 52.738,
+   "end": 58.945
+  },
+  {
+   "line": 9,
+   "text": "Later scientists argued about exactly why. But Skinner saw something human in that dance.",
+   "start": 59.248,
+   "end": 66.337
+  },
+  {
+   "line": 10,
+   "text": "A bowler twisting after the ball has gone. Your lucky socks. Next time something works, ask: was it me... or the timer?",
+   "start": 66.573,
+   "end": 76.225
+  }
+ ],
+ "phrases": [
+  {
+   "line": 1,
+   "text": "A pigeon spins in circles.",
+   "start": 0.0,
+   "end": 2.213,
+   "timing": "measured"
+  },
+  {
+   "line": 1,
+   "text": "Two turns, sometimes three.",
+   "start": 2.589,
+   "end": 4.603,
+   "timing": "measured"
+  },
+  {
+   "line": 1,
+   "text": "It's sure the dance brings food.",
+   "start": 5.238,
+   "end": 7.196,
+   "timing": "measured"
+  },
+  {
+   "line": 1,
+   "text": "It doesn't.",
+   "start": 7.617,
+   "end": 8.21,
+   "timing": "measured"
+  },
+  {
+   "line": 2,
+   "text": "It's 1948.",
+   "start": 8.433,
+   "end": 9.859,
+   "timing": "measured"
+  },
+  {
+   "line": 2,
+   "text": "The psychologist B. F. Skinner puts hungry pigeons, one at a time, into a small box.",
+   "start": 10.407,
+   "end": 16.862,
+   "timing": "measured"
+  },
+  {
+   "line": 3,
+   "text": "Inside, a feeder on a timer drops food every fifteen seconds...",
+   "start": 17.093,
+   "end": 21.975,
+   "timing": "measured"
+  },
+  {
+   "line": 3,
+   "text": "whatever the bird is doing.",
+   "start": 22.488,
+   "end": 23.771,
+   "timing": "measured"
+  },
+  {
+   "line": 4,
+   "text": "No trick to learn.",
+   "start": 24.015,
+   "end": 25.238,
+   "timing": "measured"
+  },
+  {
+   "line": 4,
+   "text": "No button to peck.",
+   "start": 25.547,
+   "end": 26.754,
+   "timing": "measured"
+  },
+  {
+   "line": 4,
+   "text": "So nothing special should happen.",
+   "start": 27.187,
+   "end": 29.087,
+   "timing": "measured"
+  },
+  {
+   "line": 4,
+   "text": "Surely.",
+   "start": 29.456,
+   "end": 29.999,
+   "timing": "measured"
+  },
+  {
+   "line": 5,
+   "text": "But six of the eight birds invent a ritual.",
+   "start": 30.289,
+   "end": 33.174,
+   "timing": "measured"
+  },
+  {
+   "line": 5,
+   "text": "One spins anticlockwise.",
+   "start": 33.786,
+   "end": 35.909,
+   "timing": "measured"
+  },
+  {
+   "line": 5,
+   "text": "Another pokes its head into a corner.",
+   "start": 36.435,
+   "end": 38.618,
+   "timing": "measured"
+  },
+  {
+   "line": 6,
+   "text": "Here's how.",
+   "start": 38.897,
+   "end": 39.518,
+   "timing": "measured"
+  },
+  {
+   "line": 6,
+   "text": "Food happens to arrive just as the bird is turning.",
+   "start": 40.093,
+   "end": 43.401,
+   "timing": "measured"
+  },
+  {
+   "line": 6,
+   "text": "So it turns a little more.",
+   "start": 43.923,
+   "end": 45.593,
+   "timing": "measured"
+  },
+  {
+   "line": 7,
+   "text": "Fifteen seconds later...",
+   "start": 45.867,
+   "end": 47.296,
+   "timing": "measured"
+  },
+  {
+   "line": 7,
+   "text": "food again.",
+   "start": 47.694,
+   "end": 48.523,
+   "timing": "measured"
+  },
+  {
+   "line": 7,
+   "text": "It's still turning.",
+   "start": 48.993,
+   "end": 50.178,
+   "timing": "measured"
+  },
+  {
+   "line": 7,
+   "text": "To a pigeon, that's proof.",
+   "start": 50.776,
+   "end": 52.492,
+   "timing": "measured"
+  },
+  {
+   "line": 8,
+   "text": "Each lucky accident makes the move more likely, until it's dancing for a timer that never cared.",
+   "start": 52.738,
+   "end": 58.945,
+   "timing": "measured"
+  },
+  {
+   "line": 9,
+   "text": "Later scientists argued about exactly why.",
+   "start": 59.248,
+   "end": 62.686,
+   "timing": "measured"
+  },
+  {
+   "line": 9,
+   "text": "But Skinner saw something human in that dance.",
+   "start": 63.373,
+   "end": 66.337,
+   "timing": "measured"
+  },
+  {
+   "line": 10,
+   "text": "A bowler twisting after the ball has gone.",
+   "start": 66.573,
+   "end": 69.225,
+   "timing": "measured"
+  },
+  {
+   "line": 10,
+   "text": "Your lucky socks.",
+   "start": 69.71,
+   "end": 71.069,
+   "timing": "measured"
+  },
+  {
+   "line": 10,
+   "text": "Next time something works, ask:",
+   "start": 71.581,
+   "end": 73.541,
+   "timing": "measured"
+  },
+  {
+   "line": 10,
+   "text": "was it me...",
+   "start": 74.076,
+   "end": 74.874,
+   "timing": "measured"
+  },
+  {
+   "line": 10,
+   "text": "or the timer?",
+   "start": 75.309,
+   "end": 76.225,
+   "timing": "measured"
+  }
+ ],
+ "words": [
+  {
+   "word": "A",
+   "line": 1,
+   "start": 0.0,
+   "end": 0.316,
+   "timing": "interpolated"
+  },
+  {
+   "word": "pigeon",
+   "line": 1,
+   "start": 0.316,
+   "end": 0.949,
+   "timing": "interpolated"
+  },
+  {
+   "word": "spins",
+   "line": 1,
+   "start": 0.949,
+   "end": 1.265,
+   "timing": "interpolated"
+  },
+  {
+   "word": "in",
+   "line": 1,
+   "start": 1.265,
+   "end": 1.581,
+   "timing": "interpolated"
+  },
+  {
+   "word": "circles.",
+   "line": 1,
+   "start": 1.581,
+   "end": 2.213,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Two",
+   "line": 1,
+   "start": 2.589,
+   "end": 2.844,
+   "timing": "interpolated"
+  },
+  {
+   "word": "turns,",
+   "line": 1,
+   "start": 2.844,
+   "end": 3.099,
+   "timing": "interpolated"
+  },
+  {
+   "word": "sometimes",
+   "line": 1,
+   "start": 3.099,
+   "end": 4.348,
+   "timing": "interpolated"
+  },
+  {
+   "word": "three.",
+   "line": 1,
+   "start": 4.348,
+   "end": 4.603,
+   "timing": "interpolated"
+  },
+  {
+   "word": "It's",
+   "line": 1,
+   "start": 5.238,
+   "end": 5.564,
+   "timing": "interpolated"
+  },
+  {
+   "word": "sure",
+   "line": 1,
+   "start": 5.564,
+   "end": 5.891,
+   "timing": "interpolated"
+  },
+  {
+   "word": "the",
+   "line": 1,
+   "start": 5.891,
+   "end": 6.217,
+   "timing": "interpolated"
+  },
+  {
+   "word": "dance",
+   "line": 1,
+   "start": 6.217,
+   "end": 6.544,
+   "timing": "interpolated"
+  },
+  {
+   "word": "brings",
+   "line": 1,
+   "start": 6.544,
+   "end": 6.87,
+   "timing": "interpolated"
+  },
+  {
+   "word": "food.",
+   "line": 1,
+   "start": 6.87,
+   "end": 7.196,
+   "timing": "interpolated"
+  },
+  {
+   "word": "It",
+   "line": 1,
+   "start": 7.617,
+   "end": 7.913,
+   "timing": "interpolated"
+  },
+  {
+   "word": "doesn't.",
+   "line": 1,
+   "start": 7.913,
+   "end": 8.21,
+   "timing": "interpolated"
+  },
+  {
+   "word": "It's",
+   "line": 2,
+   "start": 8.433,
+   "end": 8.671,
+   "timing": "interpolated"
+  },
+  {
+   "word": "1948.",
+   "line": 2,
+   "start": 8.671,
+   "end": 9.859,
+   "timing": "interpolated"
+  },
+  {
+   "word": "The",
+   "line": 2,
+   "start": 10.407,
+   "end": 10.648,
+   "timing": "interpolated"
+  },
+  {
+   "word": "psychologist",
+   "line": 2,
+   "start": 10.648,
+   "end": 11.608,
+   "timing": "interpolated"
+  },
+  {
+   "word": "B.",
+   "line": 2,
+   "start": 11.608,
+   "end": 12.088,
+   "timing": "interpolated"
+  },
+  {
+   "word": "F.",
+   "line": 2,
+   "start": 12.088,
+   "end": 12.8,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Skinner",
+   "line": 2,
+   "start": 12.8,
+   "end": 13.281,
+   "timing": "interpolated"
+  },
+  {
+   "word": "puts",
+   "line": 2,
+   "start": 13.281,
+   "end": 13.521,
+   "timing": "interpolated"
+  },
+  {
+   "word": "hungry",
+   "line": 2,
+   "start": 13.521,
+   "end": 14.001,
+   "timing": "interpolated"
+  },
+  {
+   "word": "pigeons,",
+   "line": 2,
+   "start": 14.001,
+   "end": 14.701,
+   "timing": "interpolated"
+  },
+  {
+   "word": "one",
+   "line": 2,
+   "start": 14.701,
+   "end": 14.941,
+   "timing": "interpolated"
+  },
+  {
+   "word": "at",
+   "line": 2,
+   "start": 14.941,
+   "end": 15.181,
+   "timing": "interpolated"
+  },
+  {
+   "word": "a",
+   "line": 2,
+   "start": 15.181,
+   "end": 15.422,
+   "timing": "interpolated"
+  },
+  {
+   "word": "time,",
+   "line": 2,
+   "start": 15.422,
+   "end": 15.662,
+   "timing": "interpolated"
+  },
+  {
+   "word": "into",
+   "line": 2,
+   "start": 15.662,
+   "end": 16.142,
+   "timing": "interpolated"
+  },
+  {
+   "word": "a",
+   "line": 2,
+   "start": 16.142,
+   "end": 16.382,
+   "timing": "interpolated"
+  },
+  {
+   "word": "small",
+   "line": 2,
+   "start": 16.382,
+   "end": 16.622,
+   "timing": "interpolated"
+  },
+  {
+   "word": "box.",
+   "line": 2,
+   "start": 16.622,
+   "end": 16.862,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Inside,",
+   "line": 3,
+   "start": 17.093,
+   "end": 17.601,
+   "timing": "interpolated"
+  },
+  {
+   "word": "a",
+   "line": 3,
+   "start": 17.601,
+   "end": 18.169,
+   "timing": "interpolated"
+  },
+  {
+   "word": "feeder",
+   "line": 3,
+   "start": 18.169,
+   "end": 18.676,
+   "timing": "interpolated"
+  },
+  {
+   "word": "on",
+   "line": 3,
+   "start": 18.676,
+   "end": 18.93,
+   "timing": "interpolated"
+  },
+  {
+   "word": "a",
+   "line": 3,
+   "start": 18.93,
+   "end": 19.184,
+   "timing": "interpolated"
+  },
+  {
+   "word": "timer",
+   "line": 3,
+   "start": 19.184,
+   "end": 19.691,
+   "timing": "interpolated"
+  },
+  {
+   "word": "drops",
+   "line": 3,
+   "start": 19.691,
+   "end": 19.945,
+   "timing": "interpolated"
+  },
+  {
+   "word": "food",
+   "line": 3,
+   "start": 19.945,
+   "end": 20.199,
+   "timing": "interpolated"
+  },
+  {
+   "word": "every",
+   "line": 3,
+   "start": 20.199,
+   "end": 20.96,
+   "timing": "interpolated"
+  },
+  {
+   "word": "fifteen",
+   "line": 3,
+   "start": 20.96,
+   "end": 21.467,
+   "timing": "interpolated"
+  },
+  {
+   "word": "seconds...",
+   "line": 3,
+   "start": 21.467,
+   "end": 21.975,
+   "timing": "interpolated"
+  },
+  {
+   "word": "whatever",
+   "line": 3,
+   "start": 22.488,
+   "end": 23.038,
+   "timing": "interpolated"
+  },
+  {
+   "word": "the",
+   "line": 3,
+   "start": 23.038,
+   "end": 23.221,
+   "timing": "interpolated"
+  },
+  {
+   "word": "bird",
+   "line": 3,
+   "start": 23.221,
+   "end": 23.404,
+   "timing": "interpolated"
+  },
+  {
+   "word": "is",
+   "line": 3,
+   "start": 23.404,
+   "end": 23.588,
+   "timing": "interpolated"
+  },
+  {
+   "word": "doing.",
+   "line": 3,
+   "start": 23.588,
+   "end": 23.771,
+   "timing": "interpolated"
+  },
+  {
+   "word": "No",
+   "line": 4,
+   "start": 24.015,
+   "end": 24.32,
+   "timing": "interpolated"
+  },
+  {
+   "word": "trick",
+   "line": 4,
+   "start": 24.32,
+   "end": 24.626,
+   "timing": "interpolated"
+  },
+  {
+   "word": "to",
+   "line": 4,
+   "start": 24.626,
+   "end": 24.932,
+   "timing": "interpolated"
+  },
+  {
+   "word": "learn.",
+   "line": 4,
+   "start": 24.932,
+   "end": 25.238,
+   "timing": "interpolated"
+  },
+  {
+   "word": "No",
+   "line": 4,
+   "start": 25.547,
+   "end": 25.788,
+   "timing": "interpolated"
+  },
+  {
+   "word": "button",
+   "line": 4,
+   "start": 25.788,
+   "end": 26.271,
+   "timing": "interpolated"
+  },
+  {
+   "word": "to",
+   "line": 4,
+   "start": 26.271,
+   "end": 26.512,
+   "timing": "interpolated"
+  },
+  {
+   "word": "peck.",
+   "line": 4,
+   "start": 26.512,
+   "end": 26.754,
+   "timing": "interpolated"
+  },
+  {
+   "word": "So",
+   "line": 4,
+   "start": 27.187,
+   "end": 27.424,
+   "timing": "interpolated"
+  },
+  {
+   "word": "nothing",
+   "line": 4,
+   "start": 27.424,
+   "end": 27.899,
+   "timing": "interpolated"
+  },
+  {
+   "word": "special",
+   "line": 4,
+   "start": 27.899,
+   "end": 28.374,
+   "timing": "interpolated"
+  },
+  {
+   "word": "should",
+   "line": 4,
+   "start": 28.374,
+   "end": 28.612,
+   "timing": "interpolated"
+  },
+  {
+   "word": "happen.",
+   "line": 4,
+   "start": 28.612,
+   "end": 29.087,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Surely.",
+   "line": 4,
+   "start": 29.456,
+   "end": 29.999,
+   "timing": "interpolated"
+  },
+  {
+   "word": "But",
+   "line": 5,
+   "start": 30.289,
+   "end": 30.552,
+   "timing": "interpolated"
+  },
+  {
+   "word": "six",
+   "line": 5,
+   "start": 30.552,
+   "end": 30.814,
+   "timing": "interpolated"
+  },
+  {
+   "word": "of",
+   "line": 5,
+   "start": 30.814,
+   "end": 31.076,
+   "timing": "interpolated"
+  },
+  {
+   "word": "the",
+   "line": 5,
+   "start": 31.076,
+   "end": 31.338,
+   "timing": "interpolated"
+  },
+  {
+   "word": "eight",
+   "line": 5,
+   "start": 31.338,
+   "end": 31.601,
+   "timing": "interpolated"
+  },
+  {
+   "word": "birds",
+   "line": 5,
+   "start": 31.601,
+   "end": 31.863,
+   "timing": "interpolated"
+  },
+  {
+   "word": "invent",
+   "line": 5,
+   "start": 31.863,
+   "end": 32.388,
+   "timing": "interpolated"
+  },
+  {
+   "word": "a",
+   "line": 5,
+   "start": 32.388,
+   "end": 32.65,
+   "timing": "interpolated"
+  },
+  {
+   "word": "ritual.",
+   "line": 5,
+   "start": 32.65,
+   "end": 33.174,
+   "timing": "interpolated"
+  },
+  {
+   "word": "One",
+   "line": 5,
+   "start": 33.786,
+   "end": 34.14,
+   "timing": "interpolated"
+  },
+  {
+   "word": "spins",
+   "line": 5,
+   "start": 34.14,
+   "end": 34.493,
+   "timing": "interpolated"
+  },
+  {
+   "word": "anticlockwise.",
+   "line": 5,
+   "start": 34.493,
+   "end": 35.909,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Another",
+   "line": 5,
+   "start": 36.435,
+   "end": 36.981,
+   "timing": "interpolated"
+  },
+  {
+   "word": "pokes",
+   "line": 5,
+   "start": 36.981,
+   "end": 37.345,
+   "timing": "interpolated"
+  },
+  {
+   "word": "its",
+   "line": 5,
+   "start": 37.345,
+   "end": 37.527,
+   "timing": "interpolated"
+  },
+  {
+   "word": "head",
+   "line": 5,
+   "start": 37.527,
+   "end": 37.709,
+   "timing": "interpolated"
+  },
+  {
+   "word": "into",
+   "line": 5,
+   "start": 37.709,
+   "end": 38.073,
+   "timing": "interpolated"
+  },
+  {
+   "word": "a",
+   "line": 5,
+   "start": 38.073,
+   "end": 38.255,
+   "timing": "interpolated"
+  },
+  {
+   "word": "corner.",
+   "line": 5,
+   "start": 38.255,
+   "end": 38.618,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Here's",
+   "line": 6,
+   "start": 38.897,
+   "end": 39.311,
+   "timing": "interpolated"
+  },
+  {
+   "word": "how.",
+   "line": 6,
+   "start": 39.311,
+   "end": 39.518,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Food",
+   "line": 6,
+   "start": 40.093,
+   "end": 40.347,
+   "timing": "interpolated"
+  },
+  {
+   "word": "happens",
+   "line": 6,
+   "start": 40.347,
+   "end": 40.856,
+   "timing": "interpolated"
+  },
+  {
+   "word": "to",
+   "line": 6,
+   "start": 40.856,
+   "end": 41.111,
+   "timing": "interpolated"
+  },
+  {
+   "word": "arrive",
+   "line": 6,
+   "start": 41.111,
+   "end": 41.62,
+   "timing": "interpolated"
+  },
+  {
+   "word": "just",
+   "line": 6,
+   "start": 41.62,
+   "end": 41.874,
+   "timing": "interpolated"
+  },
+  {
+   "word": "as",
+   "line": 6,
+   "start": 41.874,
+   "end": 42.128,
+   "timing": "interpolated"
+  },
+  {
+   "word": "the",
+   "line": 6,
+   "start": 42.128,
+   "end": 42.383,
+   "timing": "interpolated"
+  },
+  {
+   "word": "bird",
+   "line": 6,
+   "start": 42.383,
+   "end": 42.637,
+   "timing": "interpolated"
+  },
+  {
+   "word": "is",
+   "line": 6,
+   "start": 42.637,
+   "end": 42.892,
+   "timing": "interpolated"
+  },
+  {
+   "word": "turning.",
+   "line": 6,
+   "start": 42.892,
+   "end": 43.401,
+   "timing": "interpolated"
+  },
+  {
+   "word": "So",
+   "line": 6,
+   "start": 43.923,
+   "end": 44.162,
+   "timing": "interpolated"
+  },
+  {
+   "word": "it",
+   "line": 6,
+   "start": 44.162,
+   "end": 44.401,
+   "timing": "interpolated"
+  },
+  {
+   "word": "turns",
+   "line": 6,
+   "start": 44.401,
+   "end": 44.639,
+   "timing": "interpolated"
+  },
+  {
+   "word": "a",
+   "line": 6,
+   "start": 44.639,
+   "end": 44.878,
+   "timing": "interpolated"
+  },
+  {
+   "word": "little",
+   "line": 6,
+   "start": 44.878,
+   "end": 45.355,
+   "timing": "interpolated"
+  },
+  {
+   "word": "more.",
+   "line": 6,
+   "start": 45.355,
+   "end": 45.593,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Fifteen",
+   "line": 7,
+   "start": 45.867,
+   "end": 46.344,
+   "timing": "interpolated"
+  },
+  {
+   "word": "seconds",
+   "line": 7,
+   "start": 46.344,
+   "end": 46.82,
+   "timing": "interpolated"
+  },
+  {
+   "word": "later...",
+   "line": 7,
+   "start": 46.82,
+   "end": 47.296,
+   "timing": "interpolated"
+  },
+  {
+   "word": "food",
+   "line": 7,
+   "start": 47.694,
+   "end": 47.971,
+   "timing": "interpolated"
+  },
+  {
+   "word": "again.",
+   "line": 7,
+   "start": 47.971,
+   "end": 48.523,
+   "timing": "interpolated"
+  },
+  {
+   "word": "It's",
+   "line": 7,
+   "start": 48.993,
+   "end": 49.289,
+   "timing": "interpolated"
+  },
+  {
+   "word": "still",
+   "line": 7,
+   "start": 49.289,
+   "end": 49.586,
+   "timing": "interpolated"
+  },
+  {
+   "word": "turning.",
+   "line": 7,
+   "start": 49.586,
+   "end": 50.178,
+   "timing": "interpolated"
+  },
+  {
+   "word": "To",
+   "line": 7,
+   "start": 50.776,
+   "end": 51.031,
+   "timing": "interpolated"
+  },
+  {
+   "word": "a",
+   "line": 7,
+   "start": 51.031,
+   "end": 51.285,
+   "timing": "interpolated"
+  },
+  {
+   "word": "pigeon,",
+   "line": 7,
+   "start": 51.285,
+   "end": 51.984,
+   "timing": "interpolated"
+  },
+  {
+   "word": "that's",
+   "line": 7,
+   "start": 51.984,
+   "end": 52.238,
+   "timing": "interpolated"
+  },
+  {
+   "word": "proof.",
+   "line": 7,
+   "start": 52.238,
+   "end": 52.492,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Each",
+   "line": 8,
+   "start": 52.738,
+   "end": 52.947,
+   "timing": "interpolated"
+  },
+  {
+   "word": "lucky",
+   "line": 8,
+   "start": 52.947,
+   "end": 53.365,
+   "timing": "interpolated"
+  },
+  {
+   "word": "accident",
+   "line": 8,
+   "start": 53.365,
+   "end": 53.991,
+   "timing": "interpolated"
+  },
+  {
+   "word": "makes",
+   "line": 8,
+   "start": 53.991,
+   "end": 54.409,
+   "timing": "interpolated"
+  },
+  {
+   "word": "the",
+   "line": 8,
+   "start": 54.409,
+   "end": 54.618,
+   "timing": "interpolated"
+  },
+  {
+   "word": "move",
+   "line": 8,
+   "start": 54.618,
+   "end": 54.827,
+   "timing": "interpolated"
+  },
+  {
+   "word": "more",
+   "line": 8,
+   "start": 54.827,
+   "end": 55.036,
+   "timing": "interpolated"
+  },
+  {
+   "word": "likely,",
+   "line": 8,
+   "start": 55.036,
+   "end": 55.662,
+   "timing": "interpolated"
+  },
+  {
+   "word": "until",
+   "line": 8,
+   "start": 55.662,
+   "end": 56.439,
+   "timing": "interpolated"
+  },
+  {
+   "word": "it's",
+   "line": 8,
+   "start": 56.439,
+   "end": 56.648,
+   "timing": "interpolated"
+  },
+  {
+   "word": "dancing",
+   "line": 8,
+   "start": 56.648,
+   "end": 57.065,
+   "timing": "interpolated"
+  },
+  {
+   "word": "for",
+   "line": 8,
+   "start": 57.065,
+   "end": 57.274,
+   "timing": "interpolated"
+  },
+  {
+   "word": "a",
+   "line": 8,
+   "start": 57.274,
+   "end": 57.483,
+   "timing": "interpolated"
+  },
+  {
+   "word": "timer",
+   "line": 8,
+   "start": 57.483,
+   "end": 57.901,
+   "timing": "interpolated"
+  },
+  {
+   "word": "that",
+   "line": 8,
+   "start": 57.901,
+   "end": 58.11,
+   "timing": "interpolated"
+  },
+  {
+   "word": "never",
+   "line": 8,
+   "start": 58.11,
+   "end": 58.528,
+   "timing": "interpolated"
+  },
+  {
+   "word": "cared.",
+   "line": 8,
+   "start": 58.528,
+   "end": 58.945,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Later",
+   "line": 9,
+   "start": 59.248,
+   "end": 59.821,
+   "timing": "interpolated"
+  },
+  {
+   "word": "scientists",
+   "line": 9,
+   "start": 59.821,
+   "end": 60.394,
+   "timing": "interpolated"
+  },
+  {
+   "word": "argued",
+   "line": 9,
+   "start": 60.394,
+   "end": 60.967,
+   "timing": "interpolated"
+  },
+  {
+   "word": "about",
+   "line": 9,
+   "start": 60.967,
+   "end": 61.54,
+   "timing": "interpolated"
+  },
+  {
+   "word": "exactly",
+   "line": 9,
+   "start": 61.54,
+   "end": 62.4,
+   "timing": "interpolated"
+  },
+  {
+   "word": "why.",
+   "line": 9,
+   "start": 62.4,
+   "end": 62.686,
+   "timing": "interpolated"
+  },
+  {
+   "word": "But",
+   "line": 9,
+   "start": 63.373,
+   "end": 63.62,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Skinner",
+   "line": 9,
+   "start": 63.62,
+   "end": 64.114,
+   "timing": "interpolated"
+  },
+  {
+   "word": "saw",
+   "line": 9,
+   "start": 64.114,
+   "end": 64.361,
+   "timing": "interpolated"
+  },
+  {
+   "word": "something",
+   "line": 9,
+   "start": 64.361,
+   "end": 65.102,
+   "timing": "interpolated"
+  },
+  {
+   "word": "human",
+   "line": 9,
+   "start": 65.102,
+   "end": 65.596,
+   "timing": "interpolated"
+  },
+  {
+   "word": "in",
+   "line": 9,
+   "start": 65.596,
+   "end": 65.843,
+   "timing": "interpolated"
+  },
+  {
+   "word": "that",
+   "line": 9,
+   "start": 65.843,
+   "end": 66.09,
+   "timing": "interpolated"
+  },
+  {
+   "word": "dance.",
+   "line": 9,
+   "start": 66.09,
+   "end": 66.337,
+   "timing": "interpolated"
+  },
+  {
+   "word": "A",
+   "line": 10,
+   "start": 66.573,
+   "end": 66.814,
+   "timing": "interpolated"
+  },
+  {
+   "word": "bowler",
+   "line": 10,
+   "start": 66.814,
+   "end": 67.296,
+   "timing": "interpolated"
+  },
+  {
+   "word": "twisting",
+   "line": 10,
+   "start": 67.296,
+   "end": 67.778,
+   "timing": "interpolated"
+  },
+  {
+   "word": "after",
+   "line": 10,
+   "start": 67.778,
+   "end": 68.26,
+   "timing": "interpolated"
+  },
+  {
+   "word": "the",
+   "line": 10,
+   "start": 68.26,
+   "end": 68.501,
+   "timing": "interpolated"
+  },
+  {
+   "word": "ball",
+   "line": 10,
+   "start": 68.501,
+   "end": 68.742,
+   "timing": "interpolated"
+  },
+  {
+   "word": "has",
+   "line": 10,
+   "start": 68.742,
+   "end": 68.983,
+   "timing": "interpolated"
+  },
+  {
+   "word": "gone.",
+   "line": 10,
+   "start": 68.983,
+   "end": 69.225,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Your",
+   "line": 10,
+   "start": 69.71,
+   "end": 70.05,
+   "timing": "interpolated"
+  },
+  {
+   "word": "lucky",
+   "line": 10,
+   "start": 70.05,
+   "end": 70.729,
+   "timing": "interpolated"
+  },
+  {
+   "word": "socks.",
+   "line": 10,
+   "start": 70.729,
+   "end": 71.069,
+   "timing": "interpolated"
+  },
+  {
+   "word": "Next",
+   "line": 10,
+   "start": 71.581,
+   "end": 71.861,
+   "timing": "interpolated"
+  },
+  {
+   "word": "time",
+   "line": 10,
+   "start": 71.861,
+   "end": 72.141,
+   "timing": "interpolated"
+  },
+  {
+   "word": "something",
+   "line": 10,
+   "start": 72.141,
+   "end": 72.981,
+   "timing": "interpolated"
+  },
+  {
+   "word": "works,",
+   "line": 10,
+   "start": 72.981,
+   "end": 73.261,
+   "timing": "interpolated"
+  },
+  {
+   "word": "ask:",
+   "line": 10,
+   "start": 73.261,
+   "end": 73.541,
+   "timing": "interpolated"
+  },
+  {
+   "word": "was",
+   "line": 10,
+   "start": 74.076,
+   "end": 74.342,
+   "timing": "interpolated"
+  },
+  {
+   "word": "it",
+   "line": 10,
+   "start": 74.342,
+   "end": 74.608,
+   "timing": "interpolated"
+  },
+  {
+   "word": "me...",
+   "line": 10,
+   "start": 74.608,
+   "end": 74.874,
+   "timing": "interpolated"
+  },
+  {
+   "word": "or",
+   "line": 10,
+   "start": 75.309,
+   "end": 75.538,
+   "timing": "interpolated"
+  },
+  {
+   "word": "the",
+   "line": 10,
+   "start": 75.538,
+   "end": 75.767,
+   "timing": "interpolated"
+  },
+  {
+   "word": "timer?",
+   "line": 10,
+   "start": 75.767,
+   "end": 76.225,
+   "timing": "interpolated"
+  }
+ ]
+}

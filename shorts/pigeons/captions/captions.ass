@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,48,&H00FFFFFF,&H0040D8FF,&H00201A14,&H90000000,1,0,0,0,100,100,0,0,1,4,0,2,80,80,420,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:01.56,Default,,0,0,0,,{\k26}A {\k30}pigeon {\k52}spins
+Dialogue: 0,0:00:01.58,0:00:02.98,Default,,0,0,0,,{\k32}in {\k60}circles.
+Dialogue: 0,0:00:03.00,0:00:04.14,Default,,0,0,0,,{\k26}Two {\k44}turns.
+Dialogue: 0,0:00:04.16,0:00:05.56,Default,,0,0,0,,{\k34}Sometimes {\k46}three.
+Dialogue: 0,0:00:05.62,0:00:06.44,Default,,0,0,0,,{\k38}It's {\k26}sure {\k20}the
+Dialogue: 0,0:00:06.46,0:00:07.96,Default,,0,0,0,,{\k28}dance {\k28}brings {\k48}food.
+Dialogue: 0,0:00:07.98,0:00:08.90,Default,,0,0,0,,{\k22}It {\k46}doesn't.
+Dialogue: 0,0:00:08.92,0:00:10.52,Default,,0,0,0,,{\k22}It's {\k78}1948.
+Dialogue: 0,0:00:10.88,0:00:12.66,Default,,0,0,0,,{\k14}The {\k58}psychologist {\k48}B. {\k12}F. {\k6}Skinner
+Dialogue: 0,0:00:12.68,0:00:14.72,Default,,0,0,0,,{\k64}puts {\k46}hungry {\k62}pigeons,
+Dialogue: 0,0:00:14.74,0:00:15.74,Default,,0,0,0,,{\k18}one {\k12}at {\k20}a {\k34}time,
+Dialogue: 0,0:00:15.76,0:00:17.58,Default,,0,0,0,,{\k36}into {\k20}a {\k34}small {\k46}box.
+Dialogue: 0,0:00:17.60,0:00:19.30,Default,,0,0,0,,{\k44}Inside, {\k12}a {\k42}feeder {\k16}on
+Dialogue: 0,0:00:19.32,0:00:20.66,Default,,0,0,0,,{\k14}a {\k42}timer {\k36}drops {\k44}food
+Dialogue: 0,0:00:20.68,0:00:22.90,Default,,0,0,0,,{\k52}every {\k50}fifteen {\k64}seconds...
+Dialogue: 0,0:00:22.92,0:00:23.62,Default,,0,0,0,,{\k28}whatever {\k24}the {\k20}bird
+Dialogue: 0,0:00:23.64,0:00:24.46,Default,,0,0,0,,{\k18}is {\k34}doing.
+Dialogue: 0,0:00:24.48,0:00:25.96,Default,,0,0,0,,{\k22}No {\k30}trick {\k24}to {\k28}learn.
+Dialogue: 0,0:00:25.98,0:00:27.62,Default,,0,0,0,,{\k22}No {\k28}button {\k34}to {\k38}peck.
+Dialogue: 0,0:00:27.64,0:00:28.80,Default,,0,0,0,,{\k28}So {\k44}nothing {\k46}special
+Dialogue: 0,0:00:28.82,0:00:29.48,Default,,0,0,0,,{\k30}should {\k38}happen.
+Dialogue: 0,0:00:29.50,0:00:30.78,Default,,0,0,0,,{\k86}Surely.
+Dialogue: 0,0:00:30.80,0:00:31.54,Default,,0,0,0,,{\k16}But {\k34}six {\k26}of
+Dialogue: 0,0:00:31.56,0:00:32.38,Default,,0,0,0,,{\k12}the {\k32}eight {\k40}birds
+Dialogue: 0,0:00:32.40,0:00:34.12,Default,,0,0,0,,{\k50}invent {\k22}a {\k40}ritual.
+Dialogue: 0,0:00:34.28,0:00:36.82,Default,,0,0,0,,{\k28}One {\k64}spins {\k102}anticlockwise.
+Dialogue: 0,0:00:36.86,0:00:38.16,Default,,0,0,0,,{\k42}Another {\k44}pokes {\k26}its {\k20}head
+Dialogue: 0,0:00:38.18,0:00:39.40,Default,,0,0,0,,{\k24}into {\k20}a {\k30}corner.
+Dialogue: 0,0:00:39.42,0:00:40.56,Default,,0,0,0,,{\k26}Here's {\k28}how.
+Dialogue: 0,0:00:40.70,0:00:41.92,Default,,0,0,0,,{\k20}Food {\k38}happens {\k26}to {\k40}arrive
+Dialogue: 0,0:00:41.94,0:00:42.80,Default,,0,0,0,,{\k42}just {\k28}as {\k18}the
+Dialogue: 0,0:00:42.82,0:00:44.32,Default,,0,0,0,,{\k28}bird {\k18}is {\k48}turning.
+Dialogue: 0,0:00:44.34,0:00:45.22,Default,,0,0,0,,{\k34}So {\k26}it {\k30}turns
+Dialogue: 0,0:00:45.24,0:00:46.44,Default,,0,0,0,,{\k20}a {\k14}little {\k44}more.
+Dialogue: 0,0:00:46.46,0:00:48.22,Default,,0,0,0,,{\k30}Fifteen {\k38}seconds {\k54}later...
+Dialogue: 0,0:00:48.24,0:00:49.46,Default,,0,0,0,,{\k26}food {\k38}again.
+Dialogue: 0,0:00:49.48,0:00:51.12,Default,,0,0,0,,{\k22}It's {\k32}still {\k50}turning.
+Dialogue: 0,0:00:51.18,0:00:52.12,Default,,0,0,0,,{\k20}To {\k14}a {\k32}pigeon,
+Dialogue: 0,0:00:52.14,0:00:53.20,Default,,0,0,0,,{\k34}that's {\k30}proof.
+Dialogue: 0,0:00:53.22,0:00:54.78,Default,,0,0,0,,{\k28}Each {\k40}lucky {\k54}accident {\k36}makes
+Dialogue: 0,0:00:54.80,0:00:56.36,Default,,0,0,0,,{\k24}the {\k22}move {\k32}more {\k56}likely,
+Dialogue: 0,0:00:56.38,0:00:57.32,Default,,0,0,0,,{\k36}until {\k26}it's {\k34}dancing
+Dialogue: 0,0:00:57.34,0:00:58.14,Default,,0,0,0,,{\k34}for {\k16}a {\k32}timer
+Dialogue: 0,0:00:58.16,0:00:59.48,Default,,0,0,0,,{\k24}that {\k40}never {\k44}cared.
+Dialogue: 0,0:00:59.50,0:01:01.54,Default,,0,0,0,,{\k68}Later {\k36}scientists {\k62}argued
+Dialogue: 0,0:01:01.56,0:01:03.64,Default,,0,0,0,,{\k30}about {\k56}exactly {\k62}why.
+Dialogue: 0,0:01:03.86,0:01:05.00,Default,,0,0,0,,{\k12}But {\k30}Skinner {\k34}saw {\k40}something
+Dialogue: 0,0:01:05.02,0:01:07.08,Default,,0,0,0,,{\k52}human {\k46}in {\k20}that {\k48}dance.
+Dialogue: 0,0:01:07.10,0:01:08.56,Default,,0,0,0,,{\k8}A {\k52}bowler {\k46}twisting {\k42}after
+Dialogue: 0,0:01:08.58,0:01:10.16,Default,,0,0,0,,{\k20}the {\k24}ball {\k20}has {\k34}gone.
+Dialogue: 0,0:01:10.22,0:01:11.90,Default,,0,0,0,,{\k20}Your {\k44}lucky {\k44}socks.
+Dialogue: 0,0:01:12.10,0:01:13.62,Default,,0,0,0,,{\k18}Next {\k24}time {\k36}something {\k52}works,
+Dialogue: 0,0:01:13.64,0:01:15.24,Default,,0,0,0,,{\k26}ask: {\k20}was {\k18}it {\k40}me...
+Dialogue: 0,0:01:15.26,0:01:16.94,Default,,0,0,0,,{\k64}or {\k16}the {\k28}timer?

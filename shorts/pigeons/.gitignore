@@ -1,0 +1,6 @@
+# rendered frames and large intermediates (rebuild with the commands in README.md)
+renders/*/frames/
+renders/*/*.blend
+audio/*.wav
+*.blend1
+__pycache__/
