@@ -1,4 +1,4 @@
-# The Man Who Couldn't Get the Lead Out of His Lab: บทบรรยายภาษาไทย (ร่างสำหรับ ElevenLabs v4, เสียง Arthur)
+# The Man Who Couldn't Get the Lead Out of His Lab: บทบรรยายภาษาไทย (ElevenLabs v4, เสียง Mark)
 
 ตัวเลขเขียนเป็นคำอ่านเพื่อให้เสียงสังเคราะห์อ่านถูก เนื้อหาตรงกับบทภาษาอังกฤษทีละบรรทัด
 

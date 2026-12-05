@@ -1,4 +1,4 @@
-// Render the film headless: node tools/render.js <outDir> [--stills t1,t2,...] [--from s --to e] [--workers n] [--fps 30]
+// Render the film headless: node tools/render.js <outDir> [--stills t1,t2,...] [--from s --to e] [--workers n] [--fps 30] [--lang th]
 // Serves the project folder locally, drives Chromium (WebGL via SwiftShader), pipes JPEG frames into ffmpeg.
 const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const { chromium } = require('playwright');
@@ -17,7 +17,7 @@ async function openPage(browser, port) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('PAGE ERROR', e.message));
   page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
-  await page.goto(`http://127.0.0.1:${port}/web/index.html`);
+  await page.goto(`http://127.0.0.1:${port}/web/index.html${opt('lang') ? '?lang=' + opt('lang') : ''}`);
   const info = await page.evaluate(() => window.ready);
   return { page, info };
 }

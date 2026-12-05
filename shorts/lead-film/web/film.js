@@ -20,7 +20,9 @@ const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const vlerp = (a, b, t) => a.clone().lerp(b, t);
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-const FONT = 'Inter, "DejaVu Sans", sans-serif';
+const TH = new URLSearchParams(location.search).get('lang') === 'th'; // Thai version: ?lang=th
+const tr = (en, th) => TH ? th : en;
+const FONT = 'Inter, "Noto Sans Thai", "DejaVu Sans", sans-serif';
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, ...o });
 function box(w, h, d, mat, x = 0, y = 0, z = 0, parent) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; if (parent) parent.add(m); return m; }
 function cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, parent, seg = 24) { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; if (parent) parent.add(m); return m; }
@@ -139,9 +141,19 @@ const norm = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 function A(line, word, n = 0) { const ws = WORDS.filter(o => o.line === line - 1 && norm(o.w) === norm(word)); if (!ws[n]) throw new Error('anchor ' + line + ' ' + word); return ws[n].s; }
 const LS = l => WORDS.find(o => o.line === l - 1).s;
 let T = {}, SHOTS = [], CAPS = [], END = 0;
+const AT = (line, u) => { const o = WORDS.find(w => w.line === line - 1 && w.w === u); if (!o) throw new Error('anchor ' + line + ' ' + u); return o.s; };
 function buildTimeline() {
   const lead = 0.12; END = WORDS[WORDS.length - 1].e + 1.8;
-  T = { cant: A(1, "can't"), his: A(1, 'His'), leadW: A(1, 'lead'),
+  if (TH) T = { cant: AT(1, 'แต่ทำไม่ได้'), his: AT(1, 'เพราะแล็บของเขา'), leadW: AT(1, 'ตะกั่ว'),
+    l2: LS(2), clair: AT(2, 'แคลร์'), dates: AT(2, 'หาอายุของหิน'), but2: AT(2, 'แต่ทุกตัวอย่าง'),
+    l3: LS(3), scrubbed: AT(3, 'ขัดถูจนสะอาด'), not3: AT(3, 'ไม่มีฝุ่น'),
+    l4: LS(4), about4: AT(4, 'ราวสี่พันห้าร้อย'), caseW: AT(4, 'ปิดคดี...'), except: AT(4, 'แต่เรื่อง'),
+    l5: LS(5), he5: AT(5, 'เขาตรวจน้ำทะเล'), mountain: AT(5, 'หิมะบนภูเขา'), ancient5: AT(5, 'แล้วก็น้ำแข็งโบราณ'),
+    l6: LS(6), after: AT(6, 'แต่หลังทศวรรษ'), two: AT(6, 'มากกว่าสมัยโบราณ'),
+    l7: LS(7), mostly: AT(7, 'ส่วนใหญ่มาจาก'), an7: AT(7, 'ผู้เชี่ยวชาญ'), patt7: AT(7, 'แต่แพตเตอร์สัน'),
+    l8: LS(8), and8: AT(8, 'และตะกั่วในเลือด'),
+    l9: LS(9), partly: AT(9, 'ส่วนหนึ่งก็เพราะ'), one9: AT(9, 'ชายคนหนึ่ง') };
+  else T = { cant: A(1, "can't"), his: A(1, 'His'), leadW: A(1, 'lead'),
     l2: LS(2), clair: A(2, 'Clair'), dates: A(2, 'dates'), but2: A(2, 'But'),
     l3: LS(3), scrubbed: A(3, 'scrubbed'), not3: A(3, 'Not'),
     l4: LS(4), about4: A(4, 'about'), caseW: A(4, 'Case'), except: A(4, 'except'),
@@ -154,7 +166,11 @@ function buildTimeline() {
   SHOTS = [['dirty', 0], ['clean', cut(T.l3)], ['field', cut(T.l5)], ['ice', cut(T.l6)], ['city', cut(T.l7)], ['phase', cut(T.l8)], ['sky', cut(T.l9)]]
     .map(([name, s], i, arr) => ({ name, s, e: i + 1 < arr.length ? cut(arr[i + 1][1] + lead) : END }));
   let cur = []; const flush = () => { if (cur.length) CAPS.push(cur); cur = []; };
-  for (const w of WORDS) { cur.push(w); if (/[.,?!:…]$/.test(w.w) || cur.length >= 5) flush(); }
+  if (TH) { // one chunk per phrase; very short phrases join the next phrase on the same line
+    const len = a => a.reduce((n, w) => n + w.w.length, 0);
+    WORDS.forEach((w, i) => { cur.push(w); const nx = WORDS[i + 1];
+      if (w.last && (!nx || nx.line !== w.line || len(cur) >= 12)) flush(); });
+  } else for (const w of WORDS) { cur.push(w); if (/[.,?!:…]$/.test(w.w) || cur.length >= 5) flush(); }
   flush();
 }
 
@@ -186,7 +202,7 @@ const meter = makePanel(400, 300, 1.4, { depthWrite: true }); meter.mesh.positio
 function drawMeter(v, red) { meter.draw(v.toFixed(2) + red, (c, w, h) => { c.fillStyle = '#f3ecd8'; rrect(c, 6, 6, w - 12, h - 12, 20); c.fill(); c.lineWidth = 8; c.strokeStyle = '#222'; c.stroke();
   c.lineWidth = 26; c.strokeStyle = '#7bb36a'; c.beginPath(); c.arc(w / 2, 240, 150, Math.PI * 1.1, Math.PI * 1.55); c.stroke(); c.strokeStyle = '#e04a3a'; c.beginPath(); c.arc(w / 2, 240, 150, Math.PI * 1.6, Math.PI * 1.9); c.stroke();
   const a = Math.PI * (1.1 + 0.8 * v); c.lineWidth = 8; c.strokeStyle = '#111'; c.beginPath(); c.moveTo(w / 2, 240); c.lineTo(w / 2 + Math.cos(a) * 165, 240 + Math.sin(a) * 165); c.stroke();
-  c.fillStyle = '#111'; c.font = `800 40px ${FONT}`; c.textAlign = 'center'; c.fillText('LEAD', w / 2, 280); }); }
+  c.fillStyle = '#111'; c.font = `800 40px ${FONT}`; c.textAlign = 'center'; c.fillText(tr('LEAD', 'ตะกั่ว'), w / 2, 280); }); }
 const rock = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 0), std(0x4a4038, { flatShading: true })); rock.position.set(-0.3, 2.6, 0.4); rock.castShadow = true; bench.add(rock);
 const pat1 = makeStick(dirty, { outfit: 'coat' }); pat1.group.position.set(-2.4, 0, 0.6);
 const specks1 = makeSpecks(dirty, 90, 3, [-6, 6, 0.5, 6.5, -3, 3]);
@@ -269,7 +285,7 @@ const drill = new THREE.Group(); drill.position.set(46, 0.6, 1); field.add(drill
 for (const x of [-0.9, 0.9]) cyl(0.07, 0.07, 3.6, std(0x444a55), x, 1.8, 0, drill); box(2.0, 0.15, 0.15, std(0x444a55), 0, 3.6, 0, drill); cyl(0.05, 0.05, 1.2, std(0x888888), 0, 3.0, 0, drill);
 const core = cyl(0.25, 0.25, 2.5, new THREE.MeshStandardMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0.8, roughness: 0.2 }), 0, 1.3, 0, drill);
 const pat3c = makeStick(field, { outfit: 'parka' }); pat3c.group.position.set(43.3, 0.6, 2);
-const stopLabels = ['SEAWATER', 'MOUNTAIN SNOW', 'GREENLAND ICE'].map((s, i) => { const p = makePanel(700, 150, 5); p.draw(s, (c, w, h) => { c.fillStyle = 'rgba(10,20,40,0.82)'; rrect(c, 4, 4, w - 8, h - 8, 40); c.fill(); c.fillStyle = '#ffffff'; c.font = `800 72px ${FONT}`; c.textAlign = 'center'; c.fillText(s, w / 2, 102); }); field.add(p.mesh); return p; });
+const stopLabels = tr(['SEAWATER', 'MOUNTAIN SNOW', 'GREENLAND ICE'], ['น้ำทะเล', 'หิมะบนภูเขา', 'น้ำแข็งกรีนแลนด์']).map((s, i) => { const p = makePanel(700, 150, 5); p.draw(s, (c, w, h) => { c.fillStyle = 'rgba(10,20,40,0.82)'; rrect(c, 4, 4, w - 8, h - 8, 40); c.fill(); c.fillStyle = '#ffffff'; c.font = `800 72px ${FONT}`; c.textAlign = 'center'; c.fillText(s, w / 2, 102); }); field.add(p.mesh); return p; });
 stopLabels[0].mesh.position.set(-45, 7.2, 0); stopLabels[1].mesh.position.set(1.5, 8.5, 1); stopLabels[2].mesh.position.set(45, 7.8, 0);
 function updateField(t, cam) {
   const a = sea.geometry.attributes.position.array;
@@ -282,7 +298,7 @@ function updateField(t, cam) {
   stopLabels.forEach((p, i) => { const s = [T.he5, T.mountain, T.ancient5][i]; const on = sstep(s - 0.2, s + 0.3, t); p.mesh.material.opacity = on; p.mesh.lookAt(cam); });
 }
 function camField(t) {
-  const k1 = sstep(T.mountain - 0.9, T.mountain - 0.1, t), k2 = sstep(T.ancient5 - 0.7, T.ancient5 + 0.05, t);
+  const k1 = sstep(T.mountain - 0.9, T.mountain - 0.1, t), k2 = sstep(Math.max(T.ancient5 - 0.7, T.mountain + 0.45), Math.max(T.ancient5 + 0.05, T.mountain + 1.2), t); // always hold on the mountain a moment
   const seaCam = v3(-41, 4.5, 15), mtnCam = v3(2, 4.2, 15), iceCam = v3(46, 4, 14);
   const start = v3(-44, 10, 24);
   let pos = vlerp(start, seaCam, sstep(T.l5, T.he5, t)); pos = vlerp(pos, mtnCam, k1); pos = vlerp(pos, iceCam, k2);
@@ -301,7 +317,7 @@ const coreTex = (() => { const cv = document.createElement('canvas'); cv.width =
 const iceCore = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 22, 48, 1), new THREE.MeshStandardMaterial({ map: coreTex, roughness: 0.25, transparent: true, opacity: 0.95 }));
 iceCore.rotation.z = Math.PI / 2; iceCore.position.set(0, 1.1, 0); iceCore.castShadow = true; iceS.add(iceCore);
 coreTex.center.set(0.5, 0.5); coreTex.rotation = Math.PI / 2;
-const eraTags = [['ANCIENT', -9.5], ['1800s', 1.5], ['1940s', 5.0], ['1960s', 9.5]].map(([s, x]) => { const p = makePanel(420, 120, 2.4); p.draw(s, (c, w, h) => { c.fillStyle = '#ffffff'; c.font = `800 74px ${FONT}`; c.textAlign = 'center'; c.fillText(s, w / 2, 90); }); p.mesh.position.set(x, 0.25, 1.4); p.mesh.rotation.x = -0.9; iceS.add(p.mesh); return p; });
+const eraTags = [[tr('ANCIENT', 'โบราณ'), -9.5], ['1800s', 1.5], ['1940s', 5.0], ['1960s', 9.5]].map(([s, x]) => { const p = makePanel(420, 120, 2.4); p.draw(s, (c, w, h) => { c.fillStyle = '#ffffff'; c.font = `800 74px ${FONT}`; c.textAlign = 'center'; c.fillText(s, w / 2, 90); }); p.mesh.position.set(x, 0.25, 1.4); p.mesh.rotation.x = -0.9; iceS.add(p.mesh); return p; });
 // lead bars: tiny for ancient ice, then a sharp rise (approximate shape of the published record; ~200x at the end)
 const BAR_X = [], BAR_H = [];
 for (let i = 0; i < 22; i++) { const x = -10.5 + i; BAR_X.push(x); const f = i < 16 ? 0.04 + i * 0.004 : i < 18 ? 0.12 + (i - 15) * 0.25 : 1.2 + (i - 17) * 1.75; BAR_H.push(f); }
@@ -336,7 +352,7 @@ const puffs = []; { for (let i = 0; i < 60; i++) { const m = new THREE.Mesh(new 
 const specksCity = makeSpecks(city, 140, 31, [-14, 14, 0.2, 16, -6, 8], 0x4a4f58, 0.11);
 const pat5 = makeStick(city, { outfit: 'coat' }); pat5.group.position.set(-1.5, 0, 5.2);
 const expert = makeStick(city, { outfit: 'suit', who: 'expert' }); expert.group.position.set(1.6, 0, 5.2);
-const bubble = makePanel(560, 300, 2.6); bubble.draw('b', (c, w, h) => { c.fillStyle = '#ffffff'; rrect(c, 10, 10, w - 20, h - 90, 50); c.fill(); c.beginPath(); c.moveTo(w * 0.62, h - 82); c.lineTo(w * 0.72, h - 10); c.lineTo(w * 0.78, h - 82); c.fill(); c.lineWidth = 8; c.strokeStyle = '#1d1f24'; rrect(c, 10, 10, w - 20, h - 90, 50); c.stroke(); c.fillStyle = '#1d1f24'; c.font = `800 70px ${FONT}`; c.textAlign = 'center'; c.fillText("It's natural.", w / 2, 132); });
+const bubble = makePanel(560, 300, 2.6); bubble.draw('b', (c, w, h) => { c.fillStyle = '#ffffff'; rrect(c, 10, 10, w - 20, h - 90, 50); c.fill(); c.beginPath(); c.moveTo(w * 0.62, h - 82); c.lineTo(w * 0.72, h - 10); c.lineTo(w * 0.78, h - 82); c.fill(); c.lineWidth = 8; c.strokeStyle = '#1d1f24'; rrect(c, 10, 10, w - 20, h - 90, 50); c.stroke(); c.fillStyle = '#1d1f24'; c.font = `800 70px ${FONT}`; c.textAlign = 'center'; fitFont(c, tr("It's natural.", 'เป็นเรื่องธรรมชาติ'), 800, 70, w - 70); c.fillText(tr("It's natural.", 'เป็นเรื่องธรรมชาติ'), w / 2, 132); });
 city.add(bubble.mesh);
 const carPos = (g, t) => { const u = g.userData; return ((u.off + t * u.sp * u.dir) % 80 + 120) % 80 - 40; };
 function updateCity(t, cam) {
@@ -368,7 +384,7 @@ const barTags = [['1976–80', 0.6], ['1988–91', 2.5]].map(([s, x]) => { const
 const valTags = [0, 1].map(() => { const p = makePanel(300, 120, 1.7); phase.add(p.mesh); return p; });
 function updatePhase(t, cam) {
   const off = sstep(T.l8 + 0.6, T.l8 + 1.4, t);
-  pumpLabel.draw(off > 0.5 ? 'x' : 'l', (c, w, h) => { c.fillStyle = '#fff8e8'; rrect(c, 6, 6, w - 12, h - 12, 16); c.fill(); c.fillStyle = '#1d1f24'; c.font = `900 70px ${FONT}`; c.textAlign = 'center'; c.fillText('LEADED', w / 2, 118);
+  pumpLabel.draw(off > 0.5 ? 'x' : 'l', (c, w, h) => { c.fillStyle = '#fff8e8'; rrect(c, 6, 6, w - 12, h - 12, 16); c.fill(); c.fillStyle = '#1d1f24'; c.font = `900 70px ${FONT}`; c.textAlign = 'center'; fitFont(c, tr('LEADED', 'ผสมตะกั่ว'), 900, 70, w - 40); c.fillText(tr('LEADED', 'ผสมตะกั่ว'), w / 2, 118);
     if (off > 0.5) { c.strokeStyle = '#e03030'; c.lineWidth = 16; c.beginPath(); c.moveTo(30, 40); c.lineTo(w - 30, h - 40); c.moveTo(w - 30, 40); c.lineTo(30, h - 40); c.stroke(); } });
   const h1 = 12.8 * 0.42, h2 = lerp(12.8, 2.8, sstep(T.and8, T.and8 + 1.6, t)) * 0.42;
   bar1.scale.y = h1; bar1.position.y = h1 / 2; bar2.scale.y = h2; bar2.position.y = h2 / 2;
@@ -411,17 +427,17 @@ function card(c, { y, title, big, color, alpha, small }) {
 const win = (t, a, b, f = 0.25) => sstep(a, a + f, t) * (1 - sstep(b - f, b, t));
 function overlays(c, t) {
   const Y = 210;
-  card(c, { y: Y, title: 'EARLY 1950s', big: 'Clair Patterson, geochemist', color: '#ffcf6a', alpha: win(t, T.l2, T.but2 - 0.1) });
-  card(c, { y: Y, title: 'EVERY SAMPLE', big: 'too much lead', color: '#ff6a5a', alpha: win(t, T.but2, T.l3 - 0.15) });
-  card(c, { y: Y, title: 'ONE OF THE FIRST ULTRA-CLEAN LABS', big: 'not a speck of dust', color: '#7fd0ff', alpha: win(t, T.scrubbed, T.l4 - 0.1) });
-  card(c, { y: Y, title: 'AGE OF THE EARTH', big: '≈ 4.55 billion years', color: '#3dff7a', alpha: win(t, T.about4 + 0.1, T.except - 0.1), small: 'published 1956' });
-  card(c, { y: Y, title: 'BUT WHERE IS ALL THAT LEAD', big: 'coming from?', color: '#ffcf6a', alpha: win(t, T.l5, T.he5 - 0.1) });
-  card(c, { y: Y, title: 'GREENLAND ICE: LEAD AFTER THE 1940s', big: '≈ 200× ancient levels', color: '#ff6a5a', alpha: win(t, T.two - 0.1, T.l7 - 0.1), small: 'Murozumi, Chow & Patterson, 1969' });
-  card(c, { y: Y, title: 'FALLING FROM THE SKY', big: 'mostly leaded gasoline', color: '#ffb52e', alpha: win(t, T.mostly, T.an7 - 0.1) });
-  card(c, { y: Y, title: 'AVERAGE BLOOD LEAD, UNITED STATES', big: 'down 78%', color: '#3dff7a', alpha: win(t, T.and8 + 0.3, T.l9 - 0.1), small: '1976–80 → 1988–91 (NHANES)' });
+  card(c, { y: Y, title: tr('EARLY 1950s', 'ต้นทศวรรษ 1950'), big: tr('Clair Patterson, geochemist', 'แคลร์ แพตเตอร์สัน นักธรณีเคมี'), color: '#ffcf6a', alpha: win(t, T.l2, T.but2 - 0.1) });
+  card(c, { y: Y, title: tr('EVERY SAMPLE', 'ทุกตัวอย่าง'), big: tr('too much lead', 'ตะกั่วมากเกินไป'), color: '#ff6a5a', alpha: win(t, T.but2, T.l3 - 0.15) });
+  card(c, { y: Y, title: tr('ONE OF THE FIRST ULTRA-CLEAN LABS', 'ห้องแล็บสะอาดพิเศษยุคแรก ๆ'), big: tr('not a speck of dust', 'ไม่มีฝุ่นแม้แต่เม็ดเดียว'), color: '#7fd0ff', alpha: win(t, T.scrubbed, T.l4 - 0.1) });
+  card(c, { y: Y, title: tr('AGE OF THE EARTH', 'อายุของโลก'), big: tr('≈ 4.55 billion years', '≈ 4,550 ล้านปี'), color: '#3dff7a', alpha: win(t, T.about4 + 0.1, T.except - 0.1), small: tr('published 1956', 'ตีพิมพ์ปี 1956') });
+  card(c, { y: Y, title: tr('BUT WHERE IS ALL THAT LEAD', 'แต่ตะกั่วทั้งหมดนั้น'), big: tr('coming from?', 'มาจากไหน?'), color: '#ffcf6a', alpha: win(t, T.l5, T.he5 - 0.1) });
+  card(c, { y: Y, title: tr('GREENLAND ICE: LEAD AFTER THE 1940s', 'น้ำแข็งกรีนแลนด์: ตะกั่วหลังทศวรรษ 1940'), big: tr('≈ 200× ancient levels', '≈ 200 เท่าของสมัยโบราณ'), color: '#ff6a5a', alpha: win(t, T.two - 0.1, T.l7 - 0.1), small: 'Murozumi, Chow & Patterson, 1969' });
+  card(c, { y: Y, title: tr('FALLING FROM THE SKY', 'ตกลงมาจากท้องฟ้า'), big: tr('mostly leaded gasoline', 'ส่วนใหญ่จากน้ำมันผสมตะกั่ว'), color: '#ffb52e', alpha: win(t, T.mostly, T.an7 - 0.1) });
+  card(c, { y: Y, title: tr('AVERAGE BLOOD LEAD, UNITED STATES', 'ตะกั่วในเลือดเฉลี่ย สหรัฐอเมริกา'), big: tr('down 78%', 'ลดลง 78%'), color: '#3dff7a', alpha: win(t, T.and8 + 0.3, T.l9 - 0.1), small: '1976–80 → 1988–91 (NHANES)' });
   for (const s of SHOTS) { const d = t - s.s; if (s.s > 0 && d >= 0 && d < 0.18) { c.save(); c.globalAlpha = 0.35 * (1 - d / 0.18); c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); c.restore(); } }
   const le = WORDS[WORDS.length - 1].e, e = sstep(le + 0.3, le + 0.9, t);
-  if (e > 0) { c.save(); c.globalAlpha = e * 0.72; c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.globalAlpha = e; c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = `900 84px ${FONT}`; c.fillText("The Man Who Couldn't", W / 2, 820); c.fillText('Get the Lead Out', W / 2, 925); c.fillText('of His Lab', W / 2, 1030); c.restore(); }
+  if (e > 0) { c.save(); c.globalAlpha = e * 0.72; c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.globalAlpha = e; c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = `900 84px ${FONT}`; tr(["The Man Who Couldn't", 'Get the Lead Out', 'of His Lab'], ['ชายผู้ไล่ตะกั่ว', 'ออกจากแล็บ', 'ไม่ได้']).forEach((s, i) => c.fillText(s, W / 2, 820 + i * 105)); c.restore(); }
 }
 function captions(c, t) {
   const lastE = WORDS[WORDS.length - 1].e; if (t > lastE + 0.3) return;
@@ -429,10 +445,10 @@ function captions(c, t) {
   for (let i = 0; i < CAPS.length; i++) { const s = CAPS[i][0].s - 0.08, e = i + 1 < CAPS.length ? CAPS[i + 1][0].s - 0.08 : lastE + 0.3; if (t >= s && t < e) { chunk = CAPS[i]; break; } }
   if (!chunk) return;
   c.save(); c.font = `800 66px ${FONT}`; c.textAlign = 'left'; c.lineJoin = 'round';
-  const words = chunk.map(w => w.w); const maxW = 820; const lines = [[]]; let lw = 0; const sp = c.measureText(' ').width;
-  words.forEach((w, i) => { const ww = c.measureText(w).width; if (lw + ww > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push(i); lw += ww + sp; });
-  lines.forEach((L, li) => { const tw = L.reduce((a, i) => a + c.measureText(words[i]).width, 0) + sp * (L.length - 1); let x = (W - tw) / 2; const y = 1330 + li * 84;
-    for (const i of L) { const active = t >= chunk[i].s - 0.03 && t <= chunk[i].e + 0.05; c.lineWidth = 12; c.strokeStyle = 'rgba(0,0,0,0.9)'; c.strokeText(words[i], x, y); c.fillStyle = active ? '#ffd24a' : '#ffffff'; c.fillText(words[i], x, y); x += c.measureText(words[i]).width + sp; } });
+  const words = chunk.map(w => w.w); const maxW = 820; const lines = [[]]; let lw = 0; const sp = c.measureText(' ').width, gap = i => TH ? (chunk[i].last && i < chunk.length - 1 ? sp : 0) : sp;
+  words.forEach((w, i) => { const ww = c.measureText(w).width; if (lw + ww > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push(i); lw += ww + gap(i); });
+  lines.forEach((L, li) => { const tw = L.reduce((a, i, k) => a + c.measureText(words[i]).width + (k < L.length - 1 ? gap(i) : 0), 0); let x = (W - tw) / 2; const y = 1330 + li * (TH ? 96 : 84);
+    for (const i of L) { const active = t >= chunk[i].s - 0.03 && t <= chunk[i].e + 0.05; c.lineWidth = 12; c.strokeStyle = 'rgba(0,0,0,0.9)'; c.strokeText(words[i], x, y); c.fillStyle = active ? '#ffd24a' : '#ffffff'; c.fillText(words[i], x, y); x += c.measureText(words[i]).width + gap(i); } });
   c.restore();
 }
 
@@ -449,8 +465,8 @@ window.renderAt = function (t) {
 };
 window.frameJPEG = function (t, q = 0.93) { window.renderAt(t); return out.toDataURL('image/jpeg', q); };
 window.ready = (async () => {
-  WORDS = await (await fetch('/audio/words_final.json')).json();
+  WORDS = await (await fetch(TH ? '/audio/th/words_final_th.json' : '/audio/words_final.json')).json();
   buildTimeline();
-  await document.fonts.load(`800 66px Inter`); await document.fonts.load(`700 80px "JetBrains Mono"`);
+  await document.fonts.load(`800 66px Inter`); if (TH) await document.fonts.load(`800 66px "Noto Sans Thai"`, 'ก'); await document.fonts.load(`700 80px "JetBrains Mono"`);
   return { END, T, shots: SHOTS.map(s => [s.name, +s.s.toFixed(3), +s.e.toFixed(3)]) };
 })();
