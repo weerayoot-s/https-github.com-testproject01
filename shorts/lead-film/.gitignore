@@ -2,3 +2,4 @@ node_modules
 .venv
 renders/
 audio/narration_16k.raw
+exports/lead-lab-short_v1.mp4

@@ -117,7 +117,7 @@ function drawStick(c, w, h, p) {
 }
 function makeStick(scene, opts = {}) {
   const g = new THREE.Group(); scene.add(g);
-  const panel = makePanel(512, 1024, 1.9, { bottom: true, depthWrite: true, alphaTest: 0.5 });
+  const panel = makePanel(832, 1088, 1.9 * 832 / 512, { bottom: true, depthWrite: true, alphaTest: 0.5 }); // wide margins so outstretched or raised arms never clip
   panel.mesh.material.transparent = false; g.add(panel.mesh);
   const sh = new THREE.Mesh(new THREE.CircleGeometry(0.75, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false }));
   sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02; sh.scale.set(1, 0.55, 1); g.add(sh);
@@ -126,7 +126,7 @@ function makeStick(scene, opts = {}) {
     group: g, set(pose, camPos) {
       const p = { ...base, ...pose };
       const key = JSON.stringify(p, (k, v) => typeof v === 'number' ? Math.round(v * 40) / 40 : v);
-      panel.draw(key, (c, w, h) => drawStick(c, w, h, p));
+      panel.draw(key, (c) => { c.save(); c.translate(160, 64); drawStick(c, 512, 1024, p); c.restore(); });
       if (camPos) { const wp = g.getWorldPosition(new THREE.Vector3()); panel.mesh.rotation.y = Math.atan2(camPos.x - wp.x, camPos.z - wp.z) - (g.parent ? g.parent.rotation.y : 0); }
     }
   };
@@ -206,7 +206,7 @@ function updateDirty(t, cam) {
 function camDirty(t) {
   const k = sstep(0, T.leadW, t), k2 = sstep(T.l2, T.dates, t), k3 = sstep(T.but2 - 0.3, T.but2 + 0.5, t);
   let pos = vlerp(v3(-0.4, 3.4, 15), v3(-0.8, 3.0, 11.5), k), tgt = v3(-0.6, 2.6, -0.6);
-  pos = vlerp(pos, v3(1.5, 3.2, 9.5), k2); tgt = vlerp(tgt, v3(0.4, 2.6, -1), k2);
+  pos = vlerp(pos, v3(-1.3, 3.2, 10.5), k2); tgt = vlerp(tgt, v3(-1.4, 2.6, -0.5), k2);
   pos = vlerp(pos, v3(2.4, 3.6, 7.5), k3); tgt = vlerp(tgt, v3(1.8, 3.0, -1.5), k3);
   return { pos, target: tgt, fov: 42 };
 }
