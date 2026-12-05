@@ -4,3 +4,4 @@ renders/*/*.blend
 audio/*.wav
 *.blend1
 __pycache__/
+renders/*/render_log.txt
