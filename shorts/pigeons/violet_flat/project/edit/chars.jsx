@@ -1,7 +1,7 @@
 import { C, tf, ellD, polyD, P, E, lin, rad } from "./lib.jsx";
 // Flat pigeon, side view facing right. (ox,oy) = point between the feet on the ground; s = scale (1 => ~300px tall)
 // mood: "neutral" | "happy" | "focused" | "shock"
-export function Pigeon({ ox, oy, s = 1, fx = 1, mood = "neutral", peck = 0 }) {
+export function Pigeon({ ox, oy, s = 1, fx = 1, mood = "neutral", peck = 0, blink }) {
   const T = tf(ox, oy, s, fx);
   const hx = 70 + peck * 40, hy = -205 + peck * 150; // head centre
   const out = [];
@@ -37,12 +37,13 @@ export function Pigeon({ ox, oy, s = 1, fx = 1, mood = "neutral", peck = 0 }) {
     out.push(E(T, hx + 14, hy - 8, er, er, "#FFFFFF"));
     out.push(E(T, hx + 18, hy - 6, mood === "shock" ? 7 : 10, mood === "shock" ? 7 : 10, "#1B0F45"));
     out.push(E(T, hx + 21, hy - 10, 3.5, 3.5, "#FFFFFF"));
+    if (blink) out.push(E(T, hx + 14, hy - 8, er + 6, er + 6, "#5B4BB0", { animate: [blink] }));
     if (mood === "focused") out.push(P(polyD(T, [["M", hx - 8, hy - 34], ["L", hx + 36, hy - 24]]), "#00000000", { stroke: { width: 8 * s, color: "#1B0F45", cap: "round" } }));
   }
   return out;
 }
 // Skinner: round-head flat figure, standing. (ox,oy) = feet centre; s ~1 => 900px tall
-export function Skinner({ ox, oy, s = 1, mood = "neutral", look = 0 }) {
+export function Skinner({ ox, oy, s = 1, mood = "neutral", look = 0, blink }) {
   const T = tf(ox, oy, s, 1);
   const o = [];
   o.push(E(T, 0, 4, 190, 24, "#2A1D6E"));
@@ -87,6 +88,7 @@ export function Skinner({ ox, oy, s = 1, mood = "neutral", look = 0 }) {
     if (mood === "smile") o.push(P(polyD(T, [["M", hx + gx - 13, -796], ["Q", hx + gx, -812, hx + gx + 13, -796]]), "#00000000", { stroke: { width: 7 * s, color: "#1B0F45", cap: "round" } }));
     else o.push(E(T, hx + gx + look * 6, -798, 9, mood === "shock" ? 13 : 11, "#1B0F45"));
   }
+  if (blink && mood !== "smile") for (const gx of [-45, 45]) o.push(E(T, hx + gx, -800, 29, 25, C.skin, { animate: [blink] }));
   // brows
   const by = mood === "skeptic" ? -846 : -842;
   o.push(P(polyD(T, [["M", hx - 70, by + (mood === "skeptic" ? 8 : 0)], ["L", hx - 22, by]]), "#00000000", { stroke: { width: 8 * s, color: "#2A1E5C", cap: "round" } }));

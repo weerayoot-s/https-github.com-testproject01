@@ -1,7 +1,7 @@
 import { W, H, C, tf, polyD, P, E, lin, Glow } from "./lib.jsx";
 const ink = "#1B0F45";
 // generic round-head person, feet at (ox,oy). ~720 px tall at s=1
-export function Person({ ox, oy, s = 1, fx = 1, body = C.vio, legs = "#2B2370", hair = "#2A1E5C", mood = "neutral", arm = 0, hat }) {
+export function Person({ ox, oy, s = 1, fx = 1, body = C.vio, legs = "#2B2370", hair = "#2A1E5C", mood = "neutral", arm = 0, hat, blink }) {
   const T = tf(ox, oy, s, fx), o = [];
   const st = (d, w, col) => P(polyD(T, d), "#00000000", { stroke: { width: w * s, color: col, cap: "round" } });
   o.push(E(T, 0, 4, 150, 20, "#2A1D6E"));
@@ -35,6 +35,7 @@ export function Person({ ox, oy, s = 1, fx = 1, body = C.vio, legs = "#2B2370", 
     o.push(st([["M", -30, -548], ["L", 30, -548]], 9, ink));
   } else { o.push(E(T, -38, ey, 12, 14, ink)); o.push(E(T, 38, ey, 12, 14, ink));
     o.push(P(polyD(T, [["M", -40, -556], ["Q", 0, -510, 40, -556], ["Z"]]), "#7A1F45")); }
+  if (blink && mood !== "wince") { o.push(E(T, -38, -600, 21, 23, C.skin, { animate: [blink] })); o.push(E(T, 38, -600, 21, 23, C.skin, { animate: [blink] })); }
   return o;
 }
 // striped lucky sock, top at (x,y)

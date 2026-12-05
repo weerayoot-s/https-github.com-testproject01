@@ -1,19 +1,20 @@
 import { W, H, C, tf, polyD, P, E, lin, Glow, Dust } from "./lib.jsx";
 import { Pigeon, Skinner } from "./chars.jsx";
 import { LabNight, BoxInside, SkinnerBox, TimerDial } from "./sets.jsx";
-import { L, vis, showBetween, toggles, pop, fall, PopChip, Grain } from "./anim.jsx";
+import { L, vis, showBetween, toggles, pop, fall, Grain, blinkKF, Live, Label, Ticker, count, Bokeh } from "./anim.jsx";
 const I = tf(0, 0, 1, 1);
-// rotating clock hand: deg0 at local 0, deg/s rate
-const Hand = ({ cx, cy, r, deg0, rate, d }) =>
+export const Hand = ({ cx, cy, r, deg0, rate, d }) =>
   <L px={cx} py={cy} anim={[{ property: "rotation", from: deg0, to: deg0 + rate * d, at: 0, duration: d, easing: "linear" }]}>
     {P(`M 540 960 L 540 ${960 - r * 0.82}`, "#00000000", { stroke: { width: Math.max(8, r * 0.07), color: "#1B0F45", cap: "round" } })}
     {E(I, 540, 960, r * 0.1, r * 0.1, "#1B0F45")}
   </L>;
-// a pigeon that flips direction (spins) between t0 and t1
-const Spinner = ({ ox, oy, s, d, t0, t1, step = 0.16, mood = "focused" }) => {
+// a living pigeon (breathes, blinks); `show` = optional opacity anim
+export const LP = ({ ox, oy, s, fx = 1, mood = "neutral", peck = 0, d, seed = 1, show, amp = 0.025, more = [] }) =>
+  <Live px={ox} py={oy} d={d} amp={amp} period={1.4 + (seed % 3) * 0.2} extra={[...(show ? [show] : []), ...more]}>
+    <Pigeon ox={ox} oy={oy} s={s} fx={fx} mood={mood} peck={peck} blink={blinkKF(d, seed)} /></Live>;
+export const Spinner = ({ ox, oy, s, d, t0, t1, step = 0.16, mood = "focused" }) => {
   const [a, b] = toggles(t0, t1, step, d);
-  return [<L anim={[a]}><Pigeon ox={ox} oy={oy} s={s} fx={1} mood={mood} /></L>,
-          <L anim={[b]}><Pigeon ox={ox} oy={oy} s={s} fx={-1} mood={mood} /></L>];
+  return [<LP ox={ox} oy={oy} s={s} mood={mood} d={d} seed={3} show={a} />, <LP ox={ox} oy={oy} s={s} fx={-1} mood={mood} d={d} seed={3} show={b} />];
 };
 // 1 hook 0–5.31
 export function S1(d) {
@@ -22,62 +23,64 @@ export function S1(d) {
   return [<BoxInside />,
     ...drops.map(([t, x, y, r]) => <L anim={fall(t, 1600, 0.5)}>{Grain(x, y + 500, r)}</L>),
     ...Spinner({ ox: 470, oy: 1520, s: 2.2, d, t0: 3.6, t1: d - 0.05 }),
-    <Dust n={24} color="#FFFFFF" dur={d} />];
+    <Dust n={30} color="#FFFFFF" dur={d} />, <Bokeh d={d} seed={4} />];
 }
-// 2 lab 5.31–11.03 (local)
+// 2 lab 5.31–11.03
 export function S2(d) {
   const lt = (t) => t - 5.31;
   return [<LabNight />,
     <SkinnerBox cx={760} by={1180} w={460} lit={0.5} />,
-    <L anim={fall(lt(10.25), 500, 0.35)}><Pigeon ox={720} oy={1150} s={0.85} mood="shock" /></L>,
+    <LP ox={720} oy={1150} s={0.85} mood="shock" d={d} seed={5} show={vis([[0, 0], [lt(10.25) - 0.35, 1]])} more={[{ property: "offsetY", from: -500, to: 0, at: lt(10.25) - 0.35, duration: 0.35, easing: "ease-in" }]} />,
     <TimerDial cx={760} cy={720} r={88} p={0} hand={false} />,
     <Hand cx={760} cy={720} r={88} deg0={200} rate={24} d={d} />,
-    <Skinner ox={290} oy={1560} s={1.0} mood="smile" look={1} />,
-    <PopChip x={620} y={1240} text="1948" t={lt(5.6)} color={C.vio} size={80} />,
-    <PopChip x={60} y={480} text="B. F. Skinner" t={lt(7.9)} color={C.pink2} size={40} />,
-    <PopChip x={560} y={560} text="hungry pigeon" t={lt(9.3)} color={C.orange} size={36} />,
-    <Dust n={20} color="#F3D7A0" dur={d} />];
+    <Live px={290} py={1560} d={d} amp={0.012} period={2.2}><Skinner ox={290} oy={1560} s={1.0} mood="neutral" look={1} blink={blinkKF(d, 9)} /></Live>,
+    <Ticker x={600} y={1240} w={300} pairs={count(1900, 1948, lt(5.55), 0.7)} d={d} size={76} color={C.vio} />,
+    ...Label({ x: 50, y: 470, text: "B. F. Skinner", t: lt(7.9), d, color: C.pink2, size: 40, to: [290, 700] }),
+    ...Label({ x: 540, y: 520, text: "hungry pigeon", t: lt(9.3), d, color: C.orange, size: 36, to: [720, 1000] }),
+    <Dust n={24} color="#F3D7A0" dur={d} />, <Bokeh d={d} seed={7} dir={-1} />];
 }
 // 3 box + timer 11.03–16.09
 export function S3(d) {
-  const lt = (t) => t - 11.03, dropT = lt(11.86);
-  const rate = 24, deg0 = 360 - dropT * rate;
+  const lt = (t) => t - 11.03, dropT = lt(11.86), rate = 24, deg0 = 360 - dropT * rate;
+  const secs = []; for (let k = 0; k * 1 < d; k++) { const tt = dropT - 1 + k; if (tt >= 0 && tt < d - 0.05) secs.push([tt, `${(((k - 1) % 15) + 15) % 15} s`]); }
   return [<rect x={-200} y={-200} width={W + 400} height={H + 400} fill={lin(180, [0, C.night1], [1, C.night0])} />,
     <Glow x={540} y={700} r={700} color={C.lav2} op={0.3} />,
     <SkinnerBox cx={540} by={1640} w={880} lit={0.6} />,
-    <Pigeon ox={430} oy={1580} s={1.25} mood="neutral" />,
+    <LP ox={430} oy={1580} s={1.25} mood="neutral" d={d} seed={2} />,
     <L anim={fall(dropT + 0.5, 700, 0.35)}>{Grain(880, 1560, 18)}{Grain(910, 1562, 16)}{Grain(850, 1564, 15)}</L>,
     <TimerDial cx={540} cy={640} r={210} p={0} hand={false} />,
     <Hand cx={540} cy={640} r={210} deg0={deg0} rate={rate} d={d} />,
-    <PopChip x={660} y={850} text="every 15 s" t={lt(12.2)} color={C.pink2} size={44} />,
-    <PopChip x={60} y={1080} text="no buttons" t={lt(14.15)} color={C.vio} size={40} />,
-    <PopChip x={420} y={1180} text="nothing to learn" t={lt(14.96)} color={C.plum} size={40} />];
+    <Ticker x={110} y={430} w={190} pairs={[[0.05, "14 s"], ...secs]} d={d} size={48} color={C.night2} />,
+    ...Label({ x: 640, y: 860, text: "every 15 s", t: lt(12.2), d, color: C.pink2, size: 44, to: [640, 440] }),
+    ...Label({ x: 60, y: 1080, text: "no buttons", t: lt(14.15), d, color: C.vio, size: 40 }),
+    ...Label({ x: 420, y: 1180, text: "nothing to learn", t: lt(14.96), d, color: C.plum, size: 40 }),
+    <Dust n={18} color="#FFFFFF" dur={d} />, <Bokeh d={d} seed={11} />];
 }
 // 4 close-up wait / it doesn't 16.09–19.45 — eye centred for the crash zoom
 export function S4(d) {
-  const lt = (t) => t - 16.09, s = 3.2, ox = 540 - 88 * s, oy = 960 + 211 * s + 80;
-  const sw = lt(18.3);
+  const lt = (t) => t - 16.09, s = 3.2, ox = 540 - 88 * s, oy = 960 + 211 * s + 80, sw = lt(18.3);
   return [<BoxInside />,
-    <L anim={[showBetween(0, sw, d)]}><Pigeon ox={ox} oy={oy} s={s} mood="neutral" /></L>,
+    <LP ox={ox} oy={oy} s={s} mood="neutral" d={d} seed={6} show={showBetween(0, sw, d)} amp={0.012} />,
     <L anim={[showBetween(sw, d, d), { property: "offsetX", keyframes: [{ at: 0, value: 0 }, { at: sw, value: 0 }, { at: sw + 0.06, value: 22 }, { at: sw + 0.12, value: -18 }, { at: sw + 0.18, value: 12 }, { at: sw + 0.24, value: 0 }, { at: d - 0.02, value: 0 }] }]}>
       <Pigeon ox={ox} oy={oy} s={s} mood="shock" /></L>,
-    <PopChip x={680} y={1500} text="?!" t={sw} color={C.pink2} size={90} />];
+    ...Label({ x: 700, y: 1480, text: "?!", t: sw, d, color: C.pink2, size: 90 }),
+    <Dust n={20} color="#FFFFFF" dur={d} />, <Bokeh d={d} seed={13} dir={-1} />];
 }
 // 5 the accident loop 19.45–26.57
 export function S5(d) {
-  const lt = (t) => t - 19.45, ox = 420, oy = 1560, s = 1.9;
-  const t1 = lt(20.85), t2 = lt(22.3), t3 = lt(24.8);
-  const A = vis([[0, 1], [t1, 0], [t2, 1], [t3, 0]]), B = vis([[0, 0], [t1, 1], [t2, 0]]), Hp = vis([[0, 0], [t3, 1]]);
+  const lt = (t) => t - 19.45, ox = 420, oy = 1560, s = 1.9, t1 = lt(20.85), t2 = lt(22.3), t3 = lt(24.8);
   return [<BoxInside />,
-    <L anim={[A]}><Pigeon ox={ox} oy={oy} s={s} mood="neutral" /></L>,
-    <L anim={[B]}><Pigeon ox={ox} oy={oy} s={s} fx={-1} mood="focused" /></L>,
-    <L anim={[Hp]}><Pigeon ox={ox} oy={oy} s={s} mood="happy" peck={0.5} /></L>,
+    <LP ox={ox} oy={oy} s={s} mood="neutral" d={d} seed={8} show={vis([[0, 1], [t1, 0], [t2, 1], [t3, 0]])} />,
+    <LP ox={ox} oy={oy} s={s} fx={-1} mood="focused" d={d} seed={8} show={vis([[0, 0], [t1, 1], [t2, 0]])} />,
+    <LP ox={ox} oy={oy} s={s} mood="happy" peck={0.5} d={d} seed={8} show={vis([[0, 0], [t3, 1]])} />,
     <L anim={fall(lt(21.15), 1500, 0.4)}>{Grain(900, 1330, 26)}{Grain(960, 1334, 22)}</L>,
     <L anim={fall(lt(24.75), 1500, 0.4)}>{Grain(1010, 1330, 24)}{Grain(850, 1334, 22)}{Grain(940, 1326, 20)}</L>,
-    <PopChip x={90} y={620} text="turn #1" t={t1} color={C.vio} size={40} />,
-    <PopChip x={90} y={720} text="turn #2" t={t2} color={C.vio} size={40} />,
-    <PopChip x={560} y={680} text="+15 s" t={lt(23.4)} color={C.orange} size={52} />,
-    <PopChip x={240} y={880} text="PROOF!" t={lt(25.72)} color={C.pink2} size={110} rot={-8} />];
+    <Ticker x={70} y={620} w={300} pairs={[[t1, "turns: 1"], [t2, "turns: 2"]]} d={d} size={44} color={C.vio} />,
+    <Ticker x={600} y={640} w={260} pairs={count(0, 15, lt(23.36), 1.3, (v) => `+${v} s`, 15)} d={d} size={52} color={C.orange} />,
+    <frame x={240} y={880} width={600} height={150} layout="none" origin="center" animate={[...pop(lt(25.72), 2.2), { property: "rotation", from: -8, to: -8, at: 0, duration: 0.1 }]}>
+      <rect x={0} y={0} width={600} height={150} radius={18} fill={C.pink2} shadow={{ x: 0, y: 10, blur: 24, color: "#0d062877" }} />
+      <text x={0} y={20} width={600} align="center" fontFamily="Metropolis" fontWeight={800} fontSize={110} color="#FFFFFF">PROOF!</text></frame>,
+    <Dust n={24} color="#FFFFFF" dur={d} />, <Bokeh d={d} seed={15} />];
 }
 // 6 loop diagram 26.57–29.77
 export function S6(d) {
@@ -92,14 +95,15 @@ export function S6(d) {
   }
   return [<rect x={-200} y={-200} width={W + 400} height={H + 400} fill={lin(180, [0, C.night0], [1, C.night1])} />,
     <Glow x={cx} y={cy} r={620} color={C.vio} op={0.5} />,
-    <L px={cx} py={cy} anim={[{ property: "rotation", from: 0, to: 140, at: 0, duration: d, easing: "linear" }]}>{ring}</L>,
+    <L px={cx} py={cy} anim={[{ property: "rotation", from: 0, to: 160, at: 0, duration: d, easing: "linear" }]}>{ring}</L>,
     <TimerDial cx={cx} cy={cy} r={150} p={0} hand={false} />,
     <Hand cx={cx} cy={cy} r={150} deg0={0} rate={110} d={d} />,
-    <PopChip x={430} y={560} text="MOVE" t={0.05} color={C.vio} size={50} />,
-    <PopChip x={760} y={1300} text="FOOD" t={0.35} color={C.orange} size={50} />,
-    <PopChip x={90} y={1300} text="AGAIN" t={0.65} color={C.pink2} size={50} />,
+    ...Label({ x: 430, y: 560, text: "MOVE", t: 0.05, d, color: C.vio, size: 50 }),
+    ...Label({ x: 760, y: 1300, text: "FOOD", t: 0.35, d, color: C.orange, size: 50 }),
+    ...Label({ x: 90, y: 1300, text: "AGAIN", t: 0.65, d, color: C.pink2, size: 50 }),
     <rect x={190} y={1600} width={700} height={50} radius={25} fill={C.night2} />,
     ...Array.from({ length: 10 }, (_, i) => <rect x={196 + i * 69} y={1606} width={62} height={38} radius={19} fill={i < 2 ? C.pink : (i < 6 ? C.pink3 : C.yellow)}
       animate={i < 2 ? [] : [vis([[0, 0], [lt(28.3) + (i - 2) * 0.1, 1]])]} />),
-    <text x={190} y={1680} width={700} align="center" fontFamily="Metropolis" fontWeight={800} fontSize={40} color={C.cream}>habit strength</text>];
+    <Ticker x={390} y={1680} w={300} pairs={count(20, 100, lt(28.2), 0.85, (v) => `${v}%`, 16)} d={d} size={46} color={C.pink2} />,
+    <Dust n={24} color="#F76BA6" dur={d} />, <Bokeh d={d} seed={17} dir={-1} />];
 }

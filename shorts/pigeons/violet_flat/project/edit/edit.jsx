@@ -12,8 +12,11 @@ const SC = [
 ];
 function Scene([t0, t1, F, push, ent], i) {
   const d = t1 - t0, crash = i === 3; // S4 ends with a crash zoom into the eye
-  const inner = [{ property: "scale", from: 1, to: push, at: 0, duration: crash ? d - 0.35 : d, easing: "linear" }];
-  if (crash) inner.push({ property: "scale", from: push, to: 7, at: d - 0.35, duration: 0.33, easing: "ease-in" });
+  const out = i % 3 === 1; // every third scene pulls out instead of pushing in
+  const big = 1 + (push - 1) * 2.2, dx = (i % 2 ? 1 : -1) * 26, dy = (i % 4 < 2 ? 1 : -1) * 18;
+  const inner = [{ property: "scale", from: out ? big : 1.04, to: out ? 1.04 : big, at: 0, duration: crash ? d - 0.35 : d, easing: "ease-in-out" },
+    { property: "offsetX", from: -dx, to: dx, at: 0, duration: d, easing: "ease-in-out" }, { property: "offsetY", from: -dy, to: dy, at: 0, duration: d, easing: "ease-in-out" }];
+  if (crash) inner.push({ property: "scale", from: big, to: 7, at: d - 0.35, duration: 0.33, easing: "ease-in" });
   const outer = [];
   if (ent === "zoom") outer.push({ property: "scale", from: 1.25, to: 1, at: 0, duration: 0.3, easing: "ease-out" }, { property: "opacity", from: 0, to: 1, at: 0, duration: 0.12, easing: "linear" });
   if (ent === "whip") outer.push({ property: "offsetX", from: 900, to: 0, at: 0, duration: 0.22, easing: "ease-out" }, { property: "blur", from: 30, to: 0, at: 0, duration: 0.22, easing: "ease-out" });
