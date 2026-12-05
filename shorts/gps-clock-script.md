@@ -1,11 +1,11 @@
 # The Clock They Set Wrong on Purpose
 
-The first atomic clock in orbit flew with a switch, because nobody was sure Einstein was right about it.
+นาฬิกาอะตอมเรือนแรกในวงโคจรขึ้นไปพร้อมสวิตช์ตัวหนึ่ง เพราะไม่มีใครแน่ใจว่าไอน์สไตน์พูดถูกเรื่องนี้
 
-- **Where and when:** United States, the NTS-2 satellite, launched June 1977
-- **The turn:** The clock runs fast in orbit, and every GPS clock since is built to run slow on the ground.
-- **Style:** Full 3D
-- **Script:** 9 lines, 187 words, about 64 seconds read aloud.
+- **ที่ไหนและเมื่อไร:** สหรัฐอเมริกา ดาวเทียม NTS-2 ปล่อยขึ้นเดือนมิถุนายน 1977
+- **จุดหักมุม:** นาฬิกาเดินเร็วขึ้นในวงโคจร และนาฬิกา GPS ทุกเรือนหลังจากนั้นถูกสร้างให้เดินช้าบนพื้นโลก
+- **สไตล์:** Full 3D
+- **สคริปต์:** 9 บรรทัด 187 คำ อ่านออกเสียงประมาณ 64 วินาที
 
 1. Every GPS satellite above you carries an atomic clock set wrong on purpose. Before launch... engineers make it tick slow.
 2. You see, your phone finds you by timing. Each satellite calls out the time, and the signal takes a moment to arrive.
@@ -17,22 +17,22 @@ The first atomic clock in orbit flew with a switch, because nobody was sure Eins
 8. Thirty-eight millionths of a second a day. Miles of error by tomorrow. So every GPS clock since ticks slow on the ground... to keep time in the sky.
 9. Next time your map finds you on the first try... that's Einstein, checked by a clock, in your pocket.
 
-## Alternative hooks
+## Alternative hooks (ประโยคเปิดทางเลือก ใช้แทนบรรทัดที่ 1 ได้)
 
 - In 1977, America launches its first atomic clock into space... with a correction switched off. Because nobody is sure Einstein was right.
 - The clock that tells your phone where you are runs thirty-eight millionths of a second fast every day. And that's on purpose.
 
-## Check before you publish
+## Check before you publish (ตรวจก่อนเผยแพร่)
 
-- **Verify:**
-  - NTS-2 launched in June 1977 and carried the first cesium atomic clock in orbit. The relativity correction was built into a frequency synthesizer, left off for about 20 days while the clock rate was measured, then switched on. The measured shift matched prediction to within about 1 percent. Sources: [NRL report on NTS-2 (DTIC)](https://apps.dtic.mil/sti/html/tr/ADA058591/index.html), [Matters of Gravity newsletter, 1997 (arXiv)](https://arxiv.org/pdf/gr-qc/9702010), [Ashby, Living Reviews in Relativity](https://link.springer.com/article/10.12942%2Flrr-2003-1)
-  - "Some still doubted him": the 1997 newsletter says that at launch "there were some who doubted that relativistic effects were real".
-  - About 7 microseconds a day slower from speed, about 45 faster from weaker gravity, net about 38 fast. Uncorrected, position errors would grow about 10 to 11 km (6 to 7 miles) a day. Sources: [Ohio State, Pogge](https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps), [Ashby, Physics Today](https://physicstoday.aip.org/features/relativity-and-the-global-positioning-system)
-  - GPS satellite clocks are set before launch to 10.22999999543 MHz instead of 10.23 MHz. Sources: [Navipedia (ESA)](https://gssc.esa.int/navipedia/index.php/Relativistic_Clock_Correction), [Penn State GEOG 862](https://courses.ems.psu.edu/geog862/node/1714)
-  - Light travels about 30 cm (one foot) per nanosecond, so 1 microsecond is about 300 m (about 1,000 ft).
-- **Careful wording:**
-  - Line 8 is the only "what if" line: "miles of error by tomorrow" describes what would happen without the correction. It is a textbook estimate, not something that happened. Today small residual effects are also corrected in the broadcast data and by receivers, so the script says the clocks "tick slow on the ground" and does not claim that the factory offset alone does everything.
-  - NTS-2 was a navigation test satellite that came before the operational GPS satellites, so line 4 does not call it a GPS satellite.
-  - Popular versions say "Einstein saves your GPS every day." The script keeps to what was measured.
-- **Staged:** none. "They leave it off and watch" summarizes the documented 20-day measurement.
-- **Safe to publish:** Clean. The program was military (US Navy and Air Force): show a generic satellite with no insignia or flags.
+- **ข้อเท็จจริงที่ต้องยืนยัน:**
+  - NTS-2 ปล่อยขึ้นในเดือนมิถุนายน 1977 และบรรทุกนาฬิกาอะตอมซีเซียมเรือนแรกในวงโคจร ตัวแก้ค่าสัมพัทธภาพติดตั้งอยู่ในเครื่องสังเคราะห์ความถี่ ซึ่งถูกปิดไว้ราว 20 วันระหว่างวัดอัตราการเดินของนาฬิกา แล้วจึงเปิดใช้ ค่าที่วัดได้ตรงกับที่ทำนายไว้ภายในประมาณ 1 เปอร์เซ็นต์ แหล่งที่มา: [NRL report on NTS-2 (DTIC)](https://apps.dtic.mil/sti/html/tr/ADA058591/index.html), [Matters of Gravity newsletter, 1997 (arXiv)](https://arxiv.org/pdf/gr-qc/9702010), [Ashby, Living Reviews in Relativity](https://link.springer.com/article/10.12942%2Flrr-2003-1)
+  - "Some still doubted him": จดหมายข่าวปี 1997 ระบุว่าในตอนที่ปล่อยดาวเทียม "there were some who doubted that relativistic effects were real" (มีบางคนสงสัยว่าผลของสัมพัทธภาพมีอยู่จริงหรือไม่)
+  - ความเร็วทำให้ช้าลงประมาณ 7 ไมโครวินาทีต่อวัน แรงโน้มถ่วงที่อ่อนลงทำให้เร็วขึ้นประมาณ 45 รวมแล้วเร็วขึ้นประมาณ 38 ถ้าไม่แก้ค่า ความคลาดเคลื่อนของตำแหน่งจะเพิ่มขึ้นราว 10 ถึง 11 กม. (6 ถึง 7 ไมล์) ต่อวัน แหล่งที่มา: [Ohio State, Pogge](https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps), [Ashby, Physics Today](https://physicstoday.aip.org/features/relativity-and-the-global-positioning-system)
+  - นาฬิกาดาวเทียม GPS ถูกตั้งไว้ก่อนปล่อยที่ 10.22999999543 MHz แทน 10.23 MHz แหล่งที่มา: [Navipedia (ESA)](https://gssc.esa.int/navipedia/index.php/Relativistic_Clock_Correction), [Penn State GEOG 862](https://courses.ems.psu.edu/geog862/node/1714)
+  - แสงเดินทางประมาณ 30 ซม. (หนึ่งฟุต) ต่อนาโนวินาที ดังนั้น 1 ไมโครวินาทีเท่ากับประมาณ 300 ม. (ราว 1,000 ฟุต)
+- **การใช้ถ้อยคำอย่างระมัดระวัง:**
+  - บรรทัดที่ 8 เป็นบรรทัด "what if" เพียงบรรทัดเดียว: "miles of error by tomorrow" อธิบายสิ่งที่จะเกิดขึ้นถ้าไม่มีการแก้ค่า เป็นค่าประมาณตามตำรา ไม่ใช่สิ่งที่เกิดขึ้นจริง ปัจจุบันผลกระทบเล็ก ๆ ที่เหลืออยู่ยังถูกแก้ในข้อมูลที่ดาวเทียมส่งและในเครื่องรับด้วย สคริปต์จึงพูดว่านาฬิกา "tick slow on the ground" และไม่อ้างว่าการตั้งค่าจากโรงงานอย่างเดียวทำทุกอย่าง
+  - NTS-2 เป็นดาวเทียมทดสอบระบบนำทางที่มาก่อนดาวเทียม GPS ที่ใช้งานจริง บรรทัดที่ 4 จึงไม่เรียกมันว่าดาวเทียม GPS
+  - เวอร์ชันที่แพร่หลายมักพูดว่า "ไอน์สไตน์ช่วย GPS ของคุณทุกวัน" สคริปต์นี้ยึดตามสิ่งที่วัดได้จริง
+- **ฉากที่จำลองขึ้น:** ไม่มี "They leave it off and watch" เป็นการสรุปการวัดผล 20 วันที่มีบันทึกไว้
+- **ความปลอดภัยในการเผยแพร่:** ใช้ได้ โครงการนี้เป็นของทหาร (กองทัพเรือและกองทัพอากาศสหรัฐฯ) ให้ใช้ดาวเทียมแบบทั่วไป ไม่มีเครื่องหมายหรือธง

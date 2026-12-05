@@ -1,48 +1,48 @@
-# Five original Short ideas (history, everyday things, science and psychology)
+# ไอเดีย Shorts ต้นฉบับ 5 เรื่อง (ประวัติศาสตร์, ของใช้ในชีวิตประจำวัน, วิทยาศาสตร์และจิตวิทยา)
 
-## 1. The Clock They Set Wrong on Purpose  (Recommended)
-- **Question:** Why does every GPS satellite carry a clock that is deliberately set wrong?
-- **Opening line:** "Every GPS satellite above you carries an atomic clock set wrong on purpose."
-- **Outline:** Your phone finds you by timing → a millionth of a second of error means about 1,000 ft → in 1977 the first atomic clock in orbit flies with a relativity correction switched off → it runs fast, as Einstein predicted → since then every GPS clock is set slow on the ground. Ending: the map in your pocket is a working test of relativity.
-- **Kind:** True story. One clearly marked "what if": the miles of error you would get without the correction.
-- **Style:** Full 3D, because one camera move from a phone up to orbit shows both the change in scale and the two effects on the clock.
-- **Safe to publish:** Clean (show a generic satellite, no military insignia).
+## 1. The Clock They Set Wrong on Purpose (แนะนำ)
+- **คำถาม:** ทำไมดาวเทียม GPS ทุกดวงถึงมีนาฬิกาที่ตั้งให้ผิดโดยตั้งใจ?
+- **ประโยคเปิด:** "Every GPS satellite above you carries an atomic clock set wrong on purpose."
+- **โครงเรื่อง:** มือถือหาตำแหน่งเราจากการจับเวลาสัญญาณ → เวลาคลาดไปหนึ่งในล้านวินาทีทำให้ตำแหน่งพลาดราว 1,000 ฟุต → ปี 1977 นาฬิกาอะตอมเรือนแรกขึ้นสู่วงโคจรโดยยังไม่เปิดตัวแก้ค่าสัมพัทธภาพ → นาฬิกาเดินเร็วขึ้นตามที่ไอน์สไตน์ทำนาย → ตั้งแต่นั้นนาฬิกา GPS ทุกเรือนถูกตั้งให้เดินช้าบนพื้นโลก ตอนจบ: แผนที่ในกระเป๋าคุณคือการทดสอบทฤษฎีสัมพัทธภาพที่ใช้งานได้จริง
+- **ประเภท:** เรื่องจริง มี "what if" หนึ่งบรรทัดที่ระบุชัด คือระยะคลาดเคลื่อนหลายไมล์ถ้าไม่มีการแก้ค่า
+- **สไตล์:** Full 3D เพราะกล้องเคลื่อนต่อเนื่องจากมือถือขึ้นไปถึงวงโคจร แสดงได้ทั้งการเปลี่ยนสเกลและผลสองอย่างที่มีต่อนาฬิกา
+- **ความปลอดภัยในการเผยแพร่:** ใช้ได้ (ใช้ดาวเทียมแบบทั่วไป ไม่มีเครื่องหมายทางทหาร)
 
 ## 2. The Barcode That Began as Lines in the Sand
-- **Question:** How did a man sitting on a beach end up inventing the stripes on everything you buy?
-- **Opening line:** "The code on every grocery item you've ever bought started as finger marks in the sand."
-- **Outline:** In 1948–49 a grocery chain wants checkout automated → Joseph Woodland, at the beach in Miami, draws Morse dots and dashes in the sand → he drags them downward into thin and thick lines → the bull's-eye patent of 1952 is decades ahead of the scanners → in 1974 a pack of gum is the first product scanned at a checkout. Ending: the laser reads light and dark the way his fingers drew them.
-- **Kind:** True story / how it works.
-- **Style:** 8-bit, because a scanning beam reading bars into a growing number is a natural pixel cutaway.
-- **Safe to publish:** Clean. Careful: the 1974 code was IBM's UPC design, not his original bull's-eye.
+- **คำถาม:** ผู้ชายที่นั่งอยู่บนชายหาดกลายเป็นคนคิดค้นแถบเส้นบนสินค้าทุกชิ้นที่คุณซื้อได้อย่างไร?
+- **ประโยคเปิด:** "The code on every grocery item you've ever bought started as finger marks in the sand."
+- **โครงเรื่อง:** ช่วงปี 1948–49 มีความต้องการให้จุดชำระเงินทำงานอัตโนมัติ → Joseph Woodland อยู่ที่ชายหาดในไมอามี วาดจุดและขีดของรหัสมอร์สลงบนทราย → เขาลากมันลงมาเป็นเส้นบางและเส้นหนา → สิทธิบัตรแบบวงกลมซ้อน (bull's-eye) ปี 1952 ล้ำหน้าเครื่องสแกนไปหลายสิบปี → ปี 1974 หมากฝรั่งหนึ่งห่อกลายเป็นสินค้าชิ้นแรกที่ถูกสแกนที่จุดชำระเงิน ตอนจบ: เลเซอร์อ่านแสงและเงาแบบเดียวกับที่นิ้วของเขาวาดไว้
+- **ประเภท:** เรื่องจริง / ของทำงานอย่างไร
+- **สไตล์:** 8-bit เพราะลำแสงที่อ่านแถบเส้นออกมาเป็นตัวเลขที่ค่อย ๆ เพิ่มขึ้น เป็นภาพตัดขวางแบบพิกเซลที่เข้ากันโดยธรรมชาติ
+- **ความปลอดภัยในการเผยแพร่:** ใช้ได้ ข้อควรระวัง: รหัสที่ใช้ในปี 1974 คือแบบ UPC ของ IBM ไม่ใช่แบบวงกลมซ้อนดั้งเดิมของเขา
 
 ## 3. The Man Who Couldn't Get the Lead Out of His Lab
-- **Question:** How did trying to measure the age of the Earth lead to taking lead out of gasoline?
-- **Opening line:** "A scientist sets out to find the age of the Earth... and can't, because there's too much lead in the room."
-- **Outline:** Clair Patterson dates a meteorite with uranium and lead → his samples keep showing far too much lead → he builds one of the first ultra-clean labs and gets 4.55 billion years → the question becomes "where is all this lead coming from?" → snow and ice show it falls from the air, with the same signature as city exhaust → an industry-backed expert says the levels are natural, Patterson keeps measuring → leaded gasoline is phased out in the US. Ending: the age of the Earth and cleaner air came from the same clean room.
-- **Kind:** True story.
-- **Style:** 2D stickmen in a 3D world, because the story is driven by a stubborn person, doubters and reactions.
-- **Safe to publish:** With care: no health claims beyond what sources state, no blame on a living person, and no exaggerated "he was silenced" version.
+- **คำถาม:** การพยายามวัดอายุของโลกนำไปสู่การเอาสารตะกั่วออกจากน้ำมันเบนซินได้อย่างไร?
+- **ประโยคเปิด:** "A scientist sets out to find the age of the Earth... and can't, because there's too much lead in the room."
+- **โครงเรื่อง:** Clair Patterson หาอายุอุกกาบาตด้วยยูเรเนียมและตะกั่ว → ตัวอย่างของเขามีตะกั่วมากเกินไปตลอด → เขาสร้างห้องแล็บสะอาดพิเศษแห่งแรก ๆ และได้ตัวเลข 4,550 ล้านปี → คำถามใหม่คือ "ตะกั่วพวกนี้มาจากไหน?" → หิมะและน้ำแข็งแสดงว่ามันตกลงมาจากอากาศ ด้วยลักษณะเดียวกับไอเสียในเมือง → ผู้เชี่ยวชาญที่ได้รับการสนับสนุนจากอุตสาหกรรมบอกว่าระดับนี้เป็นเรื่องธรรมชาติ แต่ Patterson ยังคงวัดต่อไป → สหรัฐฯ ทยอยเลิกใช้น้ำมันเบนซินผสมตะกั่ว ตอนจบ: อายุของโลกและอากาศที่สะอาดขึ้นมาจากห้องสะอาดห้องเดียวกัน
+- **ประเภท:** เรื่องจริง
+- **สไตล์:** ตัวละคร 2D ในโลก 3D เพราะเรื่องขับเคลื่อนด้วยคนหัวรั้นหนึ่งคน คนที่ไม่เชื่อ และปฏิกิริยาของตัวละคร
+- **ความปลอดภัยในการเผยแพร่:** ต้องระวัง: ไม่อ้างเรื่องสุขภาพเกินกว่าที่แหล่งข้อมูลระบุ ไม่กล่าวโทษบุคคลที่ยังมีชีวิตอยู่ และไม่ใช้เวอร์ชันเกินจริงแบบ "เขาถูกปิดปาก"
 
 ## 4. The Road Lights That Wipe Their Own Eyes
-- **Question:** How does a glass reflector set into a road stay clean when thousands of tyres drive over it?
-- **Opening line:** "There's glass set into the middle of the road, and cars drive over it all night. On purpose."
-- **Outline:** Foggy 1930s English roads → Percy Shaw patents a reflecting road stud in 1934 → glass beads with a mirror send headlight beams back toward the driver → the problem is dirt and tyres → the rubber dome sinks when a car hits it and wipes the glass on the way down (a later version also used rainwater). Ending: a road marker that gets cleaner the more it's driven over.
-- **Kind:** How it works.
-- **Style:** Full 3D, because a low camera on the road surface and a cutaway of the dome make the wipe readable.
-- **Safe to publish:** Clean. Careful: the popular "he saw a cat's eyes" origin is one of several accounts, so tell it as a legend or leave it out.
+- **คำถาม:** ตัวสะท้อนแสงที่ทำจากแก้วฝังอยู่บนถนน ยังคงสะอาดได้อย่างไรทั้งที่ล้อรถหลายพันคันวิ่งทับ?
+- **ประโยคเปิด:** "There's glass set into the middle of the road, and cars drive over it all night. On purpose."
+- **โครงเรื่อง:** ถนนในอังกฤษยุค 1930 ที่มีหมอกลงจัด → Percy Shaw จดสิทธิบัตรหมุดสะท้อนแสงบนถนนในปี 1934 → เลนส์แก้วกับกระจกเงาสะท้อนแสงไฟหน้ารถกลับไปหาคนขับ → ปัญหาคือฝุ่นและล้อรถ → โดมยางจะยุบลงเมื่อรถทับ และเช็ดกระจกระหว่างที่จมลง (รุ่นหลังยังใช้น้ำฝนช่วยล้างด้วย) ตอนจบ: หมุดบนถนนที่ยิ่งรถวิ่งทับยิ่งสะอาด
+- **ประเภท:** ของทำงานอย่างไร
+- **สไตล์:** Full 3D เพราะกล้องระดับพื้นถนนและภาพตัดขวางของโดมทำให้เห็นการเช็ดได้ชัด
+- **ความปลอดภัยในการเผยแพร่:** ใช้ได้ ข้อควรระวัง: เรื่องที่ว่า "เขาเห็นตาแมว" เป็นเพียงหนึ่งในหลายเวอร์ชัน ให้เล่าในฐานะตำนานหรือตัดออก
 
 ## 5. The Man Who Memorized Nonsense
-- **Question:** If you forget almost everything you learn, why do you relearn it faster the second time?
-- **Opening line:** "In the 1880s, a German scientist spends years memorizing words that mean nothing. On purpose."
-- **Outline:** Hermann Ebbinghaus invents nonsense syllables so that meaning can't help him → he learns lists, waits, and times himself relearning them → most of it seems gone within a day → but relearning is always faster: something stayed → this "savings" shows that memory fades fast at first, then levels off. Ending: why a short review spread over days beats one long cram.
-- **Kind:** Real experiment (one subject: himself; replicated in 2015).
-- **Style:** 2D stickmen in a 3D world, because one man alone at a desk with a growing pile of cards and his reactions carries the humour.
-- **Safe to publish:** Clean (it's history and explanation, not study "advice" with promises).
+- **คำถาม:** ถ้าเราลืมเกือบทุกอย่างที่เรียนมา ทำไมการเรียนซ้ำครั้งที่สองถึงเร็วกว่า?
+- **ประโยคเปิด:** "In the 1880s, a German scientist spends years memorizing words that mean nothing. On purpose."
+- **โครงเรื่อง:** Hermann Ebbinghaus คิดพยางค์ไร้ความหมายขึ้นมา เพื่อไม่ให้ความหมายช่วยการจำ → เขาท่องรายการ รอ แล้วจับเวลาตัวเองตอนท่องใหม่ → ภายในหนึ่งวันส่วนใหญ่ดูเหมือนหายไป → แต่การท่องใหม่เร็วขึ้นเสมอ แปลว่ามีบางอย่างยังคงอยู่ → "การประหยัด" (savings) นี้แสดงว่าความจำจางหายเร็วในช่วงแรก แล้วค่อย ๆ คงที่ ตอนจบ: ทำไมการทบทวนสั้น ๆ กระจายหลายวันถึงดีกว่าการอัดทีเดียว
+- **ประเภท:** การทดลองจริง (ผู้ถูกทดลองคนเดียวคือตัวเขาเอง และมีการทำซ้ำในปี 2015)
+- **สไตล์:** ตัวละคร 2D ในโลก 3D เพราะชายคนเดียวที่โต๊ะกับกองการ์ดที่สูงขึ้นเรื่อย ๆ และปฏิกิริยาของเขาให้ความขำได้ดี
+- **ความปลอดภัยในการเผยแพร่:** ใช้ได้ (เป็นประวัติศาสตร์และคำอธิบาย ไม่ใช่ "คำแนะนำการเรียน" ที่ให้คำสัญญา)
 
-## Sources checked
+## แหล่งข้อมูลที่ตรวจสอบแล้ว
 - Patterson: [Caltech, "Getting the Lead Out"](https://www.caltech.edu/news/getting-lead-out-47935), [Wikipedia](https://en.wikipedia.org/wiki/Clair_Patterson), [Patterson 1965, Archives of Environmental Health](https://scilit.com/publications/5dce083da1173c6cdd240e5ffa7633ce), [Science History Institute](https://sciencehistory.org/collections/blog/the-legacy-of-industrial-lead)
-- Barcode: [Smithsonian](https://www.smithsonianmag.com/innovation/history-of-bar-code-180956704/), [IBM history: UPC](https://www.ibm.com/history/upc), [History.com, first scan](https://history.com/this-day-in-history/june-26/barcode-scanner-invention-first-use)
-- Road stud: [Wikipedia, Cat's eye (road)](https://en.wikipedia.org/wiki/Cat%27s_eye_(road)), [James Dyson Foundation](https://www.jamesdysonfoundation.co.uk/resources/other-engineering-resources/design-icons/catseyes.html)
+- บาร์โค้ด: [Smithsonian](https://www.smithsonianmag.com/innovation/history-of-bar-code-180956704/), [IBM history: UPC](https://www.ibm.com/history/upc), [History.com, การสแกนครั้งแรก](https://history.com/this-day-in-history/june-26/barcode-scanner-invention-first-use)
+- หมุดสะท้อนแสง: [Wikipedia, Cat's eye (road)](https://en.wikipedia.org/wiki/Cat%27s_eye_(road)), [James Dyson Foundation](https://www.jamesdysonfoundation.co.uk/resources/other-engineering-resources/design-icons/catseyes.html)
 - Ebbinghaus: [Murre & Dros 2015, PLOS ONE](https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928)
-- GPS: see gps-clock-script.md
+- GPS: ดูใน gps-clock-script.md
