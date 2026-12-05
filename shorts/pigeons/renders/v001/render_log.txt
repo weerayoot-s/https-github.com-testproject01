@@ -3,3 +3,41 @@
 frame 1 t=0.00s 11.9s
 00:23.745  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00002.png'
 frame 2 t=0.03s 11.5s
+00:35.899  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00003.png'
+frame 3 t=0.07s 12.2s
+00:47.522  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00004.png'
+frame 4 t=0.10s 11.6s
+00:00.263  blend            | Read blend: "/home/user/https-github.com-testproject01/shorts/pigeons/scenes/pigeons.blend"
+00:12.092  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00005.png'
+frame 5 t=0.13s 11.7s
+00:23.326  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00006.png'
+frame 6 t=0.17s 11.2s
+00:34.902  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00007.png'
+frame 7 t=0.20s 11.6s
+00:46.268  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00008.png'
+frame 8 t=0.23s 11.4s
+00:00.235  blend            | Read blend: "/home/user/https-github.com-testproject01/shorts/pigeons/scenes/pigeons.blend"
+00:07.341  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00001.png'
+frame 1 t=0.00s 6.9s
+00:13.784  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00002.png'
+frame 2 t=0.03s 6.4s
+00:20.288  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00003.png'
+frame 3 t=0.07s 6.5s
+00:26.842  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00004.png'
+frame 4 t=0.10s 6.6s
+00:33.511  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00005.png'
+frame 5 t=0.13s 6.7s
+00:39.970  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00006.png'
+frame 6 t=0.17s 6.5s
+00:46.398  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00007.png'
+frame 7 t=0.20s 6.4s
+00:53.036  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00008.png'
+frame 8 t=0.23s 6.6s
+00:59.485  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00009.png'
+frame 9 t=0.27s 6.5s
+01:05.602  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00010.png'
+frame 10 t=0.30s 6.1s
+01:11.492  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00011.png'
+frame 11 t=0.33s 5.9s
+01:17.503  render           | Saved: '/home/user/https-github.com-testproject01/shorts/pigeons/renders/v001/frames/f00012.png'
+frame 12 t=0.37s 6.0s

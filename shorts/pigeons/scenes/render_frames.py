@@ -34,7 +34,7 @@ else:
     a, b = int(pos[1]), int(pos[2])
     step = int(pos[3]) if len(pos) > 3 else 1
     frames = list(range(a, b + 1, step))
-scene.render.resolution_percentage = int(opts.get('pct', 100))
+scene.render.resolution_percentage = int(opts.get('pct', scene.render.resolution_percentage))
 scene.cycles.samples = int(opts.get('samples', scene.cycles.samples))
 if 'threads' in opts:
     scene.render.threads_mode = 'FIXED'
