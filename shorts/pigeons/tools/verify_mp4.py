@@ -41,7 +41,7 @@ times = []
 for c in TL['cuts']:
     times += [c - 0.1, c + 0.1]
 dur = float(info['format']['duration'])
-times += [dur - 3.0, dur - 1.5, dur - 0.5, dur - 1 / 30]
+times += [dur - 3.0, dur - 1.5, dur - 0.5, dur - 2.5 / 30]   # last one = final frame
 thumbs = []
 for t in times:
     p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.3f}', '-i', mp4, '-frames:v', '1', '-f', 'image2pipe',

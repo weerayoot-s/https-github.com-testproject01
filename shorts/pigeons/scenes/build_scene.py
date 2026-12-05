@@ -366,9 +366,13 @@ def build_camera():
         placed.append([f, k])
     for i, (f, k) in enumerate(placed):
         if k['interp'] == 'CONSTANT' and i + 1 < len(placed):
-            n = math.floor(f)
-            placed[i][0] = n + 0.45
-            placed[i + 1][0] = n + 0.5
+            # CONSTANT holds this key until the next one; the jump happens at the next key
+            if placed[i + 1][0] - f < 1.5:      # whip: the cut follows straight after this key
+                n = math.floor(f)
+                placed[i][0] = n + 0.45
+                placed[i + 1][0] = n + 0.5
+            else:                               # a held shot: cut on a half frame at the next key
+                placed[i + 1][0] = math.floor(placed[i + 1][0]) + 0.5
     for f, k in placed:
         CAM.location = k['loc']
         TGT.location = k['tgt']
