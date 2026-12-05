@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Kanit; font-weight: 500; src: url(/node_modules/@fontsource/kanit/files/kanit-thai-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Kanit; font-weight: 700; src: url(/node_modules/@fontsource/kanit/files/kanit-thai-700-normal.woff2) format('woff2'); }
+@font-face { font-family: Kanit; font-weight: 800; src: url(/node_modules/@fontsource/kanit/files/kanit-thai-800-normal.woff2) format('woff2'); }
+@font-face { font-family: KanitL; font-weight: 700; src: url(/node_modules/@fontsource/kanit/files/kanit-latin-700-normal.woff2) format('woff2'); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#c { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#fx { position: absolute; inset: 0; pointer-events: none; }
+#cap { position: absolute; left: 70px; right: 70px; top: 1290px; text-align: center;
+  font-family: Kanit, KanitL, sans-serif; font-weight: 700; font-size: 74px; line-height: 1.25; color: #fff;
+  -webkit-text-stroke: 3px rgba(0,0,0,.85); paint-order: stroke fill;
+  text-shadow: 0 6px 18px rgba(0,0,0,.75); }
+#cap b { color: #ffd23f; font-weight: 800; }
+.lab { position: absolute; font-family: Kanit, KanitL, sans-serif; font-weight: 700; color: #fff;
+  -webkit-text-stroke: 2px rgba(0,0,0,.8); paint-order: stroke fill; text-shadow: 0 4px 14px rgba(0,0,0,.7);
+  white-space: nowrap; transform-origin: center; }
+.chip { padding: 10px 28px; border-radius: 22px; background: rgba(10,16,32,.72); -webkit-text-stroke: 0; border: 3px solid rgba(255,255,255,.25); }
+#timer { position: absolute; top: 170px; left: 0; right: 0; text-align: center; font-family: Kanit, KanitL, sans-serif; }
+#timer .k { font-size: 40px; font-weight: 500; color: #9fd3ff; letter-spacing: 2px; }
+#timer .v { font-size: 150px; font-weight: 800; color: #fff; line-height: 1; text-shadow: 0 0 30px rgba(120,200,255,.6); }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="fx"></div>
+<div id="labels"></div>
+<div id="timer"><div class="k">วินาทีที่</div><div class="v">0</div></div>
+<div id="cap"></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- helpers ----------
+const W = 1080, H = 1920;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const smooth = (t, a, b) => ease(seg(t, a, b));
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+const TL = await (await fetch('/timeline/narration.json')).json();
+const L = TL.lines;               // L[i].start/end, phrases[]
+const ln = i => L[i - 1];
+const ph = (i, k) => L[i - 1].phrases[k];
+const DUR = TL.duration;
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.05, 2000);
+
+// ---------- shared materials ----------
+const M = {
+  cloth: new THREE.MeshStandardMaterial({ color: 0x35558f, roughness: .8 }),
+  skin: new THREE.MeshStandardMaterial({ color: 0xd8a27e, roughness: .6 }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x1b1f2a, roughness: .5 }),
+  suit: new THREE.MeshStandardMaterial({ color: 0xeeeae2, roughness: .7 }),
+  visor: new THREE.MeshStandardMaterial({ color: 0x223355, roughness: .15, metalness: .6 }),
+  metal: new THREE.MeshStandardMaterial({ color: 0x9aa3ad, roughness: .45, metalness: .7 }),
+  metalDark: new THREE.MeshStandardMaterial({ color: 0x4a515b, roughness: .55, metalness: .6 }),
+  panel: null,
+};
+{ // solar panel grid texture (procedural)
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 512; const g = cv.getContext('2d');
+  g.fillStyle = '#10234a'; g.fillRect(0, 0, 256, 512);
+  g.strokeStyle = '#5c7fb8'; g.lineWidth = 3;
+  for (let x = 0; x <= 256; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
+  for (let y = 0; y <= 512; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); }
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  M.panel = new THREE.MeshStandardMaterial({ map: tx, roughness: .3, metalness: .5, emissive: 0x0a1630, emissiveIntensity: .6 });
+}
+
+// ---------- background: stars + earth (procedural, seeded) ----------
+function makeStars(seed, n, r) {
+  const rnd = mulberry32(seed), pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+    pos.set([r * s * Math.cos(th), r * u, r * s * Math.sin(th)], i * 3);
+    const b = .55 + rnd() * .45, warm = rnd();
+    col.set([b, b * (.9 + warm * .1), b * (1.05 - warm * .2)], i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({ size: 2.2, sizeAttenuation: false, vertexColors: true }));
+}
+function earthTexture(seed) {
+  const w = 1024, h = 512, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d'), img = g.createImageData(w, h), rnd = mulberry32(seed);
+  const N = 64, grid = []; for (let i = 0; i < N * N; i++) grid.push(rnd());
+  const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const at = (a, b) => grid[((a % N + N) % N) + ((b % N + N) % N) * N];
+    const sx = xf * xf * (3 - 2 * xf), sy = yf * yf * (3 - 2 * yf);
+    return lerp(lerp(at(xi, yi), at(xi + 1, yi), sx), lerp(at(xi, yi + 1), at(xi + 1, yi + 1), sx), sy); };
+  const fbm = (x, y) => { let v = 0, a = .5, f = 1; for (let o = 0; o < 5; o++) { v += a * vn(x * f, y * f); a *= .5; f *= 2; } return v; };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const lat = Math.abs(y / h - .5) * 2, n = fbm(x / w * 8, y / h * 4), c = fbm(x / w * 16 + 9, y / h * 8 + 3);
+    let r, gg, b;
+    if (n > .53) { const m = (n - .53) * 4; r = 70 + 60 * m; gg = 110 + 30 * m; b = 60; if (lat > .78) { r = gg = b = 235; } }
+    else { const d = (.53 - n) * 3; r = 20; gg = 70 - 30 * d; b = 150 - 40 * d; if (lat > .86) { r = gg = b = 225; } }
+    if (c > .58) { const k = clamp((c - .58) * 5); r = lerp(r, 245, k); gg = lerp(gg, 245, k); b = lerp(b, 250, k); }
+    const i = (y * w + x) * 4; img.data[i] = r; img.data[i + 1] = gg; img.data[i + 2] = b; img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+}
+const atmoMat = new THREE.ShaderMaterial({
+  transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
+  vertexShader: `varying vec3 vN; varying vec3 vP; void main(){ vN=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*p; }`,
+  fragmentShader: `varying vec3 vN; varying vec3 vP; void main(){ float f=pow(1.-abs(dot(normalize(-vP),vN)),2.2); gl_FragColor=vec4(vec3(.35,.65,1.)*f*1.6,f); }`
+});
+
+// ---------- figure (stylized mannequin, original design) ----------
+function makeFigure({ suit = false } = {}) {
+  const g = new THREE.Group();
+  const torsoMat = (suit ? M.suit : M.cloth).clone(); torsoMat.transparent = true;
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.36, .55, 8, 24), torsoMat); torso.position.y = 1.15; g.add(torso);
+  const hips = new THREE.Mesh(new THREE.CapsuleGeometry(.3, .12, 6, 20), suit ? M.suit : M.dark); hips.position.y = .72; g.add(hips);
+  const head = new THREE.Group(); head.position.y = 1.78; g.add(head);
+  head.add(new THREE.Mesh(new THREE.SphereGeometry(.27, 32, 24), M.skin));
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(.282, 32, 16, 0, Math.PI * 2, 0, Math.PI * .45), M.dark); hair.rotation.x = -.35; head.add(hair);
+  const eyes = new THREE.Group(); head.add(eyes);
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 8), M.dark); e.position.set(s * .09, .02, .25); eyes.add(e); }
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(.05, .012, 6, 16, Math.PI), M.dark); mouth.position.set(0, -.1, .25); mouth.rotation.z = Math.PI; head.add(mouth);
+  let helmet = null;
+  if (suit) {
+    helmet = new THREE.Mesh(new THREE.SphereGeometry(.42, 32, 24), new THREE.MeshStandardMaterial({ color: 0xbfd8ff, transparent: true, opacity: .22, roughness: .05, metalness: .2 }));
+    head.add(helmet);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.33, .05, 10, 32), M.metal); ring.rotation.x = Math.PI / 2; ring.position.y = -.3; head.add(ring);
+    const pack = new THREE.Mesh(new THREE.BoxGeometry(.6, .7, .3), M.suit); pack.position.set(0, 1.2, -.42); g.add(pack);
+  }
+  const limb = (r, len, mat) => { const p = new THREE.Group(); const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 6, 14), mat); m.position.y = -len / 2 - r * .3; p.add(m); return p; };
+  const armMat = suit ? M.suit : M.cloth, legMat = suit ? M.suit : M.dark, R = suit ? 1.35 : 1;
+  const armL = limb(.1 * R, .62, armMat), armR = limb(.1 * R, .62, armMat);
+  armL.position.set(-.48, 1.45, 0); armR.position.set(.48, 1.45, 0); g.add(armL, armR);
+  for (const a of [armL, armR]) { const hand = new THREE.Mesh(new THREE.SphereGeometry(.09 * R, 12, 10), suit ? M.metalDark : M.skin); hand.position.y = -.82; a.add(hand); }
+  const legL = limb(.13 * R, .62, legMat), legR = limb(.13 * R, .62, legMat);
+  legL.position.set(-.18, .62, 0); legR.position.set(.18, .62, 0); g.add(legL, legR);
+  // lungs (revealed when torso turns translucent)
+  const lungs = new THREE.Group(); lungs.position.set(0, 1.2, .02); g.add(lungs);
+  const lungMat = new THREE.MeshStandardMaterial({ color: 0xff6f7d, emissive: 0xff3050, emissiveIntensity: .0, roughness: .5, transparent: true, opacity: 0 });
+  for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.SphereGeometry(.16, 24, 18), lungMat); l.scale.set(1, 1.55, .8); l.position.x = s * .15; lungs.add(l); }
+  return { g, torso, torsoMat, head, eyes, mouth, armL, armR, legL, legR, lungs, lungMat, helmet };
+}
+function pose(f, t, { drift = 1, limp = 0 } = {}) {
+  const w = Math.sin(t * 1.3), v = Math.sin(t * 0.9 + 1);
+  f.armL.rotation.z = lerp(-.5 - .25 * w * drift, -.15, limp); f.armR.rotation.z = lerp(.5 + .25 * v * drift, .15, limp);
+  f.armL.rotation.x = lerp(.2 * v, .6, limp); f.armR.rotation.x = lerp(-.2 * w, .6, limp);
+  f.legL.rotation.x = lerp(.25 * w * drift, .35, limp); f.legR.rotation.x = lerp(-.25 * w * drift, .2, limp);
+  f.head.rotation.x = lerp(.08 * v, .5, limp);
+  f.eyes.scale.y = lerp(1, .15, limp);
+}
+
+// ---------- space station ----------
+function makeStation() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 9, 40, 1, false), M.metal); body.rotation.z = Math.PI / 2; g.add(body);
+  for (let i = -4; i <= 4; i += 2) { const r = new THREE.Mesh(new THREE.TorusGeometry(2.22, .07, 8, 40), M.metalDark); r.rotation.y = Math.PI / 2; r.position.x = i; g.add(r); }
+  const pan = (x, y) => { const p = new THREE.Mesh(new THREE.BoxGeometry(5.5, .06, 2.6), M.panel); p.position.set(x, y, -.3); p.rotation.x = .35; g.add(p);
+    const strut = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 3), M.metalDark); strut.rotation.z = Math.PI / 2; strut.position.set(Math.sign(x) * 5.6, y, -.3); g.add(strut); };
+  pan(-8.2, 1.4); pan(-8.2, -1.4); pan(8.2, 1.4); pan(8.2, -1.4);
+  // hatch facing +z
+  const frame = new THREE.Mesh(new THREE.TorusGeometry(.85, .12, 12, 40), M.metalDark); frame.position.set(0, 0, 2.18); g.add(frame);
+  const glow = new THREE.Mesh(new THREE.CircleGeometry(.85, 40), new THREE.MeshBasicMaterial({ color: 0xffe6b0 })); glow.position.set(0, 0, 2.17); g.add(glow);
+  const door = new THREE.Mesh(new THREE.CylinderGeometry(.85, .85, .1, 40), M.metal); door.rotation.x = Math.PI / 2;
+  const hinge = new THREE.Group(); hinge.position.set(.85, 0, 2.2); door.position.set(-.85, 0, .05); hinge.add(door); g.add(hinge);
+  return { g, hinge };
+}
+
+// ---------- scenes ----------
+const scenes = {};
+
+// S-space: orbit, station, figure
+{
+  const s = new THREE.Scene();
+  s.add(makeStars(7, 3000, 900));
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(60, 96, 64), new THREE.MeshStandardMaterial({ map: earthTexture(11), roughness: .9 }));
+  earth.position.set(0, -78, -40); s.add(earth);
+  const atmo = new THREE.Mesh(new THREE.SphereGeometry(63, 64, 48), atmoMat); atmo.position.copy(earth.position); s.add(atmo);
+  const sun = new THREE.DirectionalLight(0xfff2dd, 3.2); sun.position.set(30, 20, 25); s.add(sun);
+  s.add(new THREE.HemisphereLight(0x6f9bff, 0x101018, .55));
+  const st = makeStation(); st.g.position.set(0, 1.5, -6); st.g.rotation.y = -.25; s.add(st.g);
+  const fig = makeFigure(); s.add(fig.g);
+  const rim = new THREE.PointLight(0x9fc8ff, 6, 12); s.add(rim);
+  scenes.space = { s, earth, st, fig, rim };
+}
+
+// S-chamber: 1966-style vacuum chamber (generic), suited tester, hose
+{
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x07090d);
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0x6d7680, roughness: .6, metalness: .5, side: THREE.BackSide });
+  const room = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 9, 48, 1, true), wallMat); room.position.y = 4; s.add(room);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshStandardMaterial({ color: 0x30353c, roughness: .8 })); floor.rotation.x = -Math.PI / 2; s.add(floor);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; const rib = new THREE.Mesh(new THREE.BoxGeometry(.25, 9, .3), M.metalDark); rib.position.set(Math.cos(a) * 5.85, 4, Math.sin(a) * 5.85); rib.rotation.y = -a; s.add(rib); }
+  const lampMat = new THREE.MeshBasicMaterial({ color: 0xfff1cc });
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + .3; const lamp = new THREE.Mesh(new THREE.BoxGeometry(1.4, .12, .3), lampMat); lamp.position.set(Math.cos(a) * 4.2, 7.6, Math.sin(a) * 4.2); lamp.rotation.y = -a; s.add(lamp); }
+  const key = new THREE.SpotLight(0xfff1d6, 120, 30, .6, .5); key.position.set(0, 8, 3); key.target.position.set(0, 1.2, 0); s.add(key, key.target);
+  const amb = new THREE.HemisphereLight(0x9fb4d0, 0x202020, .6); s.add(amb);
+  const warn = new THREE.PointLight(0xff3030, 0, 14); warn.position.set(0, 6, 0); s.add(warn);
+  const door = new THREE.Mesh(new THREE.TorusGeometry(1.4, .22, 12, 40), M.metal); door.position.set(0, 2, -5.75); s.add(door);
+  const doorIn = new THREE.Mesh(new THREE.CircleGeometry(1.4, 40), M.metalDark); doorIn.position.set(0, 2, -5.72); s.add(doorIn);
+  const plat = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.3, .3, 40), M.metalDark); plat.position.y = .15; s.add(plat);
+  const fig = makeFigure({ suit: true }); fig.g.position.y = .3; s.add(fig.g);
+  const valve = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .35, 16), M.metalDark); valve.rotation.x = Math.PI / 2; valve.position.set(.25, 1.25, .45); fig.g.add(valve);
+  const hoseMat = new THREE.MeshStandardMaterial({ color: 0xe0a43c, roughness: .5, emissive: 0x3a2200 });
+  const hose = new THREE.Mesh(new THREE.BufferGeometry(), hoseMat); s.add(hose);
+  // hiss particles
+  const NP = 260, pp = new Float32Array(NP * 3); const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+  const puffs = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xdfefff, size: .06, transparent: true, opacity: .8, depthWrite: false })); s.add(puffs);
+  scenes.chamber = { s, fig, hose, puffs, pp, NP, warn, key, amb, lampMat };
+}
+
+// S-macro: droplet + thermometer + boiling-point dial
+{
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x050914);
+  s.add(makeStars(23, 1500, 600));
+  const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(3, 4, 5); s.add(key);
+  s.add(new THREE.HemisphereLight(0x8fb6ff, 0x0b0b12, .8));
+  const drop = new THREE.Mesh(new THREE.SphereGeometry(1.2, 64, 48), new THREE.MeshStandardMaterial({ color: 0x7fc8ff, transparent: true, opacity: .45, roughness: .05, metalness: .1 }));
+  drop.position.set(-.55, .4, 0); s.add(drop);
+  const NB = 70; const bubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 10), new THREE.MeshStandardMaterial({ color: 0xe8f6ff, transparent: true, opacity: .85, roughness: .1 }), NB); s.add(bubbles);
+  // thermometer
+  const th = new THREE.Group(); th.position.set(1.55, .2, 0); s.add(th);
+  th.add(new THREE.Mesh(new THREE.CapsuleGeometry(.16, 2.6, 8, 20), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .25, roughness: .05 })));
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.24, 20, 16), new THREE.MeshStandardMaterial({ color: 0xff3b3b, emissive: 0x801010 })); bulb.position.y = -1.45; th.add(bulb);
+  const fluid = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, 1, 16), bulb.material); th.add(fluid);
+  // boiling point marker (slides down to 37)
+  const mark = new THREE.Mesh(new THREE.BoxGeometry(.6, .05, .05), new THREE.MeshBasicMaterial({ color: 0x5fd0ff })); th.add(mark);
+  scenes.macro = { s, drop, bubbles, NB, th, fluid, mark };
+}
+
+// S-alveolus: air sac + capillary + O2 particles
+{
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x12060a);
+  const key = new THREE.DirectionalLight(0xfff0f0, 2.2); key.position.set(2, 3, 5); s.add(key);
+  s.add(new THREE.HemisphereLight(0xffb0c0, 0x200810, .9));
+  const sac = new THREE.Mesh(new THREE.SphereGeometry(1.5, 64, 48), new THREE.MeshStandardMaterial({ color: 0xffa3b4, transparent: true, opacity: .32, roughness: .4, side: THREE.DoubleSide, depthWrite: false }));
+  s.add(sac);
+  const pts = []; for (let i = 0; i <= 200; i++) { const u = i / 200, a = u * Math.PI * 2 * 3.2; pts.push(new THREE.Vector3(Math.cos(a) * 1.62 * Math.sin(u * Math.PI * .9 + .15), lerp(1.3, -1.3, u), Math.sin(a) * 1.62 * Math.sin(u * Math.PI * .9 + .15))); }
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const vesselMat = new THREE.MeshStandardMaterial({ color: 0xd2182c, roughness: .45, emissive: 0x400008 });
+  const vessel = new THREE.Mesh(new THREE.TubeGeometry(curve, 400, .13, 12, false), vesselMat); s.add(vessel);
+  const NO = 90; const o2 = new THREE.InstancedMesh(new THREE.SphereGeometry(.07, 12, 10), new THREE.MeshStandardMaterial({ color: 0x6fd6ff, emissive: 0x1a6aa0, emissiveIntensity: 1.2 }), NO); s.add(o2);
+  scenes.alv = { s, sac, curve, vesselMat, o2, NO };
+}
+
+// S-plane: cabin wall with oval window, sky outside
+{
+  const s = new THREE.Scene();
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide,
+    vertexShader: `varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `varying vec3 vP; void main(){ float h=normalize(vP).y; vec3 c=mix(vec3(.75,.86,1.),vec3(.18,.42,.86),clamp(h*2.2+.2,0.,1.)); gl_FragColor=vec4(c,1.); }` }));
+  s.add(sky);
+  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 });
+  const rnd = mulberry32(5); const clouds = new THREE.Group(); s.add(clouds);
+  for (let i = 0; i < 40; i++) { const c = new THREE.Group(); for (let k = 0; k < 5; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(4 + rnd() * 4, 16, 12), cloudMat); b.position.set(k * 5 - 10, rnd() * 2, rnd() * 4); b.scale.y = .55; c.add(b); } c.position.set(rnd() * 240 - 120, -30 - rnd() * 10, -40 - rnd() * 160); clouds.add(c); }
+  s.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.4)); const sun = new THREE.DirectionalLight(0xfff0dd, 2); sun.position.set(-1, 2, 1); s.add(sun);
+  // wall with oval hole
+  const shape = new THREE.Shape(); shape.moveTo(-6, -8); shape.lineTo(6, -8); shape.lineTo(6, 8); shape.lineTo(-6, 8); shape.lineTo(-6, -8);
+  const hole = new THREE.Path(); hole.absellipse(0, 0, 1.15, 1.65, 0, Math.PI * 2, false); shape.holes.push(hole);
+  const wall = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: .5, bevelEnabled: true, bevelThickness: .12, bevelSize: .12, bevelSegments: 4, curveSegments: 64 }), new THREE.MeshStandardMaterial({ color: 0xe9e6df, roughness: .8 }));
+  wall.position.z = -.5; s.add(wall);
+  const pane = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshStandardMaterial({ color: 0xbfe0ff, transparent: true, opacity: .12, roughness: .05 })); pane.scale.set(1.15, 1.65, 1); pane.position.z = -.3; s.add(pane);
+  const shade = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), new THREE.MeshStandardMaterial({ color: 0xd9d4ca })); shade.position.set(0, 2.1, .02); s.add(shade);
+  const cabinLight = new THREE.PointLight(0xfff2dc, 8, 20); cabinLight.position.set(0, 2, 5); s.add(cabinLight);
+  // pressure glow ring around the window
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1, .03, 8, 80), new THREE.MeshBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: 0 })); ring.scale.set(1.35, 1.9, 1); ring.position.z = .08; s.add(ring);
+  scenes.plane = { s, clouds, ring };
+}
+
+// ---------- overlay helpers ----------
+const labelsEl = document.getElementById('labels'), capEl = document.getElementById('cap'), fxEl = document.getElementById('fx');
+const timerEl = document.getElementById('timer'), timerV = timerEl.querySelector('.v');
+function labels(list) {
+  labelsEl.innerHTML = list.filter(l => l.o > .01).map(l =>
+    `<div class="lab ${l.chip ? 'chip' : ''}" style="left:${l.x}px;top:${l.y}px;font-size:${l.size || 56}px;color:${l.color || '#fff'};opacity:${l.o};transform:translate(-50%,-50%) scale(${l.s || 1})">${l.text}</div>`).join('');
+}
+const HILITE = ['ปอด', 'เดือด', 'ออกซิเจน', 'กลับด้าน', 'หมดสติ', 'ห้องแรงดัน', '1966', 'NASA', 'ไม่ระเบิด', 'ไม่แข็งตาย', 'ปอดฉีก', 'บวม', 'แรงดัน'];
+function caption(t) {
+  let txt = '';
+  for (const l of L) for (const p of l.phrases) if (t >= p.start - .05 && t < p.end + .12) txt = p.text;
+  let h = txt; for (const w of HILITE) h = h.split(w).join(`<b>${w}</b>`);
+  h = h.replace(/<b>(.*?)<\/b>/g, (m) => m).replace(/<b>([^<]*)<b>([^<]*)<\/b>([^<]*)<\/b>/g, '<b>$1$2$3</b>');
+  capEl.innerHTML = h;
+}
+// story clock: dramatized seconds since exposure, keyed to narration beats
+function storySeconds(t) {
+  const k = [[ln(2).start, 0], [ln(3).start + 1.2, 4], [ln(6).start, 10], [ph(8, 0).end, 15]];
+  if (t < k[0][0]) return null;
+  for (let i = 0; i < k.length - 1; i++) if (t < k[i + 1][0]) return Math.floor(lerp(k[i][1], k[i + 1][1], seg(t, k[i][0], k[i + 1][0])));
+  return 15;
+}
+
+// ---------- shots ----------
+// boundaries at the midpoints of the gaps between lines
+const B = [0]; for (let i = 1; i < 9; i++) B.push((L[i - 1].end + L[i].start) / 2); B.push(DUR);
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+
+function shotSpace(t, u, mode) {
+  const S = scenes.space; const f = S.fig;
+  S.earth.rotation.y = t * .01; S.st.g.rotation.x = Math.sin(t * .1) * .03;
+  S.st.hinge.rotation.y = -smooth(t, .2, 1.6) * 1.9;
+  let fp, out = smooth(t, .4, 4.5);
+  fp = v3(lerp(0, .7, out), lerp(1.2, .4, out), lerp(-3.9, .5, out));
+  f.g.position.copy(fp); f.g.rotation.set(Math.sin(t * .35) * .25, lerp(0, .5, out) + Math.sin(t * .2) * .2, Math.sin(t * .3) * .2 + (mode === 'limp' ? .4 : 0));
+  S.rim.position.set(fp.x - 2, fp.y + 2, fp.z + 1.5);
+  let swell = 1, lungs = 0, lungPulse = 0, limp = 0;
+  if (mode === 'hook') { lungs = smooth(t, ph(1, 4).start - .2, ph(1, 4).start + .5); lungPulse = lungs; }
+  if (mode === 'swell') { swell = 1 + .09 * smooth(t, ln(5).start + .2, ln(5).start + 2.6); }
+  if (mode === 'limp') { limp = smooth(t, ln(8).start + .3, ph(8, 1).end); swell = 1.09; }
+  f.g.scale.set(swell, lerp(1, swell, .6), swell);
+  pose(f, t, { limp });
+  f.torsoMat.opacity = 1 - .72 * lungs; f.torsoMat.depthWrite = lungs < .5;
+  f.lungMat.opacity = lungs; f.lungMat.emissiveIntensity = lungPulse * (.6 + .5 * Math.sin(t * 7));
+  // camera
+  if (mode === 'hook') {
+    const k = smooth(t, 0, 8.6);
+    camera.position.set(lerp(3.5, fp.x + .3, k), lerp(3.2, fp.y + 1.3, k), lerp(9, fp.z + 3.6, k));
+    camera.lookAt(lerp(0, fp.x, k), lerp(1.2, fp.y + 1.1, k), lerp(-5, fp.z, k));
+  } else {
+    const a = mode === 'swell' ? .3 + u * .25 : .6 - u * .2, r = mode === 'swell' ? 4.8 - u * .5 : 4.2 + u * 1.6;
+    camera.position.set(fp.x + Math.sin(a) * r, fp.y + 1.3 + (mode === 'limp' ? u * .8 : 0), fp.z + Math.cos(a) * r);
+    camera.lookAt(fp.x, fp.y + 1.1, fp.z);
+  }
+  camera.fov = 42; camera.updateProjectionMatrix();
+  return S.s;
+}
+
+function shotLungs(t, u) { // line 2: close-up cutaway, lungs over-expand
+  const S = scenes.space, f = S.fig;
+  f.g.position.set(.7, .4, .5); f.g.rotation.set(0, .15, 0); f.g.scale.set(1, 1, 1); pose(f, t, { drift: .3 });
+  f.torsoMat.opacity = .25; f.torsoMat.depthWrite = false; f.lungMat.opacity = 1;
+  const hold = seg(t, ph(2, 1).start, ph(2, 1).end), expand = smooth(t, ph(2, 3).start, ph(2, 3).end + .2);
+  const sc = 1 + .12 * hold + .32 * expand; f.lungs.scale.setScalar(sc);
+  const danger = smooth(t, ph(2, 3).start + .4, ph(2, 3).end);
+  f.lungMat.emissiveIntensity = .3 + 1.6 * danger * (.6 + .4 * Math.sin(t * 18));
+  f.lungMat.color.setRGB(1, lerp(.44, .2, danger), lerp(.49, .25, danger));
+  const z = lerp(4.6, 3.7, ease(u));
+  camera.position.set(.7 + .6, 1.75, .5 + z); camera.lookAt(.7, 1.35, .5); camera.fov = 38; camera.updateProjectionMatrix();
+  f.armL.rotation.z = -.9; f.armR.rotation.z = .9; // arms out, lungs visible
+  return S.s;
+}
+
+function shotMacro(t, u) { // line 3: saliva boils at body temperature
+  const S = scenes.macro;
+  const l3 = ln(3), boil = smooth(t, ph(3, 1).start, ph(3, 1).end);
+  // bubbles: deterministic per index
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion();
+  for (let i = 0; i < S.NB; i++) {
+    const r = mulberry32(100 + i); const ph0 = r(), sp = .6 + r() * .9, ang = r() * Math.PI * 2, rad = Math.sqrt(r()) * .85;
+    const life = ((t * sp + ph0) % 1); const on = boil * (i / S.NB < boil ? 1 : 0);
+    const y = lerp(-.9, .9, life), sz = on * (.03 + .09 * life) * (1 - Math.pow(life, 8));
+    m.compose(v3(S.drop.position.x + Math.cos(ang) * rad * Math.sqrt(1 - y * y * .8), S.drop.position.y + y, Math.sin(ang) * rad * .7), q, v3(sz, sz, sz));
+    S.bubbles.setMatrixAt(i, m);
+  }
+  S.bubbles.instanceMatrix.needsUpdate = true;
+  S.drop.scale.setScalar(1 + .03 * boil * Math.sin(t * 20));
+  // thermometer: fluid stays at 37; marker (boiling point) slides from 100 to 37
+  const yOf = c => lerp(-1.25, 1.25, c / 110);
+  const fh = yOf(37) + 1.3; S.fluid.scale.y = fh; S.fluid.position.y = -1.3 + fh / 2;
+  const bp = lerp(100, 37, smooth(t, ph(3, 3).start, ph(3, 4).end - .3));
+  S.mark.position.y = yOf(bp);
+  camera.position.set(lerp(.6, .45, u), lerp(.5, .35, u), lerp(7.6, 6.8, ease(u))); camera.lookAt(.5, .15, 0); camera.fov = 42; camera.updateProjectionMatrix();
+  return { s: S.s, bp };
+}
+
+function shotChamber(t, u, mode) {
+  const S = scenes.chamber, f = S.fig;
+  pose(f, t * .4, { drift: .25, limp: mode === 'rescue' ? 1 - smooth(t, ph(8, 3).start + .6, ln(8).end + .3) : 0 });
+  f.g.rotation.y = -.35;
+  // hose: wall port -> suit valve; pops at line 4 phrase 2
+  const popT = ph(4, 1).end - .6;
+  const pop = mode === 'leak' ? seg(t, popT, popT + .9) : 1;
+  const valveW = v3(.25, 1.25 + .3, .45).applyAxisAngle(v3(0, 1, 0), -.35);
+  const wallP = v3(-5.6, 1.4, 1.5);
+  const endP = pop > 0 ? valveW.clone().add(v3(-.4 * easeOut(pop), -1.1 * easeOut(pop), .6 * easeOut(pop))) : valveW;
+  const curve = new THREE.CatmullRomCurve3([wallP, v3(-4, .4, 1.6), v3(-2, .25, 1.4), v3(-.6, .5 - .2 * pop, 1.0 + .3 * pop), endP]);
+  S.hose.geometry.dispose(); S.hose.geometry = new THREE.TubeGeometry(curve, 80, .09, 10, false);
+  // hiss spray from the open valve
+  const spray = mode === 'leak' ? smooth(t, popT, popT + .2) : 0;
+  for (let i = 0; i < S.NP; i++) {
+    const r = mulberry32(500 + i); const life = ((t * (1.2 + r()) + r()) % 1), d = v3(r() - .2, r() - .5, r() + .3).normalize();
+    const p = valveW.clone().add(d.multiplyScalar(life * 1.8 * spray));
+    S.pp.set(spray > 0 ? [p.x, p.y, p.z] : [0, -50, 0], i * 3);
+  }
+  S.puffs.geometry.attributes.position.needsUpdate = true; S.puffs.material.opacity = .8 * spray;
+  S.warn.intensity = mode === 'leak' ? 40 * spray * (Math.sin(t * 9) > 0 ? 1 : .2) : 0;
+  const green = mode === 'rescue' ? smooth(t, ph(8, 3).start, ph(8, 3).start + .8) : 0;
+  S.lampMat.color.setRGB(lerp(1, .55, green), 1, lerp(.8, .7, green));
+  if (mode === 'rescue') { // inrushing air
+    for (let i = 0; i < S.NP; i++) { const r = mulberry32(900 + i); const a = r() * Math.PI * 2, life = ((t * 1.5 + r()) % 1); const R = lerp(5.5, 1, life);
+      S.pp.set(green > 0 ? [Math.cos(a) * R, .5 + r() * 5, Math.sin(a) * R] : [0, -50, 0], i * 3); }
+    S.puffs.geometry.attributes.position.needsUpdate = true; S.puffs.material.opacity = .5 * green;
+  }
+  const a = mode === 'leak' ? lerp(.9, .35, ease(u)) : lerp(.2, -.15, u), r = mode === 'leak' ? lerp(7.5, 5.2, ease(u)) : 5.4;
+  camera.position.set(Math.sin(a) * r, lerp(3.2, 2.4, u), Math.cos(a) * r); camera.lookAt(0, 1.3, 0); camera.fov = 44; camera.updateProjectionMatrix();
+  return S.s;
+}
+
+function shotAlv(t, u, mode) { // lines 6-7: oxygen exchange, then reversed
+  const S = scenes.alv; const m = new THREE.Matrix4(), q = new THREE.Quaternion();
+  const empty = mode === 'normal' ? smooth(t, ph(6, 2).start, ph(6, 2).end) : 1;
+  const rev = mode === 'reverse';
+  for (let i = 0; i < S.NO; i++) {
+    const r = mulberry32(300 + i); const sp = .25 + r() * .25, life = (t * sp + r()) % 1;
+    const inner = v3(r() - .5, r() - .5, r() - .5).normalize().multiplyScalar(r() * 1.1);
+    const onTube = S.curve.getPoint(r());
+    const outside = inner.clone().normalize().multiplyScalar(6);
+    let p, vis = 1;
+    if (!rev) { p = inner.clone().lerp(onTube, ease(life)); vis = 1 - empty; }
+    else { // blood -> sac -> out into space
+      const k = life; p = k < .5 ? onTube.clone().lerp(inner, ease(k * 2)) : inner.clone().lerp(outside, ease((k - .5) * 2));
+      vis = 1 - smooth(life, .85, 1); }
+    const sz = vis; m.compose(p, q, v3(sz, sz, sz)); S.o2.setMatrixAt(i, m);
+  }
+  S.o2.instanceMatrix.needsUpdate = true;
+  const drain = rev ? smooth(t, ln(7).start, ln(7).end) : 0;
+  S.vesselMat.color.setRGB(lerp(.82, .38, drain), lerp(.09, .1, drain), lerp(.17, .35, drain));
+  S.sac.rotation.y = t * .1;
+  const a = rev ? .3 + u * .3 : -.2 + u * .5, r = rev ? lerp(5.2, 6.2, u) : lerp(6.2, 5.0, ease(u));
+  camera.position.set(Math.sin(a) * r, .6, Math.cos(a) * r); camera.lookAt(0, 0, 0); camera.fov = 44; camera.updateProjectionMatrix();
+  return { s: S.s, empty, drain };
+}
+
+function shotSuit(t, u) { // line 9a: suit as wearable pressure room
+  const S = scenes.space;
+  if (!scenes.suitFig) { scenes.suitFig = makeFigure({ suit: true }); S.s.add(scenes.suitFig.g);
+    scenes.bubble = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshBasicMaterial({ color: 0x6fd0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide }));
+    S.s.add(scenes.bubble); }
+  const f = scenes.suitFig; S.fig.g.visible = false; f.g.visible = true; scenes.bubble.visible = true;
+  f.g.position.set(.7, .4, .5); f.g.rotation.set(0, .3 + Math.sin(t * .3) * .1, 0); pose(f, t, { drift: .5 });
+  const glow = smooth(t, ph(9, 0).start + .5, ph(9, 0).end);
+  scenes.bubble.position.set(.7, 1.45, .5); scenes.bubble.scale.set(1.25, 1.75, 1.1); scenes.bubble.material.opacity = .5 * glow * (.8 + .2 * Math.sin(t * 4));
+  camera.position.set(.7 + lerp(1.4, 2.2, u), 1.9, .5 + lerp(4.2, 5, u)); camera.lookAt(.7, 1.3, .5); camera.fov = 42; camera.updateProjectionMatrix();
+  return S.s;
+}
+function unSuit() { if (scenes.suitFig) { scenes.suitFig.g.visible = false; scenes.bubble.visible = false; } scenes.space.fig.g.visible = true; }
+
+function shotPlane(t, u) {
+  const S = scenes.plane; S.clouds.position.x = -t * 3;
+  S.ring.material.opacity = .9 * smooth(t, ph(9, 2).start, ph(9, 2).start + .8) * (.75 + .25 * Math.sin(t * 3));
+  camera.position.set(lerp(.6, 0, ease(u)), lerp(-.3, 0, u), lerp(6.5, 9.5, ease(u))); camera.lookAt(0, 0, -2); camera.fov = 46; camera.updateProjectionMatrix();
+  return S.s;
+}
+
+// ---------- frame ----------
+function frame(t) {
+  let scene, lab = [], fx = { black: 0, white: 0, vign: 0, desat: 0 };
+  const shot = B.findIndex((b, i) => t >= b && t < B[i + 1]); const i = shot < 0 ? 8 : shot;
+  const u = seg(t, B[i], B[i + 1]);
+  unSuit(); scenes.space.rim.intensity = 6;
+  if (i === 0) {
+    scene = shotSpace(t, u, 'hook');
+    const p1 = ph(1, 1), p2 = ph(1, 2), x1 = seg(t, p1.end - .3, p1.end), x2 = seg(t, p2.end - .3, p2.end);
+    lab.push({ text: 'ระเบิด?', x: 300, y: 560, size: 70, color: '#ff8a8a', o: seg(t, p1.start - .1, p1.start + .2) * (1 - x1), chip: true });
+    lab.push({ text: '<s>ระเบิด</s> ✕', x: 300, y: 560, size: 70, color: '#ff5050', o: x1, chip: true });
+    lab.push({ text: 'แข็งตาย?', x: 780, y: 720, size: 70, color: '#9fd8ff', o: seg(t, p2.start - .1, p2.start + .2) * (1 - x2), chip: true });
+    lab.push({ text: '<s>แข็งตาย</s> ✕', x: 780, y: 720, size: 70, color: '#ff5050', o: x2, chip: true });
+    lab.push({ text: 'ปอด', x: 540, y: 1080, size: 64, color: '#ffb3bf', o: smooth(t, ph(1, 4).start, ph(1, 4).start + .4), chip: true });
+  } else if (i === 1) {
+    scene = shotLungs(t, u);
+    lab.push({ text: 'แรงดันข้างนอก ≈ 0', x: 540, y: 1195, size: 58, color: '#9fd8ff', o: smooth(t, ph(2, 2).start, ph(2, 2).start + .4), chip: true });
+    lab.push({ text: 'กลั้นหายใจ = อันตราย', x: 540, y: 1105, size: 58, color: '#ff8a8a', o: smooth(t, ph(2, 1).start, ph(2, 1).start + .3), chip: true });
+    fx.white = .35 * smooth(t, ph(2, 3).end - .4, ph(2, 3).end) * (1 - seg(t, ph(2, 3).end, ph(2, 3).end + .4));
+  } else if (i === 2) {
+    const r = shotMacro(t, u); scene = r.s;
+    lab.push({ text: 'อุณหภูมิร่างกาย 37°C', x: 760, y: 1120, size: 50, color: '#ffb0b0', o: smooth(t, ph(3, 2).start, ph(3, 2).start + .4), chip: true });
+    lab.push({ text: `จุดเดือดของน้ำ: ${Math.round(r.bp)}°C`, x: 540, y: 470, size: 62, color: '#8fe0ff', o: smooth(t, ph(3, 3).start, ph(3, 3).start + .4), chip: true });
+    lab.push({ text: 'น้ำลาย', x: 330, y: 760, size: 52, o: smooth(t, ph(3, 1).start, ph(3, 1).start + .4), chip: true });
+  } else if (i === 3) {
+    scene = shotChamber(t, u, 'leak');
+    lab.push({ text: 'ปี 1966 · ห้องทดสอบสุญญากาศ', x: 540, y: 430, size: 54, color: '#ffe7a8', o: smooth(t, ln(4).start - .2, ln(4).start + .5), chip: true });
+    lab.push({ text: 'ท่อลมหลุด!', x: 640, y: 980, size: 66, color: '#ff8a8a', o: smooth(t, ph(4, 1).end - .6, ph(4, 1).end - .3), chip: true });
+  } else if (i === 4) {
+    scene = shotSpace(t, u, 'swell');
+    lab.push({ text: 'ผิวหนังรั้งไว้', x: 300, y: 640, size: 56, color: '#ffd9b3', o: smooth(t, ph(5, 1).start, ph(5, 1).start + .4), chip: true });
+    lab.push({ text: 'ยังไม่หนาวทันที', x: 760, y: 820, size: 56, color: '#9fd8ff', o: smooth(t, ph(5, 2).start, ph(5, 2).start + .4), chip: true });
+  } else if (i === 5) {
+    const r = shotAlv(t, u, 'normal'); scene = r.s;
+    lab.push({ text: 'ถุงลมในปอด', x: 540, y: 470, size: 56, o: smooth(t, ln(6).start, ln(6).start + .5), chip: true });
+    lab.push({ text: 'O₂ → เลือด', x: 540, y: 1110, size: 60, color: '#8fe0ff', o: smooth(t, ph(6, 1).start, ph(6, 1).start + .4) * (1 - r.empty), chip: true });
+    lab.push({ text: 'ข้างนอก: O₂ = 0', x: 540, y: 1110, size: 60, color: '#ff9a9a', o: r.empty, chip: true });
+  } else if (i === 6) {
+    const r = shotAlv(t, u, 'reverse'); scene = r.s;
+    lab.push({ text: 'เลือด → O₂ → อวกาศ', x: 540, y: 470, size: 62, color: '#ff9a9a', o: smooth(t, ln(7).start, ln(7).start + .5), chip: true });
+  } else if (i === 7) {
+    const resc = ph(8, 3).start - .25;
+    if (t < resc) { scene = shotSpace(t, seg(t, B[7], resc), 'limp'); fx.vign = smooth(t, ln(8).start, ph(8, 1).end) * .8; scenes.space.rim.intensity = 10; fx.desat = fx.vign; }
+    else { scene = shotChamber(t, seg(t, resc, B[8]), 'rescue');
+      lab.push({ text: 'อัดอากาศกลับเข้าห้อง', x: 540, y: 430, size: 58, color: '#a8ffc8', o: smooth(t, resc + .2, resc + .7), chip: true }); }
+    fx.black = Math.max(0, 1 - Math.abs(t - resc) / .25) * .9;
+  } else {
+    const cut = ph(9, 1).start - .2;
+    if (t < cut) { scene = shotSuit(t, seg(t, B[8], cut));
+      lab.push({ text: 'ห้องแรงดันที่ใส่ได้', x: 540, y: 330, size: 62, color: '#8fe0ff', o: smooth(t, ph(9, 0).start + .6, ph(9, 0).end - .2), chip: true }); }
+    else { scene = shotPlane(t, seg(t, cut, DUR));
+      lab.push({ text: 'ห้องโดยสารรักษาแรงดันไว้ให้คุณ', x: 540, y: 470, size: 54, color: '#a8e6ff', o: smooth(t, ph(9, 2).start, ph(9, 2).start + .5), chip: true }); }
+    fx.black = Math.max(0, 1 - Math.abs(t - cut) / .22) * .9 + smooth(t, DUR - .7, DUR);
+  }
+  // dip to black around line boundaries (motivated beat changes)
+  for (let k = 1; k < 9; k++) { if (k === 4 || k === 5) continue; fx.black = Math.max(fx.black, Math.max(0, 1 - Math.abs(t - B[k]) / .18) * .85); }
+  if (t < .35) fx.black = Math.max(fx.black, 1 - t / .35);
+  renderer.render(scene, camera);
+  labels(lab); caption(t);
+  const sec = storySeconds(t); const showTimer = sec !== null && i >= 1 && i !== 3 && !(i === 7 && t >= ph(8, 3).start - .25) && i !== 8;
+  timerEl.style.opacity = showTimer ? 1 : 0; timerV.textContent = sec ?? '';
+  timerV.style.color = sec >= 15 ? '#ff5a5a' : '#fff';
+  fxEl.style.background = `radial-gradient(ellipse at center, rgba(0,0,0,0) ${lerp(70, 20, fx.vign)}%, rgba(0,0,0,${.55 + .3 * fx.vign}) 100%)`;
+  fxEl.style.backgroundColor = fx.white > 0 ? `rgba(255,240,240,${fx.white})` : `rgba(0,0,0,${fx.black})`;
+  document.getElementById('c').style.filter = fx.desat > 0 ? `saturate(${1 - .6 * fx.desat}) brightness(${1 - .15 * fx.desat})` : 'none';
+}
+window.renderAt = frame;
+window.DUR = DUR;
+await document.fonts.load('700 74px Kanit', 'ก'); await document.fonts.load('800 74px Kanit', 'ก'); await document.fonts.load('500 40px Kanit', 'ก');
+await document.fonts.ready;
+frame(0);
+window.ready = true;
+</script>
+</body>
+</html>

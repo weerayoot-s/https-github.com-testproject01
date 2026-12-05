@@ -1,0 +1,5 @@
+node_modules/
+renders/*/frames/
+renders/v1/*.mp4
+audio/*.wav
+audio/v2/*.wav

@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+r.setSize(1080,1920,false);
+const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(40,1080/1920,.1,100);c.position.z=5;
+const m=new THREE.Mesh(new THREE.SphereGeometry(1,64,64),new THREE.MeshStandardMaterial({color:0x4488ff}));s.add(m);
+s.add(new THREE.DirectionalLight(0xffffff,3));
+window.renderAt=t=>{m.rotation.y=t;r.render(s,c);};
+window.ready=true;
+</script></body></html>
