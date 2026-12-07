@@ -19,3 +19,21 @@ Both need Blender 5.2 as the `bpy` Python module (`pip install bpy==5.2.5`).
 Camera: starts in the window corner at 1.5 m looking at the door and table, then makes a steady half circle
 past the window and the right-hand wall, ending near the door corner, always aimed at the kids.
 The ghost (`GHOST`) sits in the corner by the cabinet and is hidden from the render.
+
+# Shot 2 (scene `Shot2` in the same file)
+
+18 s at 24 fps (frames 1–432), one continuous take, camera `CAM_Shot2`. Built by `build_shot2.py`
+(run after `build_shot1.py`). Shot 1 (scene `HauntedRoom`) is not changed: Shot 2 shares the static room,
+moonlight and hidden ghost, and has its own copies of the kids, lantern and door (suffix `_S2`).
+Not rendered yet.
+
+| Frames  | Girl | Camera |
+|---------|------|--------|
+| 1–72    | Runs from the table to the door. | Right behind her at waist height (1 m), handheld shake. |
+| 72–130  | Pulls hard on the handle (door rattles, stays shut). | Dips lower and closer on her hand at the handle, settles. |
+| 130–230 | Runs around the right side of the table (as seen from the door) to the window. | Swings with her, behind, handheld. |
+| 230–300 | Pushes hard on the window; lantern flickers. | Settles, looking past her at the window. |
+| 300–400 | Turns and runs back to her brother. | Turns and leads her back, ahead of her. |
+| 400–432 | Stops next to him, close together. | Settles on a two-shot of both kids. |
+
+The Brother stays crouched at the door-side edge of the table the whole shot and turns to watch her.
