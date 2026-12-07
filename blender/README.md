@@ -37,3 +37,18 @@ Not rendered yet.
 | 400–432 | Stops next to him, close together. | Settles on a two-shot of both kids. |
 
 The Brother stays crouched at the door-side edge of the table the whole shot and turns to watch her.
+
+# Shot 3 (scene `Shot3` in the same file)
+
+15 s at 24 fps (frames 1–360). Built by `build_shot3.py` (run after the Shot 1 and Shot 2 scripts).
+Shots 1 and 2 are not changed; Shot 3 has its own kids, lantern, door and a visible ghost (suffix `_S3`).
+Cameras switch with timeline markers: `CAM_Shot3A` from frame 1, `CAM_Shot3B` from frame 169.
+Not rendered yet.
+
+| Frames  | Action | Camera |
+|---------|--------|--------|
+| 1–168   | Kids stand frozen between table and door, facing the window; Girl in front with the lantern raised, Brother behind on her left holding her shoulder. The door slowly swings open behind them. | `CAM_Shot3A` at the window, 1.3 m, looking at their fronts and the door; holds, then a slow push-in. |
+| 169–230 | The ghost (pale white capsule) slowly rises up in the window. The lantern dims to a weak flicker. | `CAM_Shot3B` over their shoulders, looking at the window. |
+| 230–310 | The Girl grabs the Brother's hand; they turn and run for the open door. | Swings round them and follows right behind at waist height, fast, handheld. |
+| 310–320 | They run out through the door into the dark hallway and are gone (hidden from 321). | Stops in the doorway. |
+| 320–360 | The room is empty. | Turns slowly back to face the room, then a slow push-in on the ghost in the window. |
