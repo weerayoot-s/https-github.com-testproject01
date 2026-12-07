@@ -1,7 +1,7 @@
 """Build the haunted-room scene and Shot 1 (frames 1-288, 24 fps) as simple grey shapes.
 
 Run: python build_shot1.py            (needs the `bpy` module, Blender 5.2)
-Writes shot1.blend next to this script. Render with render_shot1.py.
+Writes shot1.blend next to this script. Render with render_shot.py Shot1 <out.mp4>.
 """
 import math
 import os
