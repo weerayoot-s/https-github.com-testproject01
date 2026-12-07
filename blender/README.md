@@ -1,0 +1,21 @@
+# Haunted room – Shot 1 (v2)
+
+Simple grey-shape blockout, 12 s at 24 fps (frames 1–288), camera `CAM_Shot1`.
+
+- `build_shot1.py` builds the room, the kids (Girl = orange capsule with lantern, Brother = teal capsule),
+  door, hidden ghost, blue moonlight, orange lantern light and the orbit camera, then saves `shot1.blend`.
+- `render_shot1.py` renders `shot1_orbit_v2.mp4` with EEVEE at 1920x1080.
+
+Both need Blender 5.2 as the `bpy` Python module (`pip install bpy==5.2.5`).
+
+| Frames  | Action |
+|---------|--------|
+| 1–96    | Door open; kids walk in from the doorway, stop in front of the table (door side), face the window. Brother half a step behind on her left. |
+| 96–150  | Girl raises the lantern; Brother moves closer behind her. |
+| ~160    | Both do a small scared jump. |
+| ~230    | Door slams shut by itself (camera is passing the door corner; door is in frame). |
+| 230–288 | Kids stay still, close together. |
+
+Camera: starts in the window corner at 1.5 m looking at the door and table, then makes a steady half circle
+past the window and the right-hand wall, ending near the door corner, always aimed at the kids.
+The ghost (`GHOST`) sits in the corner by the cabinet and is hidden from the render.
