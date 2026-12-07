@@ -67,6 +67,17 @@ def copy_tree(root, new_parent=None, copy_light_data=False):
 girl = copy_tree(bpy.data.objects["CHAR_Girl"], copy_light_data=True)
 bro = copy_tree(bpy.data.objects["CHAR_Brother"])
 door = copy_tree(bpy.data.objects["DOOR_hinge"])
+# Shot 1's capsule meshes are centred on their origin (so those kids stand half in the floor).
+# Shot 2's copies get their own mesh, lifted so the origin is at the feet. Shot 1 is left as it is.
+for o in (girl, bro):
+    zs = [v.co.z for v in o.data.vertices]
+    if min(zs) < -0.01:
+        o.data = o.data.copy()
+        o.data.name = o.data.name + S
+        lift = -min(zs)
+        for v in o.data.vertices:
+            v.co.z += lift
+
 lantern = bpy.data.objects["PROP_lantern" + S]
 lan_light = bpy.data.objects["LGT_lantern" + S]
 for o in (girl, bro, door, lantern):
@@ -208,13 +219,41 @@ for f in range(F_START, F_END + 1):
 # hand: at her side; on the knob at the door, flat on the glass at the window
 HAND_REST, HAND_KNOB, HAND_GLASS = Vector((-0.2, 0.12, 0.72)), Vector((-0.12, 0.38, 1.0)), Vector((-0.12, 0.3, 1.12))
 LANTERN_REST, LANTERN_WINDOW = Vector((0.22, 0.18, 0.75)), Vector((0.24, 0.24, 1.05))
+LANTERN_DOOR = Vector((0.26, -0.06, 0.52))      # lowered and back at her side while she pulls the door
 for f in range(F_START, F_END + 1, 2):
     k = ramp(f, 66, 74) * (1 - ramp(f, 128, 136))
     w = ramp(f, 226, 234) * (1 - ramp(f, 298, 306))
     hand.location = HAND_REST.lerp(HAND_KNOB, k).lerp(HAND_GLASS, w)
     hand.keyframe_insert("location", frame=f)
-    lantern.location = LANTERN_REST.lerp(LANTERN_WINDOW, w)
+    lantern.location = LANTERN_REST.lerp(LANTERN_DOOR, k).lerp(LANTERN_WINDOW, w)
     lantern.keyframe_insert("location", frame=f)
+
+# 2) simple arms: a stretchy cylinder from each shoulder to the hand / lantern, so nothing floats
+lantern_cap = bpy.data.objects["PROP_lantern_cap" + S]
+
+
+def add_arm(name, shoulder, target):
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=1.0, vertices=12, location=(0, 0.5, 0),
+                                        rotation=(math.pi / 2, 0, 0))
+    arm = bpy.context.object
+    bpy.ops.object.transform_apply(location=True, rotation=True)   # origin at the shoulder end, along +Y
+    for col in arm.users_collection:
+        col.objects.unlink(arm)
+    sc.collection.objects.link(arm)
+    arm.name = name
+    arm.data.materials.append(bpy.data.materials["M_girl_orange"])
+    arm.parent = girl
+    arm.location = shoulder
+    c = arm.constraints.new("STRETCH_TO")
+    c.target = target
+    c.rest_length = 1.0
+    c.volume = "NO_VOLUME"
+    c.keep_axis = "PLANE_Z"
+    return arm
+
+
+add_arm("CHAR_Girl_armL" + S, Vector((-0.16, 0.02, 1.0)), hand)
+add_arm("CHAR_Girl_armR" + S, Vector((0.16, 0.02, 1.0)), lantern_cap)
 
 # lantern flickers a little while she is at the window
 BASE_E = lan_light.data.energy
@@ -262,13 +301,18 @@ def fwd_of(f):
     return Vector((-math.sin(yaw[f]), math.cos(yaw[f]), 0))
 
 
-HANDLE_CAM, HANDLE_LOOK = Vector((0.6, -2.2, 0.72)), Vector((1.22, -2.95, 0.92))   # her left side, off her run path
+HANDLE_CAM, HANDLE_LOOK = Vector((2.15, -2.45, 0.78)), Vector((1.26, -2.98, 0.95))   # her hand side, low and close on the knob
 WINDOW_CAM, WINDOW_LOOK = Vector((1.0, 1.45, 1.05)), Vector((0.15, 2.8, 0.85))  # on her way back, ready to lead
 
 
 def end_frame_pose():
+    """Two-shot: look across the line between the kids so neither hides the other."""
     mid = (GIRL_END + BRO_POS) / 2
-    return Vector((mid.x + 0.85, mid.y - 1.75, 1.0)), Vector((mid.x, mid.y, 0.55))
+    side = BRO_POS - GIRL_END
+    perp = Vector((side.y, -side.x, 0)).normalized()
+    if perp.y > 0:            # stay on the door side of the table
+        perp = -perp
+    return mid + perp * 1.9 + Vector((0, 0, 1.0)), Vector((mid.x, mid.y, 0.6))
 
 
 END_CAM, END_LOOK = end_frame_pose()
@@ -282,11 +326,12 @@ def travel_dir(f):
 raw_p, raw_l = {}, {}
 for f in range(F_START, F_END + 1):
     g, fw = pos[f], fwd_of(f)
-    follow_p = g - fw * 1.05 + Vector((0, 0, 1.0))           # right behind her, waist height
-    follow_l = g + fw * 1.4 + Vector((0, 0, 0.75))
+    right = Vector((fw.y, -fw.x, 0))
+    follow_p = g - fw * 1.5 + Vector((0.35, 0, 1.0))   # behind her, kept on the east (run) side so it never crosses her
+    follow_l = g + fw * 1.2 + Vector((0, 0, 0.55))
     lead_p = g + travel_dir(f) * 1.35 + Vector((0, 0, 1.0))  # ahead of her (where she is about to run)
     lead_l = g + Vector((0, 0, 0.8))
-    w_handle = ramp(f, 60, 76) * (1 - ramp(f, 128, 142))
+    w_handle = ramp(f, 60, 76) * (1 - ramp(f, 136, 156))   # hold until she has run clear
     w_window = ramp(f, 214, 232) * (1 - ramp(f, 296, 312))
     w_lead = ramp(f, 300, 318)
     w_end = ramp(f, 360, 402)
@@ -332,6 +377,19 @@ for f in range(F_START, F_END + 1):
     cam.rotation_quaternion = q
     cam.keyframe_insert("location", frame=f)
     cam.keyframe_insert("rotation_quaternion", frame=f)
+
+bpy.ops.object.light_add(type="POINT")
+fill = bpy.context.object
+for col in fill.users_collection:
+    col.objects.unlink(fill)
+sc.collection.objects.link(fill)
+fill.name = "LGT_fill_S2"
+fill.data.name = "LGT_fill_S2"
+fill.data.color = (0.55, 0.65, 1.0)        # moonlight tone, so it reads as bounce, not a new source
+fill.data.energy = 35
+fill.data.shadow_soft_size = 0.6
+fill.parent = cam
+fill.location = (0.25, 0.35, 0.2)           # just above and beside the lens (camera local space)
 
 # ------------------------------------------------------------------ make Shot2 / CAM_Shot2 active and save
 for win in bpy.context.window_manager.windows:
