@@ -35,7 +35,7 @@ export function makeYai() {
     name: 'yai', th: .38, sn: .35, ankle: .07, t1: .13, t2: .13, t3: .19, shDrop: .035, neck: .06, shW: .15, hipW: .09, ua: .25, fa: .23, handScale: 1.06,
     torso: { crotch: .09, hipW: .155, hipD: .115, waistW: .14, waistD: .115, chestUp: .04, chestW: .15, chestD: .115, shW: .125, shD: .085, neckW: .04 },
     arm: { pts: [[0, .046], [.05, .047], [.13, .04], [.25, .033], [.31, .035], [.48, .025]], flatX: .94, bw: .07, cz: [[0, 0], [.13, .004], [.25, 0], [.48, 0]] },
-    leg: { pts: [[0, .075], [.1, .072], [.28, .058], [.38, .047], [.47, .05], [.64, .036], [.73, .032]], deep: 1.05, bw: .07, cz: [[0, 0], [.38, .004], [.5, -.01], [.73, 0]] },
+    leg: { pts: [[0, .056], [.1, .055], [.28, .05], [.38, .047], [.47, .05], [.64, .036], [.73, .032]], deep: 1.05, bw: .07, cz: [[0, 0], [.38, .004], [.5, -.01], [.73, 0]] },
     head: { r: .165, w: .98, d: .98, hTop: 1.0, hBot: 1.0, jawTaper: .26, jawPow: 1.8, jawTaperZ: .16, topTaper: .06, flat: .12, chinFwd: .03, cheek: .17, brow: 0, cy: .14 },
     mats: M, ids: I,
     clothes({ skinned, loft, torsoRings, armRings, ySp, neckBase, hipH, S, B }) {
@@ -43,7 +43,7 @@ export function makeYai() {
       for (const sg of [1, -1]) skinned(loft(armRings(sg, .011, -S.arm.pts[0][1] * .98, .1, 12, .014), { seg: 18, capB: false }), M.shirt, I.shirt);
       // wrap skirt (pha thung) + apron: one tube from ankle height to the waist, all on the pelvis bone
       const pi = B.pelvis.userData.i, y0 = S.ankle + .13, y1 = ySp + .005, rings = [];
-      for (let i = 0; i < 16; i++) { const u = i / 15, y = y0 + (y1 - y0) * u, k = Math.pow(u, 4); rings.push({ y, rx: .205 - .058 * k, rz: .178 - .052 * k, pw: 2.2, w: [[pi, 1]] }); }
+      for (let i = 0; i < 16; i++) { const u = i / 15, y = y0 + (y1 - y0) * u, k = Math.pow(u, 4); rings.push({ y, rx: .215 - .068 * k, rz: .235 - .109 * k, pw: 2.2, w: [[pi, 1]] }); }
       skinned(loft(rings, { seg: 32, capA: false, capB: false }), M.skirt, I.skirt);
     },
     foot({ g, ell, tag, mergeGeometries }) {

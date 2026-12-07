@@ -152,4 +152,4 @@ for k, (m, d) in enumerate([(74, .14), (78, .14), (81, .14), (86, .5)]):   # fan
 for k, (m, d) in enumerate([(55, .24), (54, .24), (53, .24)]):    # sad slide "wah wah wah" (the cough is the 4th beat)
     put(mus, 25.8 + k * .25, brass(lambda u, m=m: mtof(m) * (1 - .02 * u), d, 0), .16, 0)
 for k, m in enumerate([74, 78, 81, 86]): put(mus, K['happy'] + .05 + k * .1, marimba(m, .5), .14, .1)   # happy button
-finish(sys.argv[1] if len(sys.argv) > 1 else '.')
+finish(sys.argv[1] if len(sys.argv) > 1 else '.', peak=.83)   # headroom for AAC overshoot
