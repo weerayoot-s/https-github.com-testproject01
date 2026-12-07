@@ -2,7 +2,7 @@
 const INK = '#17121c';
 const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-export const faceDefault = { eo: 1, eoL: 1, eoR: 1, px: 0, py: 0, ps: 1, bl: 0, br: 0, bh: 0, mo: 0, mw: 1, ms: 0, teeth: 0, tongue: 0, sweat: 0, blush: 0, vein: 0, swirl: 0, tear: 0, serious: 0, lid: 0, squint: 0, gloom: 0, mx: 0, shock: 0, happy: 0, pout: 0 };
+export const faceDefault = { eo: 1, eoL: 1, eoR: 1, px: 0, py: 0, ps: 1, bl: 0, br: 0, bh: 0, mo: 0, mw: 1, ms: 0, teeth: 0, tongue: 0, sweat: 0, blush: 0, vein: 0, swirl: 0, tear: 0, serious: 0, lid: 0, squint: 0, gloom: 0, mx: 0, shock: 0, happy: 0, pout: 0, glint: 0 };
 export function mixFace(a, b, t) { const o = {}; for (const k in faceDefault) { const x = a[k] ?? faceDefault[k], y = b[k] ?? faceDefault[k]; o[k] = (k === 'serious' || k === 'swirl' || k === 'happy') ? (t < .5 ? x : y) : x + (y - x) * t; } return o; }
 
 function wob(ctx, pts, w, seed = 1, close = false) { // wobbly polyline through points using quadratic mids
@@ -73,6 +73,8 @@ export function drawFace(ctx, C, f0) {
   if (f.gloom > .01) { ctx.strokeStyle = `rgba(40,40,90,${.8 * f.gloom})`; ctx.lineWidth = 5; for (let i = 0; i < 9; i++) { const x = cx - 120 + i * 30; ctx.beginPath(); ctx.moveTo(x, 60); ctx.lineTo(x, 60 + 50 + rnd(i) * 45); ctx.stroke(); } }
   // eyes (canvas right = character's left)
   eye(ctx, C, f, 1, cx + C.eyeDX, ey); eye(ctx, C, f, -1, cx - C.eyeDX, ey);
+  // optional round glasses (faceCfg.glasses = { r, w, col }); f.glint 0-1 turns the lenses into opaque white glare
+  if (C.glasses) drawGlasses(ctx, C, f, cx, ey);
   // brows
   ctx.strokeStyle = C.browCol || INK; ctx.fillStyle = C.browCol || INK;
   for (const s of [-1, 1]) {
@@ -129,4 +131,22 @@ export function drawFace(ctx, C, f0) {
 function drawMustache(ctx, C, cx, f) {
   const y = C.mouthY - 26 - f.mo * 6; ctx.fillStyle = C.mustache;
   for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(cx, y - 8); ctx.quadraticCurveTo(cx + s * 40, y - 22, cx + s * 78, y + 12 - f.ms * 10); ctx.quadraticCurveTo(cx + s * 44, y + 16, cx, y + 10); ctx.closePath(); ctx.fill(); }
+}
+function drawGlasses(ctx, C, f, cx, ey) {
+  const G = C.glasses, r = G.r, col = G.col || INK, y = ey + (G.dy || 2);
+  ctx.save();
+  for (const s of [-1, 1]) {
+    const x = cx + s * C.eyeDX;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
+    if (f.glint > .01) {
+      ctx.fillStyle = `rgba(250,251,255,${Math.min(1, f.glint * 1.1)})`; ctx.fill();
+      ctx.save(); ctx.clip(); ctx.strokeStyle = `rgba(185,205,235,${f.glint})`; ctx.lineWidth = 9; ctx.lineCap = 'round';
+      for (const [o, l] of [[-.35, .9], [.1, .55]]) { ctx.beginPath(); ctx.moveTo(x + r * (o - .5), y + r * (l + .2)); ctx.lineTo(x + r * (o + .5), y - r * (l + .2)); ctx.stroke(); }
+      ctx.restore();
+    } else { ctx.fillStyle = 'rgba(200,225,255,.12)'; ctx.fill(); }
+    ctx.strokeStyle = col; ctx.lineWidth = G.w || 7; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
+    ctx.lineWidth = (G.w || 7) * .8; ctx.beginPath(); ctx.moveTo(x + s * r, y - 4); ctx.lineTo(x + s * (r + 70), y - 12); ctx.stroke(); // temple arm
+  }
+  ctx.lineWidth = (G.w || 7) * .8; ctx.beginPath(); ctx.moveTo(cx - C.eyeDX + r, y - 4); ctx.quadraticCurveTo(cx, y - 20, cx + C.eyeDX - r, y - 4); ctx.stroke(); // bridge
+  ctx.restore();
 }

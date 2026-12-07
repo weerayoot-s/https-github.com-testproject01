@@ -1,0 +1,10 @@
+[
+ {char:'yai',yaw:.4,cam:[0,1.18,1.0],tgt:[0,1.17,0],fov:32,face:{lid:.06}},
+ {char:'yai',yaw:0,cam:[0,1.18,.95],tgt:[0,1.17,0],fov:32,face:{serious:1,glint:1,bl:.35,br:.35,ms:-.1}},
+ {char:'yai',yaw:-.35,cam:[0,1.18,.95],tgt:[0,1.17,0],fov:32,face:{lid:.1,mo:.35,mw:.8}},
+ {char:'yai',yaw:0,cam:[0,1.18,.95],tgt:[0,1.17,0],fov:32,face:{happy:1,ms:.55,blush:.9}},
+ {char:'suea',yaw:.4,cam:[0,1.9,1.2],tgt:[0,1.89,0],fov:32,face:{ms:.55,bl:.25,br:-.15,bh:.2,lid:.12}},
+ {char:'suea',yaw:0,cam:[0,1.9,1.15],tgt:[0,1.89,0],fov:32,face:{happy:1,mo:1.2,mw:1.05,bh:.5,teeth:1}},
+ {char:'suea',yaw:-.35,cam:[0,1.9,1.15],tgt:[0,1.89,0],fov:32,face:{ms:.1,bl:-.3,br:-.3,bh:.6,sweat:1.5,eo:1.15,ps:.8}},
+ {char:'suea',yaw:0,cam:[0,1.9,1.15],tgt:[0,1.89,0],fov:32,face:{eo:1.35,ps:.38,bh:1,shock:1,sweat:2.5,tear:.8,mo:.55,mw:.9,teeth:2}},
+]
