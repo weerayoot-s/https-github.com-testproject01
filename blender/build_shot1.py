@@ -20,7 +20,7 @@ WIN_X, WIN_W, WIN_Z0, WIN_Z1 = 0.0, 1.4, 1.0, 2.3       # window in the north wa
 # ---------------------------------------------------------------- reset
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
-scene.name = "HauntedRoom"
+scene.name = "Shot1"
 scene.render.fps = FPS
 scene.frame_start, scene.frame_end = F_START, F_END
 
@@ -45,7 +45,8 @@ GREY_LIGHT = mat("M_grey_light", (0.55, 0.55, 0.55))
 ORANGE = mat("M_girl_orange", (0.9, 0.35, 0.05), 0.6)
 TEAL = mat("M_brother_teal", (0.05, 0.55, 0.55), 0.6)
 LANTERN_GLOW = mat("M_lantern_glow", (1.0, 0.55, 0.15), 0.4, (1.0, 0.5, 0.12), 6.0)
-GHOST_M = mat("M_ghost", (0.8, 0.85, 0.95), 0.5, (0.6, 0.7, 1.0), 0.3, alpha=0.5)
+GHOST_M = mat("M_ghost", (0.85, 0.9, 1.0), 0.5, (0.75, 0.85, 1.0), 1.2)   # pale white, same ghost in every shot
+EYE_M = mat("M_ghost_eye", (0.01, 0.01, 0.01))
 
 
 def box(name, center, size, m=GREY):
@@ -110,6 +111,7 @@ box("ENV_window_bar_v", (WIN_X, wy, (WIN_Z0 + WIN_Z1) / 2), (0.05, 0.06, WIN_Z1 
 box("ENV_window_bar_h", (WIN_X, wy, (WIN_Z0 + WIN_Z1) / 2), (WIN_W, 0.06, 0.05), GREY_DARK)
 # hallway floor outside the door so the kids walk in on something
 box("ENV_hall_floor", (DOOR_X, -ROOM_Y - 1.2, -0.05), (2.0, 2.2, 0.1), GREY_DARK)
+box("ENV_hall_floor_far", (DOOR_X, -7.3, -0.05), (2.0, 4.0, 0.1), GREY_DARK)   # the dark hallway beyond
 
 # ---------------------------------------------------------------- props
 TABLE_C = Vector((0.0, 0.55, 0.0))
@@ -181,14 +183,14 @@ hand.parent = girl
 hand.location = (-0.2, 0.12, 0.72)
 
 
-def add_arm(name, shoulder, target):
+def add_arm(name, shoulder, target, parent=None):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=1.0, vertices=12, location=(0, 0.5, 0),
                                         rotation=(math.pi / 2, 0, 0))
     arm = bpy.context.object
     bpy.ops.object.transform_apply(location=True, rotation=True)   # origin at the shoulder end, along +Y
     arm.name = name
     arm.data.materials.append(ORANGE)
-    arm.parent = girl
+    arm.parent = parent or target.parent
     arm.location = shoulder
     c = arm.constraints.new("STRETCH_TO")
     c.target = target
@@ -198,8 +200,17 @@ def add_arm(name, shoulder, target):
     return arm
 
 
-add_arm("CHAR_Girl_armL", (-0.16, 0.02, 1.0), hand)
-add_arm("CHAR_Girl_armR", (0.16, 0.02, 1.0), cap)
+add_arm("CHAR_Girl_armL", (-0.16, 0.02, 1.0), hand, girl)
+add_arm("CHAR_Girl_armR", (0.16, 0.02, 1.0), cap, girl)
+
+# Brother: a hand resting at his side and an arm, like the Girl's (Shot 3 animates his hand)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.05, segments=16, ring_count=8)
+bro_hand = bpy.context.object
+bro_hand.name = "CHAR_Brother_hand"
+bro_hand.data.materials.append(TEAL)
+bro_hand.parent = bro
+bro_hand.location = (0.2, 0.06, 0.6)
+add_arm("CHAR_Brother_arm", (0.15, 0.02, 0.88), bro_hand).data.materials[0] = TEAL
 
 # Paths: walk in from the doorway, stop just in front of the table (door side), face the window (+Y).
 FACE_WINDOW = 0.0  # capsule "nose" points +Y at rotation 0
@@ -247,18 +258,25 @@ bro.location = (-0.02, -0.92, 0)
 bro.keyframe_insert("location", index=0, frame=244)
 bro.keyframe_insert("location", index=1, frame=244)
 
-# ---------------------------------------------------------------- hidden ghost (kept out of the render)
-bpy.ops.mesh.primitive_uv_sphere_add(radius=0.25, location=(2.5, 1.7, 1.7))
-gh = bpy.context.object
-gh.name = "GHOST_head"
-bpy.ops.mesh.primitive_cone_add(radius1=0.45, radius2=0.2, depth=1.1, location=(2.5, 1.7, 1.05))
-gb = bpy.context.object
-gb.name = "GHOST"
-gb.data.materials.append(GHOST_M)
-gh.data.materials.append(GHOST_M)
-gh.parent = gb
-gh.matrix_parent_inverse = gb.matrix_world.inverted()
-for o in (gb, gh):
+# ---------------------------------------------------------------- the ghost: one design for every shot
+# A pale white capsule with two black eyes. Here it lurks, hidden from the render, in the corner by the
+# cabinet; Shot 3 copies it and lets it rise up in the window.
+GHOST_H, GHOST_R = 1.5, 0.32
+gb = capsule("GHOST", GHOST_H, GHOST_R, GHOST_M)
+bpy.data.objects.remove(bpy.data.objects["GHOST_nose"], do_unlink=True)
+ghost_parts = [gb]
+for sx, side in ((-1, "L"), (1, "R")):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, segments=16, ring_count=8)
+    eye = bpy.context.object
+    eye.name = f"GHOST_eye_{side}"
+    eye.data.materials.append(EYE_M)
+    eye.parent = gb
+    eye.location = (sx * 0.11, GHOST_R * 0.92, GHOST_H - GHOST_R * 1.05)   # on its front (+Y)
+    eye.scale = (1, 0.5, 1.4)
+    ghost_parts.append(eye)
+gb.location = (2.5, 1.45, 0.1)
+gb.rotation_euler = (0, 0, math.radians(135))       # facing into the room
+for o in ghost_parts:
     o.hide_render = True
 
 # ---------------------------------------------------------------- lights
@@ -287,10 +305,20 @@ moon_fill.rotation_euler = (math.radians(60), 0, math.radians(180))
 
 # ---------------------------------------------------------------- camera CAM_Shot1
 cam_data = bpy.data.cameras.new("CAM_Shot1")
-cam_data.lens = 20
+cam_data.lens = 22                     # same lens family as Shots 2 and 3
 cam = bpy.data.objects.new("CAM_Shot1", cam_data)
 scene.collection.objects.link(cam)
 scene.camera = cam
+
+# soft moonlight-coloured fill that travels with the camera (same as Shots 2 and 3)
+bpy.ops.object.light_add(type="POINT")
+cam_fill = bpy.context.object
+cam_fill.name = cam_fill.data.name = "LGT_fill_Shot1"
+cam_fill.data.color = (0.55, 0.65, 1.0)
+cam_fill.data.energy = 30
+cam_fill.data.shadow_soft_size = 0.6
+cam_fill.parent = cam
+cam_fill.location = (0.25, 0.35, 0.2)
 
 # Aim target: rides between the two kids so the camera always points at them.
 bpy.ops.object.empty_add(type="SPHERE", radius=0.1)
@@ -298,7 +326,7 @@ aim = bpy.context.object
 aim.name = "CAM_Shot1_aim"
 # Around the slam the aim leans a little toward the door so it is in frame while the kids stay in shot.
 DOOR_C = Vector((DOOR_X, -ROOM_Y, 0.75))
-for f, lean in [(1, 0), (30, 0), (60, 0), (96, 0), (150, 0), (195, 0), (218, 0.3), (245, 0.3), (275, 0.1), (288, 0.1)]:
+for f, lean in [(1, 0), (30, 0), (60, 0), (96, 0), (150, 0), (195, 0), (214, 0.52), (252, 0.52), (280, 0.1), (288, 0.1)]:
     scene.frame_set(f)
     mid = (girl.matrix_world.translation + bro.matrix_world.translation) / 2
     mid.z = 0.75

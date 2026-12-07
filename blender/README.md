@@ -1,12 +1,34 @@
-# Haunted room – Shot 1 (v2)
+# Haunted room – Shots 1–3
 
-Simple grey-shape blockout, 12 s at 24 fps (frames 1–288), camera `CAM_Shot1`.
+Simple grey-shape blockout in one file, `shot1.blend`, with one scene per shot: `Shot1`, `Shot2`, `Shot3`.
+Everything needs Blender 5.2 as the `bpy` Python module (`pip install bpy==5.2.5`).
 
-- `build_shot1.py` builds the room, the kids (Girl = orange capsule with lantern, Brother = teal capsule),
-  door, hidden ghost, blue moonlight, orange lantern light and the orbit camera, then saves `shot1.blend`.
-- `render_shot1.py` renders `shot1_orbit_v2.mp4` with EEVEE at 1920x1080.
+Build (each script adds its shot; run in this order, the first one starts the file from scratch):
 
-Both need Blender 5.2 as the `bpy` Python module (`pip install bpy==5.2.5`).
+    python build_shot1.py && python build_shot2.py && python build_shot3.py
+
+Render one shot (always names the scene, since the file opens on whichever shot was saved last):
+
+    python render_shot.py Shot1 shot1_orbit_v2.mp4          # final, 1920x1080
+    python render_shot.py Shot3 shot3_preview.mp4 40 4     # quick 768x432 preview
+
+## Shared across all shots
+
+- **Set:** room, table, chair, cabinet, shelf, box, window, the hallway floor beyond the door, the blue
+  moonlight (sun + window spot) and the world are the same objects in every scene.
+- **Kids:** Girl = orange capsule, 1.3 m, two arms, a hand, and the lantern (150 W orange light);
+  Brother = teal capsule, 1.15 m, one arm and hand. Same meshes and materials in every shot; Shots 2 and 3
+  use animated copies (suffix `_S2`, `_S3`).
+- **Ghost:** one design, a pale white capsule (1.5 m) with two black eyes. Hidden in the corner by the
+  cabinet in Shots 1 and 2; seen rising in the window in Shot 3.
+- **Cameras:** 22 mm lens, each with the same soft moonlight-coloured fill light (30 W) that travels with
+  it. Handheld shake (same amount) only while the kids run, in Shots 2 and 3.
+- **Render:** EEVEE, 1920x1080, 24 fps, 16 samples, AgX.
+
+## Shot 1 (scene `Shot1`)
+
+12 s at 24 fps (frames 1–288), camera `CAM_Shot1`. Final render: `shot1_orbit_v2.mp4`
+(rendered before the fixes listed in the git history; re-render with `render_shot.py`).
 
 | Frames  | Action |
 |---------|--------|
@@ -18,13 +40,12 @@ Both need Blender 5.2 as the `bpy` Python module (`pip install bpy==5.2.5`).
 
 Camera: starts in the window corner at 1.5 m looking at the door and table, then makes a steady half circle
 past the window and the right-hand wall, ending near the door corner, always aimed at the kids.
-The ghost (`GHOST`) sits in the corner by the cabinet and is hidden from the render.
+The ghost (`GHOST`) lurks in the corner by the cabinet, hidden from the render.
 
-# Shot 2 (scene `Shot2` in the same file)
+## Shot 2 (scene `Shot2`)
 
 18 s at 24 fps (frames 1–432), one continuous take, camera `CAM_Shot2`. Built by `build_shot2.py`
-(run after `build_shot1.py`). Shot 1 (scene `HauntedRoom`) is not changed: Shot 2 shares the static room,
-moonlight and hidden ghost, and has its own copies of the kids, lantern and door (suffix `_S2`).
+(run after `build_shot1.py`).
 Not rendered yet.
 
 | Frames  | Girl | Camera |
@@ -38,10 +59,9 @@ Not rendered yet.
 
 The Brother stays crouched at the door-side edge of the table the whole shot and turns to watch her.
 
-# Shot 3 (scene `Shot3` in the same file)
+## Shot 3 (scene `Shot3`)
 
 15 s at 24 fps (frames 1–360). Built by `build_shot3.py` (run after the Shot 1 and Shot 2 scripts).
-Shots 1 and 2 are not changed; Shot 3 has its own kids, lantern, door and a visible ghost (suffix `_S3`).
 Cameras switch with timeline markers: `CAM_Shot3A` from frame 1, `CAM_Shot3B` from frame 169.
 Not rendered yet.
 

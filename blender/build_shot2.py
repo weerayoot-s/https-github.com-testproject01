@@ -19,7 +19,7 @@ F_START, F_END, FPS = 1, 432, 24
 S = "_S2"
 
 bpy.ops.wm.open_mainfile(filepath=BLEND)
-shot1 = bpy.data.scenes["HauntedRoom"]
+shot1 = bpy.data.scenes["Shot1"]
 
 # ------------------------------------------------------------------ fresh Shot2 scene (idempotent)
 if "Shot2" in bpy.data.scenes:
@@ -47,7 +47,10 @@ for o in shot1.objects:
         sc.collection.objects.link(o)
 
 
-def copy_tree(root, new_parent=None, copy_light_data=False):
+COPIES = {}
+
+
+def copy_tree(root, new_parent=None, copy_light_data=False, skip_limbs=True):
     """Copy an object hierarchy into Shot2 without its animation."""
     c = root.copy()
     c.name = root.name + S
@@ -56,18 +59,23 @@ def copy_tree(root, new_parent=None, copy_light_data=False):
         c.data.name = root.data.name + S
     c.animation_data_clear()
     sc.collection.objects.link(c)
+    COPIES[root] = c
     if new_parent is not None:
         c.parent = new_parent
         c.matrix_parent_inverse = root.matrix_parent_inverse.copy()
     for ch in root.children:
-        if "_arm" in ch.name or "_hand" in ch.name:
-            continue                      # Shot 2 builds its own arms and hand below
-        copy_tree(ch, c, copy_light_data)
+        if skip_limbs and ("_arm" in ch.name or "_hand" in ch.name):
+            continue                      # Shot 2 builds the Girl's own arms and hand below
+        copy_tree(ch, c, copy_light_data, skip_limbs)
     return c
 
 
 girl = copy_tree(bpy.data.objects["CHAR_Girl"], copy_light_data=True)
-bro = copy_tree(bpy.data.objects["CHAR_Brother"])
+bro = copy_tree(bpy.data.objects["CHAR_Brother"], skip_limbs=False)   # keeps his arm + hand from Shot 1
+for c in COPIES.values():                 # copied constraints must point at the copies, not at Shot 1
+    for con in c.constraints:
+        if getattr(con, "target", None) in COPIES:
+            con.target = COPIES[con.target]
 door = copy_tree(bpy.data.objects["DOOR_hinge"])
 # Shot 1's capsule meshes are centred on their origin (so those kids stand half in the floor).
 # Shot 2's copies get their own mesh, lifted so the origin is at the feet. Shot 1 is left as it is.
@@ -274,6 +282,7 @@ for f in range(F_START, F_END + 1, 2):
 # ------------------------------------------------------------------ Brother: crouched, turning to watch her
 bro.location = BRO_POS
 bro.scale = (1.0, 1.0, 0.62)
+bpy.data.objects["CHAR_Brother_hand" + S].scale = (1.0, 1.0, 1 / 0.62)   # keep his hand round while crouched
 bro.keyframe_insert("location", frame=F_START)
 prev = math.atan2(-(GIRL_START - BRO_POS).x, (GIRL_START - BRO_POS).y)
 for f in range(F_START, F_END + 1, 2):
@@ -388,7 +397,7 @@ sc.collection.objects.link(fill)
 fill.name = "LGT_fill_S2"
 fill.data.name = "LGT_fill_S2"
 fill.data.color = (0.55, 0.65, 1.0)        # moonlight tone, so it reads as bounce, not a new source
-fill.data.energy = 35
+fill.data.energy = 30                      # same fill as Shots 1 and 3
 fill.data.shadow_soft_size = 0.6
 fill.parent = cam
 fill.location = (0.25, 0.35, 0.2)           # just above and beside the lens (camera local space)

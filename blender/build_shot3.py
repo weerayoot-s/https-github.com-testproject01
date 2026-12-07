@@ -20,7 +20,7 @@ CUT = 169
 S = "_S3"
 
 bpy.ops.wm.open_mainfile(filepath=BLEND)
-shot1 = bpy.data.scenes["HauntedRoom"]
+shot1 = bpy.data.scenes["Shot1"]
 
 # ------------------------------------------------------------------ fresh Shot3 scene (idempotent)
 if "Shot3" in bpy.data.scenes:
@@ -136,38 +136,14 @@ armR = add_arm("CHAR_Girl_armR" + S, girl, Vector((0.16, 0.02, 1.0)), bpy.data.o
 armB = add_arm("CHAR_Brother_arm" + S, bro, Vector((0.15, 0.02, 0.88)), grip, TEAL)
 
 # ------------------------------------------------------------------ the ghost (pale white capsule outside the window)
-GHOST_M = bpy.data.materials.new("M_ghost" + S)
-GHOST_M.use_nodes = True
-gb = GHOST_M.node_tree.nodes["Principled BSDF"]
-gb.inputs["Base Color"].default_value = (0.85, 0.9, 1.0, 1)
-gb.inputs["Emission Color"].default_value = (0.75, 0.85, 1.0, 1)
-gb.inputs["Emission Strength"].default_value = 1.2
+# The ghost is the same object design as everywhere else (built in Shot 1, hidden there); here it is seen.
 GH_H, GH_R = 1.5, 0.32
-bpy.ops.mesh.primitive_cylinder_add(radius=GH_R, depth=GH_H - 2 * GH_R, vertices=32, location=(0, 0, GH_H / 2))
-parts = [bpy.context.object]
-for z in (GH_R, GH_H - GH_R):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=GH_R, location=(0, 0, z), segments=32, ring_count=16)
-    parts.append(bpy.context.object)
-bpy.ops.object.select_all(action="DESELECT")
-for p in parts:
-    p.select_set(True)
-bpy.context.view_layer.objects.active = parts[0]
-bpy.ops.object.join()
-ghost = parts[0]
-bpy.ops.object.shade_smooth()
-for v in ghost.data.vertices:                 # origin at the bottom
-    v.co.z += GH_H / 2
-ghost.location = (0, 0, 0)
-ghost.name = "GHOST" + S
-ghost.data.name = "GHOST" + S
-ghost.data.materials.append(GHOST_M)
-EYE_M = bpy.data.materials.new("M_ghost_eye" + S)
-EYE_M.use_nodes = True
-EYE_M.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.01, 0.01, 0.01, 1)
-for sx in (-1, 1):
-    e = sphere(f"GHOST_eye_{'L' if sx < 0 else 'R'}" + S, 0.06, EYE_M, ghost)
-    e.location = (sx * 0.11, -GH_R * 0.92, GH_H - GH_R * 1.05)
-    e.scale = (1, 0.5, 1.4)
+ghost = copy_tree(bpy.data.objects["GHOST"])
+ghost.rotation_mode = "XYZ"
+ghost.rotation_euler = (0, 0, math.pi)       # its face (+Y) looks into the room through the window
+for o in [ghost] + list(ghost.children_recursive):
+    o.hide_render = False
+    o.hide_viewport = False
 
 GHOST_XY = Vector((0.0, 3.45))               # just outside the north window (sill at z 1.0)
 GHOST_LOW, GHOST_HIGH = -0.7, 0.72           # base height: hidden below the sill -> filling the window
@@ -335,13 +311,6 @@ for f in range(F_START, F_END + 1, 2):
     ghost.location = (GHOST_XY.x + 0.02 * math.sin(f * 0.05), GHOST_XY.y, z)
     ghost.keyframe_insert("location", frame=f)
 
-# a longer hallway floor for this shot only, so they run off into the dark on solid ground
-bpy.ops.mesh.primitive_cube_add(size=1, location=(0.9, -7.3, -0.05))
-hall = link_new(bpy.context.object)
-hall.name = "ENV_hall_floor_far" + S
-hall.scale = (2.0, 4.0, 0.1)
-hall.data.materials.append(bpy.data.materials["M_grey_dark"])
-
 # ------------------------------------------------------------------ cameras
 
 
@@ -375,7 +344,7 @@ def add_fill(cam):
 
 
 # Part 1 - CAM_Shot3A: at the window, chest height, looking at the kids' fronts and the door behind them.
-camA = make_cam("CAM_Shot3A", 24)
+camA = make_cam("CAM_Shot3A", 22)
 A_HOLD, A_END = Vector((0.2, 2.55, 1.3)), Vector((0.22, 1.15, 1.24))
 A_LOOK = Vector((0.4, -1.7, 0.9))
 for f in range(F_START, CUT + 1):
