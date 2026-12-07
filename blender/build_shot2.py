@@ -60,6 +60,8 @@ def copy_tree(root, new_parent=None, copy_light_data=False):
         c.parent = new_parent
         c.matrix_parent_inverse = root.matrix_parent_inverse.copy()
     for ch in root.children:
+        if "_arm" in ch.name or "_hand" in ch.name:
+            continue                      # Shot 2 builds its own arms and hand below
         copy_tree(ch, c, copy_light_data)
     return c
 

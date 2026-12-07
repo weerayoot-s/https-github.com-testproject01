@@ -172,6 +172,35 @@ for f, p in [(1, LANTERN_LOW), (96, LANTERN_LOW), (150, LANTERN_HIGH)]:
     lantern.location = p
     lantern.keyframe_insert("location", frame=f)
 
+# Simple arms: a hand at her side, and stretchy cylinders from each shoulder to the hand / the lantern.
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.055, segments=16, ring_count=8)
+hand = bpy.context.object
+hand.name = "CHAR_Girl_hand"
+hand.data.materials.append(ORANGE)
+hand.parent = girl
+hand.location = (-0.2, 0.12, 0.72)
+
+
+def add_arm(name, shoulder, target):
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=1.0, vertices=12, location=(0, 0.5, 0),
+                                        rotation=(math.pi / 2, 0, 0))
+    arm = bpy.context.object
+    bpy.ops.object.transform_apply(location=True, rotation=True)   # origin at the shoulder end, along +Y
+    arm.name = name
+    arm.data.materials.append(ORANGE)
+    arm.parent = girl
+    arm.location = shoulder
+    c = arm.constraints.new("STRETCH_TO")
+    c.target = target
+    c.rest_length = 1.0
+    c.volume = "NO_VOLUME"
+    c.keep_axis = "PLANE_Z"
+    return arm
+
+
+add_arm("CHAR_Girl_armL", (-0.16, 0.02, 1.0), hand)
+add_arm("CHAR_Girl_armR", (0.16, 0.02, 1.0), cap)
+
 # Paths: walk in from the doorway, stop just in front of the table (door side), face the window (+Y).
 FACE_WINDOW = 0.0  # capsule "nose" points +Y at rotation 0
 GIRL_PATH = [(1, (DOOR_X, -ROOM_Y - 1.0)), (30, (DOOR_X - 0.05, -ROOM_Y + 0.1)),
