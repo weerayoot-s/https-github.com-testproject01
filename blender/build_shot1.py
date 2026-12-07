@@ -71,6 +71,10 @@ def capsule(name, height, radius, m):
         o.select_set(True)
     bpy.context.view_layer.objects.active = body
     bpy.ops.object.join()
+    # The joined mesh is centred on the cylinder's origin (height/2): move it so the origin is at the feet.
+    for v in body.data.vertices:
+        v.co.z += height / 2
+    body.location = (0, 0, 0)
     body.name = name
     body.data.materials.append(m)
     bpy.ops.object.shade_smooth()
