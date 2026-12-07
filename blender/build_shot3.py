@@ -175,11 +175,11 @@ GHOST_LOW, GHOST_HIGH = -0.7, 0.72           # base height: hidden below the sil
 # ------------------------------------------------------------------ layout + helpers
 G0, B0 = Vector((0.25, -0.6, 0)), Vector((-0.05, -0.95, 0))   # between table and door, facing the window
 GIRL_RUN = [G0, Vector((0.72, -1.45, 0)), Vector((0.88, -2.6, 0)), Vector((0.92, -3.4, 0)),
-            Vector((0.96, -4.3, 0)), Vector((1.0, -5.1, 0))]
+            Vector((0.96, -4.3, 0)), Vector((1.0, -5.1, 0)), Vector((1.05, -6.6, 0)), Vector((1.1, -8.2, 0))]
 BRO_RUN = [B0, Vector((0.3, -1.7, 0)), Vector((0.8, -2.65, 0)), Vector((0.88, -3.4, 0)),
            Vector((0.93, -4.3, 0)), Vector((0.98, -5.1, 0))]
-RUN_G, RUN_B = (244, 318), (250, 322)        # kids run out; gone (hidden) from frame 321
-GONE = 321
+RUN_G, RUN_B = (244, 346), (250, 346)        # kids run out and on down the dark hallway
+GONE = 336                                   # hidden only once the camera has turned away from the door
 LANTERN_UP = Vector((0.22, 0.22, 1.2))       # raised
 LANTERN_RUN = Vector((0.22, 0.18, 0.85))
 DOOR_KNOB_SIDE = 0.9
@@ -238,6 +238,8 @@ for f in range(F_START, F_END + 1):
     # Brother runs single file, about 0.7 m behind her along her path, pulled by the hand
     sg = ease_in_run((f - RUN_G[0]) / (RUN_G[1] - RUN_G[0])) if f > RUN_G[0] else 0.0
     trail = along(GPOLY, max(0.0, sg - TRAIL / G_LEN))
+    side = min(max((trail.y + 2.5) / 1.2, 0.0), 1.0)        # off to her side in the room, single file at the door
+    trail = trail + Vector((-0.24 * side, 0, 0))
     bpos[f] = B0.lerp(trail, ramp(f, RUN_B[0], RUN_B[0] + 24)) if f > RUN_B[0] else B0.copy()
 
 
@@ -314,7 +316,7 @@ for f in range(F_START, F_END + 1):
     n = 0.55 * math.sin(f * 1.7) + 0.3 * math.sin(f * 4.3 + 1.0) + 0.15 * math.sin(f * 9.1 + 2.0)
     dim = ramp(f, 172, 228)
     level = (1 - 0.8 * dim) * (1 + 0.45 * dim * n)
-    level *= 1 - ramp(f, 300, 318)
+    level *= 1 - ramp(f, 312, 330)
     lan_light.data.energy = BASE_E * level
     lan_light.data.keyframe_insert("energy", frame=f)
     glow_emit.default_value = BASE_GLOW * max(level, 0.03)
@@ -332,6 +334,13 @@ for f in range(F_START, F_END + 1, 2):
     z = GHOST_LOW + (GHOST_HIGH - GHOST_LOW) * ramp(f, 172, 230) + 0.025 * math.sin(f * 0.09) * ramp(f, 225, 245)
     ghost.location = (GHOST_XY.x + 0.02 * math.sin(f * 0.05), GHOST_XY.y, z)
     ghost.keyframe_insert("location", frame=f)
+
+# a longer hallway floor for this shot only, so they run off into the dark on solid ground
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0.9, -7.3, -0.05))
+hall = link_new(bpy.context.object)
+hall.name = "ENV_hall_floor_far" + S
+hall.scale = (2.0, 4.0, 0.1)
+hall.data.materials.append(bpy.data.materials["M_grey_dark"])
 
 # ------------------------------------------------------------------ cameras
 
@@ -401,14 +410,14 @@ for f in range(CUT, F_END + 1):
         c = mid[min(f, 246)]
         a0 = math.atan2(OTS_B.y - c.y, OTS_B.x - c.x)          # about -90 deg (south of them)
         a = a0 + (math.radians(-270) - a0) * sw                # clockwise through west to north
-        swing_p = c + Vector((math.cos(a), math.sin(a), 0)) * 1.05 + Vector((0, 0, 1.0 + 0.36 * (1 - sw)))
+        swing_p = c + Vector((math.cos(a), math.sin(a), 0)) * 1.45 + Vector((0, 0, 1.0 + 0.36 * (1 - sw)))
         p = p.lerp(swing_p, min(1.0, sw * 3))
         l = l.lerp(m + Vector((0, 0, 0.7)), ramp(f, 232, 246))
     # follow right behind them as they run, waist height
     fo = ramp(f, 248, 258)
     if fo > 0:
         tr = travel(f)
-        follow_p = m - tr * 1.25 + Vector((0, 0, 1.0))
+        follow_p = m - tr * 1.9 + Vector((0.3, 0, 1.0))   # a little to her side, so she shows past him
         follow_l = m + tr * 1.2 + Vector((0, 0, 0.7))
         follow_p.y = max(follow_p.y, DOORWAY.y)               # it stops in the doorway
         p, l = p.lerp(follow_p, fo), l.lerp(follow_l, fo)

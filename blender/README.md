@@ -50,5 +50,5 @@ Not rendered yet.
 | 1–168   | Kids stand frozen between table and door, facing the window; Girl in front with the lantern raised, Brother behind on her left holding her shoulder. The door slowly swings open behind them. | `CAM_Shot3A` at the window, 1.3 m, looking at their fronts and the door; holds, then a slow push-in. |
 | 169–230 | The ghost (pale white capsule) slowly rises up in the window. The lantern dims to a weak flicker. | `CAM_Shot3B` over their shoulders, looking at the window. |
 | 230–310 | The Girl grabs the Brother's hand; they turn and run for the open door. | Swings round them and follows right behind at waist height, fast, handheld. |
-| 310–320 | They run out through the door into the dark hallway and are gone (hidden from 321). | Stops in the doorway. |
+| 310–320 | They run out through the door and on down the dark hallway as the lantern fades (hidden from 336, once off screen). | Stops in the doorway. |
 | 320–360 | The room is empty. | Turns slowly back to face the room, then a slow push-in on the ghost in the window. |
