@@ -1,0 +1,10 @@
+[
+ {char:'ton',yaw:0.5,cam:[0,1.5,1.5],tgt:[0,1.5,0],fov:32,face:{ms:.5,bl:.3,br:.3}},
+ {char:'ton',yaw:0,cam:[0,1.55,1.3],tgt:[0,1.56,0],fov:32,face:{ms:.9,teeth:1,bl:.4,br:-.2,eoL:.75,bh:.3}},
+ {char:'ton',yaw:-.4,cam:[0,1.55,1.3],tgt:[0,1.56,0],fov:32,face:{mo:1,mw:.8,eo:1.25,ps:.5,bh:1,sweat:1,shock:1,teeth:1,tongue:1}},
+ {char:'ton',yaw:0,cam:[0,1.55,1.3],tgt:[0,1.56,0],fov:32,face:{swirl:1,mo:.5,mw:.6,ms:-.3,tongue:1}},
+ {char:'lung',yaw:0.5,cam:[0,2.0,1.6],tgt:[0,1.98,0],fov:32,face:{lid:.3}},
+ {char:'lung',yaw:0,cam:[0,2.0,1.4],tgt:[0,2.0,0],fov:32,face:{serious:1}},
+ {char:'lung',yaw:-.4,cam:[0,2.0,1.4],tgt:[0,2.0,0],fov:32,face:{eo:.05,mo:1.6,mw:1.05,bh:.8}},
+ {char:'lung',yaw:0,cam:[0,2.0,1.4],tgt:[0,2.0,0],fov:32,face:{happy:1,ms:1,blush:1}},
+]

@@ -1,0 +1,10 @@
+{
+  "name": "toon-3d-wordless-comedy-short",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Procedural 3D toon characters + hand-drawn faces, rendered frame by frame in headless Chrome",
+  "dependencies": {
+    "puppeteer-core": "^26.0.0",
+    "three": "^0.187.0"
+  }
+}
