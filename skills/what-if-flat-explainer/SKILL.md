@@ -23,6 +23,12 @@ register). Only the drawing kit and a few layout rules differ.
 | preset_id | `f310baeb-c11e-4886-af40-0dc0297b6829` | `8836843e-9e18-4ff5-a674-69a59a1644d6` |
 | proven on | `example/earth-spin-2x/` (73 s, 11 scenes) | `example/violet-demo/` (14 s, 3 scenes, same voice) |
 
+**Hybrid Night × Violet:** if the user asks to mix the two, or wants transitions with depth and
+strong colour play, read `references/transitions-color.md`. Use Night Flat sets for everyday beats and
+Violet sets for facts, space and the inside of things. Link them with `dive`/`pullback` zooms, `wipe`
+and `punch`, and change the `Grade` mood on each turn of the story. Proven on `example/hybrid-demo/`
+(register it with the preset of the style that dominates).
+
 **Choosing the style:** use the one the user names or shows (a screenshot of the style page counts).
 If they say neither, ask once in one line; Night Flat was their first channel style. The two styles
 can share a topic and the same voice file, so a clip can be redone in the other style by redrawing
@@ -42,8 +48,11 @@ only the scenes.
 | `references/lumina-script.md` | how to write the script with Lumina TTS voice tags |
 | `references/engine-api.md` | every component of both kits, their props and the frame layout zones |
 | `references/violet-style.md` | the Violet Flat study: shot list of the reference, palette, rules, what maps to which component |
+| `engine/fx.jsx` | depth transitions (ZoomLink, Flyby) and colour play (MOODS, Grade, NightSweep, ColorWipe, Flash, Burst, Shockwave, SpeedLines) |
+| `references/transitions-color.md` | the study of depth zooms, colour moods and the hybrid rules |
 | `references/higgsedit-notes.md` | higgsedit essentials and every error hit so far, with fixes |
 | `example/earth-spin-2x/` | the full Night Flat clip: scenes, captions, edit.jsx, sfx_plan.json, script |
+| `example/hybrid-demo/` | Night × Violet: street → pullback → space → dive → office (night sweeps in) → colour wipe → punch |
 | `example/violet-demo/` | the Violet Flat demo (hook bedroom → portal to space → breakfast goes dark) and a gallery of every Violet component |
 
 ## The user's standing preferences
@@ -176,7 +185,7 @@ mix again; no re-render is needed.
 ### 7. Render and finish
 
 ```
-cd /home/user/what-if/<slug>/edit && higgsedit render . --bitrate 8M --out ../raw.mp4 && cd .. &&
+cd /home/user/what-if/<slug>/edit && higgsedit build edit.jsx && higgsedit render . --bitrate 8M --out ../raw.mp4 && cd .. &&
 ffmpeg -nostdin -v error -y -i raw.mp4 -i audio/mix_final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4
 ```
 Run it with `background:true, size:"xl"`: a 75 s clip renders in about 1 min. Poll with short

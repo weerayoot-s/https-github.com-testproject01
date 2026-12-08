@@ -65,3 +65,14 @@ root frame is the 9th scene component. Inside it, count the children that the sc
 | a circle clip | a frame with `clip={true}` and `radius = width/2` clips to a circle (used by `Lens` and the portal) |
 | a portal shows a hard rectangle while small | the 9:16 picture does not fill the circle; `VScene` paints `portal.bg` behind it, so set it to the new scene's darkest colour |
 | one path, many shapes | join several `p.e()`/`p.rr()` strings with spaces into one `d` and draw them in one node; this keeps cell fields and star fields fast |
+
+## More fixes (found while building transitions and colour grades)
+
+| symptom | fix |
+|---|---|
+| "nests deeper than 8 levels" | at most 8 levels of `children`. Flatten wrappers, e.g. put the zoom camera's keyframes on one frame instead of nesting scale and offset frames |
+| "must fit inside the frame's local lifetime" / "chain ends at Xs but node is only Ys long" | a child's `at + duration` and every animation must end inside its parent frame. Watch `dur = d - at` going negative when a scene is reused as a short still (use `at = 0, dur = d`) |
+| a radial glow shows square edges or square "tiles" | radial offsets run to the rect's **corner** (the edge midpoint is offset 0.707). End round blobs by offset 0.7, or give the rect `radius = w/2` |
+| a mask wipe stops halfway | `maskWidth` grows around the mask's own centre, so the right edge sits at `x + width/2`. Animate to twice the reach |
+| "stops[0].opacity must be a number from 0 to 1" | a strength multiplier pushed an opacity over 1: clamp it (`c01` in fx.jsx) |
+| the render is a blank colour | the build failed but `render` still ran on the old project. Always chain `higgsedit build edit.jsx && higgsedit render ...` |

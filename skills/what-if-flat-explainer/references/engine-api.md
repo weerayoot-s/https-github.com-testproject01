@@ -191,3 +191,17 @@ the JSX components `VScene`, `Title`, `Tag`, `NumBox`, `Bracket`, `EndCard`, `Le
 - `EndCard({title="ถ้า...?", sub:[[text, hi], ...], at, dur, y, size})`.
 - Helpers: `V` palette, `mixc(a, b, t)`, `shade(c, k)`, `estW(text, size)`, `blurA(b, dur)`,
   `smooth(p, pts)`, `blob(p, cx, cy, rx, ry, seed)`.
+
+## fx.jsx: depth transitions and colour (both styles)
+
+See `transitions-color.md` for when to use what.
+- `VScene` entrances added: `dive`, `pullback` (`link={from, f:[x,y], S=12, dur=1.2, bg, halo, fly:{kind:"cloud"|"dot"|"cell", n, cols}}`),
+  `wipe` (`link={dur=0.7, cols}`), `punch` (`link={color}`); whip now adds `SpeedLines`.
+  Pass the same `link` to `Lv(t0, enter, link)`. `vpre`: dive/pullback = `link.dur`, wipe = dur/2, punch = 0.1.
+- `still` prop on `Title`, `Tag`, `NumBox`: draw the end state with no animation (for `link.from`).
+- `VHero outfit="mint"`: mint hoodie + red headband (the Night Flat ภูมิ in Violet rooms); `VHead band`.
+- `MOODS` (dusk, neon, gold, ice, alarm, micro, mint) and `Grade({mood, at, dur, fadeIn=.4, fadeOut=0, k=1, vignette=.55, leak, seed})`.
+- `NightSweep({at, dur, sweep=.7, color, a=.75, edge})`, `Flash({at, dur, color, peak})`,
+  `ColorWipe({at, dur, cols, angle})`, `SpeedLines({at, dur, n, cols, dir})`,
+  `Shockwave({cx, cy, at, dur, n, cols, r, grow, width})`, `Burst({cx, cy, n, cols, dur, spin, r, a})`,
+  `Flyby({at, dur, n, kind, cols, out})`, `ZoomLink({outer, inner, f, S, dur, dir, bg, halo})`, `env(d, in, out)`, `smoothstep`.

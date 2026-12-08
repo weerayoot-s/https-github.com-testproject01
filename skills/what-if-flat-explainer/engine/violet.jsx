@@ -4,6 +4,7 @@
 // that never stops moving. Uses lib.jsx (pen/P/L/rng) and the fonts from ui.jsx.
 import { pen, P, L, rng, W, H } from "./lib.jsx";
 import { TA, TYL } from "./ui.jsx";
+import { ZoomLink, Flyby, ColorWipe, Flash, SpeedLines } from "./fx.jsx";
 
 export const V = {
   bg0: "#160D40", bg1: "#24175C", bg2: "#3A2C88", ink: "#1C1A3A", white: "#FFFFFF", cream: "#F3EAE9",
@@ -51,8 +52,9 @@ const dots = (p, list) => list.map(([x, y, r, ry]) => p.e(x, y, r, ry ?? r)).joi
 // ---------------------------------------------------------------- backgrounds
 export const Grad = ({ x = 0, y = 0, w = W, h = H, top, bottom, angle = 180 }) =>
   <rect x={x} y={y} width={w} height={h} fill={{ kind: "linear", angle, stops: [{ offset: 0, color: top }, { offset: 1, color: bottom }] }} />;
+// radial offsets run to the rect's corner, so the blob must be gone by 0.7 or the square's edges show
 export const Glow = ({ cx, cy, r, color = "#FFFFFF", a = 0.35 }) =>
-  <rect x={cx - r} y={cy - r} width={2 * r} height={2 * r} fill={{ kind: "radial", stops: [{ offset: 0, color, opacity: a }, { offset: 1, color, opacity: 0 }] }} />;
+  <rect x={cx - 1.25 * r} y={cy - 1.25 * r} width={2.5 * r} height={2.5 * r} fill={{ kind: "radial", stops: [{ offset: 0, color, opacity: a }, { offset: 0.7, color, opacity: 0 }] }} />;
 export function Stars({ n = 60, seed = 5, area = [0, 0, W, H], twinkle = true, dur = 10, color = "#FFFFFF" }) {
   const R = rng(seed), p = pen(0, 0, 1), [x0, y0, w, h] = area, sm = [], big = [];
   for (let i = 0; i < n; i++) { const x = x0 + R() * w, y = y0 + R() * h, r = 1.6 + R() * 2.4; (R() < 0.18 ? big : sm).push([x, y, r + 1.4]); }
@@ -100,7 +102,7 @@ export function Swap({ items, dur }) {
 
 // ---------------------------------------------------------------- characters
 // Round head, centre (x,y), radius 125*s. expr: open | wide | tired | closed | happy | sad | smile
-export function VHead({ x, y, s = 1, expr = "open", look = [0, 0], mouth, flip = 1 }) {
+export function VHead({ x, y, s = 1, expr = "open", look = [0, 0], mouth, flip = 1, band }) {
   const p = pen(x, y, s, flip), n = [], w = (v) => v * s;
   n.push(P(p.e(-127, 12, 26, 36), V.skin), P(p.e(127, 12, 26, 36), V.skin), P(p.e(-129, 14, 11, 18), V.skinShade + "AA"), P(p.e(129, 14, 11, 18), V.skinShade + "AA"));
   n.push(P(p.e(0, 0, 125, 127), V.skinShade), P(p.e(-5, -6, 121, 121), V.skin));
@@ -111,6 +113,7 @@ export function VHead({ x, y, s = 1, expr = "open", look = [0, 0], mouth, flip =
   const e1 = pt(a1, 118);
   hp.push("L", e1[0], e1[1] + 26, "Q", 104, -48, 62, -58, "Q", 40, -40, 18, -64, "Q", -30, -70, -62, -50, "Q", -100, -40, s0[0], s0[1] + 30, "Z");
   n.push(P(p.raw(hp), V.hair), L(p.raw(["M", -70, -112, "Q", -20, -138, 40, -120]), "#39346F", w(9)));
+  if (band) n.push(L(p.raw(["M", -124, -50, "Q", 0, -112, 124, -50]), band, w(22)), P(p.e(-118, -40, 14, 22), band));
   // eyes
   const ey = 12, ex = 46, lx = look[0] * 8 * flip, ly = look[1] * 6;
   for (const sx of [-1, 1]) {
@@ -148,10 +151,10 @@ export function VHead({ x, y, s = 1, expr = "open", look = [0, 0], mouth, flip =
 // Body + head. (x,y) = neck point; head centre is 160*s above it. Waist-up by default (behind a desk,
 // bed or table); legs:true adds trousers and shoes (feet at y + 740*s).
 // pose: idle | head (hand on forehead) | wave | shrug | desk (forearms on a desk) | hold (hand at chest) | point
-// outfit: pajama | hoodie (hoodie carries the `brand` text, default "Mr.OodDog")
+// outfit: pajama | hoodie (indigo, Violet) | mint (Night Flat ภูมิ: mint hoodie + red headband); hoodies carry `brand`
 export function VHero({ x, y, s = 1, expr = "open", pose = "idle", outfit = "hoodie", legs = false, look = [0, 0], mouth, brand = "Mr.OodDog", flip = 1 }) {
-  const p = pen(x, y, s, flip), n = [], hood = outfit === "hoodie";
-  const body = hood ? V.hoodie : V.pj, dark = hood ? V.hoodieDark : V.pjDark;
+  const p = pen(x, y, s, flip), n = [], hood = outfit !== "pajama", mint = outfit === "mint";
+  const body = mint ? "#3CCFB4" : hood ? V.hoodie : V.pj, dark = mint ? "#27A891" : hood ? V.hoodieDark : V.pjDark;
   if (legs) n.push(L(p.raw(["M", -60, 430, "L", -66, 690]), V.pants, 84 * s), L(p.raw(["M", 60, 430, "L", 66, 690]), V.pants, 84 * s), P(p.e(-82, 714, 62, 28), V.shoe), P(p.e(82, 714, 62, 28), V.shoe));
   if (hood) n.push(P(p.rr(-125, -12, 250, 104, 52), dark));
   n.push(P(p.rr(-30, -45, 60, 95, 24), V.skinShade));
@@ -159,7 +162,7 @@ export function VHero({ x, y, s = 1, expr = "open", pose = "idle", outfit = "hoo
   if (hood) {
     n.push(L(p.raw(["M", -38, 62, "L", -44, 190]), "#ECEAFF", 7 * s), L(p.raw(["M", 38, 62, "L", 44, 190]), "#ECEAFF", 7 * s), P(p.e(-44, 196, 7), "#ECEAFF"), P(p.e(44, 196, 7), "#ECEAFF"));
     n.push(P(p.rr(-100, 300, 200, 110, 34), dark));
-    if (brand) n.push(<text x={Math.min(p.X(-110), p.X(110))} y={p.Y(222)} width={220 * s} align="center" typography={TYL(800)} fontWeight={800} fontSize={26 * s} color="#DCD8FF">{brand}</text>);
+    if (brand) n.push(<text x={Math.min(p.X(-110), p.X(110))} y={p.Y(222)} width={220 * s} align="center" typography={TYL(800)} fontWeight={800} fontSize={26 * s} color={mint ? "#0F4F45" : "#DCD8FF"}>{brand}</text>);
   } else {
     n.push(P(p.poly([[-78, 32], [0, 44], [-26, 104]]), V.pjCollar), P(p.poly([[78, 32], [0, 44], [26, 104]]), V.pjCollar));
     n.push(L(p.raw(["M", 0, 70, "L", 0, 460]), dark, 5 * s), P(dots(p, [[0, 140, 7], [0, 230, 7], [0, 320, 7]]), "#ECEAFF"));
@@ -167,7 +170,7 @@ export function VHero({ x, y, s = 1, expr = "open", pose = "idle", outfit = "hoo
     for (let i = 0; i < 26; i++) dl.push([-130 + R() * 250, 110 + R() * 330, 7]);
     n.push(P(dots(p, dl), V.pjDot + "C0"));
   }
-  n.push(...VHead({ x: p.X(0), y: p.Y(-160), s, expr, look, mouth, flip }));
+  n.push(...VHead({ x: p.X(0), y: p.Y(-160), s, expr, look, mouth, flip, band: mint ? "#EE4B4B" : undefined }));
   const arm = (pts, col, hand, hr = 34) => {
     const a = ["M", pts[0][0], pts[0][1]]; pts.slice(1).forEach((q) => a.push("L", q[0], q[1]));
     const out = [L(p.raw(a), col, 64 * s)];
@@ -362,32 +365,32 @@ export function Brain({ cx, cy, s = 1, style = "pink", dur = 10, seed = 2 }) {
 
 // ---------------------------------------------------------------- UI
 // small chip, white bold text, optional leader line to `to` = [x, y]. (x, y) = chip top-left.
-export function Tag({ x, y, text, at, dur, bg = V.chipPink, size = 40, to, w, color = "#FFFFFF" }) {
+export function Tag({ x, y, text, at, dur, bg = V.chipPink, size = 40, to, w, color = "#FFFFFF", still = false }) {
   const h = Math.round(size * 1.6), ww = w ?? Math.round(estW(text, size) + size * 1.0), p = pen(0, 0, 1);
   let lead = null;
   if (to) {
     const [tx, ty] = to; let ax = Math.max(x + 16, Math.min(x + ww - 16, tx)), ay = ty >= y + h ? y + h : ty <= y ? y : y + h / 2;
     if (ty > y && ty < y + h) ax = tx < x ? x : x + ww;
     lead = [<path d={p.raw(["M", ax, ay, "L", tx, ty])} morphTo={p.raw(["M", ax, ay, "L", ax, ay])} x={0} y={0} width={W} height={H} stroke={{ width: 4, color: "#FFFFFFE6", cap: "round" }}
-      animate={[{ property: "morphProgress", from: 1, to: 0, at: 0.1, duration: 0.35, easing: "ease-out" }]} />,
-      <frame x={tx - 10} y={ty - 10} width={20} height={20} layout="none" origin="center" animate={[{ property: "scale", keyframes: [{ at: 0, value: 0, easing: "hold" }, { at: 0.4, value: 0, easing: POP }, { at: 0.7, value: 1 }] }]}><rect x={0} y={0} width={20} height={20} radius={10} fill="#FFFFFF" /></frame>];
+      animate={still ? [] : [{ property: "morphProgress", from: 1, to: 0, at: 0.1, duration: 0.35, easing: "ease-out" }]} />,
+      <frame x={tx - 10} y={ty - 10} width={20} height={20} layout="none" origin="center" animate={still ? [] : [{ property: "scale", keyframes: [{ at: 0, value: 0, easing: "hold" }, { at: 0.4, value: 0, easing: POP }, { at: 0.7, value: 1 }] }]}><rect x={0} y={0} width={20} height={20} radius={10} fill="#FFFFFF" /></frame>];
   }
   return <frame x={0} y={0} width={W} height={H} at={at} duration={dur} layout="none">
     {lead}
-    <frame x={x} y={y} width={ww} height={h + 8} layout="none" origin="center" animate={POPIN}>
+    <frame x={x} y={y} width={ww} height={h + 8} layout="none" origin="center" animate={still ? [] : POPIN}>
       <rect x={0} y={0} width={ww} height={h} radius={8} fill={bg} shadow={{ x: 0, y: 6, blur: 0, color: "#0A052A40" }} />
       <text x={0} y={(h - size * 1.45) / 2} width={ww} align="center" typography={TA(text, 800)} fontWeight={800} fontSize={size} color={color}>{text}</text>
     </frame>
   </frame>;
 }
 // dark box with a big white number (and an optional smaller unit), centred at (cx, cy)
-export function NumBox({ cx, cy, text, unit, at, dur, size = 150, bg = V.ink, color = "#FFFFFF", values, step = 0.1 }) {
+export function NumBox({ cx, cy, text, unit, at, dur, size = 150, bg = V.ink, color = "#FFFFFF", values, step = 0.1, still = false }) {
   const vals = values ?? [text], tw = Math.max(...vals.map((v) => estW(v, size))), us = size * 0.4, uw = unit ? estW(unit, us) + size * 0.18 : 0;
   const bw = Math.round(tw + uw + size * 0.7), bh = Math.round(size * 1.3), tx = size * 0.35, ty = (bh - size * 1.45) / 2;
   const num = (v) => <text x={tx} y={ty} width={tw + 8} align={unit ? "right" : "center"} typography={TA(v, 900)} fontWeight={900} fontSize={size} color={color}>{v}</text>;
-  return <frame x={cx - bw / 2} y={cy - bh / 2} width={bw} height={bh} at={at} duration={dur} layout="none" origin="center" animate={POPIN}>
+  return <frame x={cx - bw / 2} y={cy - bh / 2} width={bw} height={bh} at={at} duration={dur} layout="none" origin="center" animate={still ? [] : POPIN}>
     <rect x={0} y={0} width={bw} height={bh} radius={14} fill={bg + "E6"} />
-    {vals.length === 1 ? num(vals[0]) : vals.map((v, i) => <frame x={0} y={0} width={bw} height={bh} layout="none" at={f3(i * step)} duration={f3(i === vals.length - 1 ? Math.max(0.1, dur - i * step) : step)}>{num(v)}</frame>)}
+    {vals.length === 1 || still ? num(vals[vals.length - 1]) : vals.map((v, i) => <frame x={0} y={0} width={bw} height={bh} layout="none" at={f3(i * step)} duration={f3(i === vals.length - 1 ? Math.max(0.1, dur - i * step) : step)}>{num(v)}</frame>)}
     {unit ? <text x={tx + tw + size * 0.18} y={ty + size * 0.52} width={uw + 20} typography={TA(unit, 800)} fontWeight={800} fontSize={us} color={color}>{unit}</text> : null}
   </frame>;
 }
@@ -400,11 +403,11 @@ export function Bracket({ x0, x1, y, at, dur, h = 70 }) {
   </frame>;
 }
 // big headline, words pop in one by one (Thai: pass words already split). hi = indexes in pink.
-export function Title({ words, at = 0, dur, y = 200, size = 96, hi = [], hiCol = V.hot, step = 0.22, x = 50, w = 980, justify = "center" }) {
+export function Title({ words, at = 0, dur, y = 200, size = 96, hi = [], hiCol = V.hot, step = 0.22, x = 50, w = 980, justify = "center", still = false }) {
   return <frame x={0} y={0} width={W} height={H} at={at} duration={dur} layout="none">
     <row x={x} y={y} width={w} wrap={true} justify={justify} gap={Math.round(size * 0.22)} rowGap={0}>
       {words.map((t, i) => <text typography={TA(t, 900)} fontWeight={900} fontSize={size} color={hi.includes(i) ? hiCol : "#FFFFFF"} lineHeight={1.2} shadow={{ x: 0, y: 6, blur: 0, color: "#140A3A66" }}
-        animate={[{ property: "opacity", keyframes: [{ at: 0, value: 0, easing: "hold" }, { at: f3(i * step + 0.01), value: 0, easing: "ease-out" }, { at: f3(i * step + 0.13), value: 1 }] },
+        animate={still ? [] : [{ property: "opacity", keyframes: [{ at: 0, value: 0, easing: "hold" }, { at: f3(i * step + 0.01), value: 0, easing: "ease-out" }, { at: f3(i * step + 0.13), value: 1 }] },
           { property: "offsetY", keyframes: [{ at: 0, value: 28, easing: "hold" }, { at: f3(i * step + 0.01), value: 28, easing: POP }, { at: f3(i * step + 0.4), value: 0 }] }]}>{t}</text>)}
     </row>
   </frame>;
@@ -436,21 +439,46 @@ export function Calendar({ x, y, s = 1, top, big, small, topCol = "#E2385A" }) {
 }
 
 // ---------------------------------------------------------------- scenes
-// One Violet scene; the camera always moves (push + optional pan). enter:
-//   dissolve (default, 0.3 s) | whip (slides in from the right, 0.35 s) | zoom (scales down into place) |
+// One scene; the camera always moves (push + optional pan). Works for both styles. enter:
+//   dissolve (default, 0.3 s) | whip (slides in from the right + speed lines, 0.35 s) | zoom (scales down into place) |
 //   portal (grows out of a circle at portal={cx, cy, r, hold, bg}: pops in, holds `hold` s, then fills the screen;
-//   bg fills the circle around the 9:16 picture while it is small - use the new scene's darkest colour) | cut
+//     bg fills the circle around the 9:16 picture while it is small - use the new scene's darkest colour) |
+//   dive (link={from, f:[x,y], S=12, dur=1.2, bg, halo, fly}: the camera dives into point f of `from` - a still
+//     copy of the previous scene - and comes out in this scene) |
+//   pullback (link={from, f, S, dur, ...}: starts inside `from`, which shrinks into point f of this scene) |
+//   wipe (link={dur=0.7, cols}: diagonal colour bands sweep over the cut) | punch (white/colour flash + 1.3 -> 1 zoom,
+//     link={color}) | cut
+// `fly` adds Flyby particles to dive/pullback: {kind: "cloud"|"dot"|"cell", cols, n}.
 // The frame starts `pre` seconds before t0 so the entrance is complete at t0. Times inside are
-// scene-local, as with Scene: use Lv(t0, enter, portal) or the returned `pre` to convert.
+// scene-local: use Lv(t0, enter, portalOrLink) to convert voice seconds.
 const PR = 1106;
 export const prePortal = (hold = 0.5) => 0.35 + hold + 0.65;
-export const vpre = (enter = "dissolve", portal) => (enter === "portal" ? prePortal(portal?.hold ?? 0.5) : enter === "cut" ? 0 : enter === "whip" ? 0.35 : 0.3);
-export const Lv = (t0, enter, portal, T = (g) => g) => (g) => f3(T(g) - (t0 - vpre(enter, portal)));
-export function VScene({ t0, t1, first = false, enter = "dissolve", portal, push = 0.06, pan = [0, 0], children }) {
-  const pre = first ? 0 : vpre(enter, portal), at = f3(t0 - pre), d = f3(t1 - at);
+export const vpre = (enter = "dissolve", o) => (enter === "portal" ? prePortal(o?.hold ?? 0.5) : enter === "cut" ? 0 : enter === "whip" ? 0.35
+  : enter === "dive" || enter === "pullback" ? (o?.dur ?? 1.2) : enter === "wipe" ? (o?.dur ?? 0.7) / 2 : enter === "punch" ? 0.1 : 0.3);
+export const Lv = (t0, enter, o, T = (g) => g) => (g) => f3(T(g) - (t0 - vpre(enter, o)));
+const showFrom = (t) => [{ property: "opacity", keyframes: [{ at: 0, value: 0, easing: "hold" }, { at: f3(t), value: 1 }] }];
+export function VScene({ t0, t1, first = false, enter = "dissolve", portal, link, push = 0.06, pan = [0, 0], children }) {
+  const pre = first ? 0 : vpre(enter, enter === "portal" ? portal : link), at = f3(t0 - pre), d = f3(t1 - at);
   const cam = [{ property: "scale", from: 1, to: 1 + push, at: 0, duration: d, easing: "linear" }];
   if (pan[0]) cam.push({ property: "offsetX", from: 0, to: pan[0], at: 0, duration: d, easing: "ease-in-out" });
   if (pan[1]) cam.push({ property: "offsetY", from: 0, to: pan[1], at: 0, duration: d, easing: "ease-in-out" });
+  const body = <frame x={0} y={0} width={W} height={H} layout="none" origin="center" animate={cam}>{children}</frame>;
+  if (!first && (enter === "dive" || enter === "pullback")) {
+    const dv = enter === "dive", lk = link, mk = (x, y) => <frame x={x} y={y} width={W} height={H} layout="none" origin="center" animate={cam}>{children}</frame>;
+    return <frame at={at} duration={d} x={0} y={0} width={W} height={H} layout="none">
+      {ZoomLink({ outer: dv ? lk.from : mk(0, 0), inner: dv ? mk : lk.from, f: lk.f, S: lk.S ?? 12, dur: pre, dir: dv ? "in" : "out", bg: lk.bg, halo: lk.halo })}
+      {lk.fly ? Flyby({ ...lk.fly, at: 0, dur: pre, out: !dv }) : null}
+      <frame x={0} y={0} width={W} height={H} layout="none" animate={showFrom(pre)}>{body}</frame>
+    </frame>;
+  }
+  if (!first && enter === "wipe") return <frame at={at} duration={d} x={0} y={0} width={W} height={H} layout="none">
+    <frame x={0} y={0} width={W} height={H} layout="none" animate={showFrom(pre)}>{body}</frame>
+    {ColorWipe({ at: 0, dur: 2 * pre, cols: link?.cols })}
+  </frame>;
+  if (!first && enter === "punch") return <frame at={at} duration={d} x={0} y={0} width={W} height={H} layout="none">
+    <frame x={0} y={0} width={W} height={H} layout="none" origin="center" animate={[...showFrom(pre), { property: "scale", keyframes: [{ at: 0, value: 1.3, easing: "hold" }, { at: pre, value: 1.3, easing: "ease-out" }, { at: f3(pre + 0.45), value: 1 }] }]}>{body}</frame>
+    {Flash({ at: 0, dur: 0.5, color: link?.color ?? "#FFFFFF" })}
+  </frame>;
   if (enter === "portal" && !first) {
     const { cx, cy, r } = portal, hold = portal.hold ?? 0.5, k = r / PR, z0 = 0.35 + hold, z1 = z0 + 0.65;
     const kf = (v0, v1) => [{ at: 0, value: v0, easing: "hold" }, { at: z0, value: v0, easing: "ease-in-out" }, { at: z1, value: v1 }];
@@ -466,7 +494,8 @@ export function VScene({ t0, t1, first = false, enter = "dissolve", portal, push
   const ent = first || enter === "cut" ? [] : enter === "whip" ? [{ property: "offsetX", from: W, to: 0, at: 0, duration: 0.35, easing: "ease-out" }]
     : enter === "zoom" ? [{ property: "scale", from: 1.35, to: 1, at: 0, duration: 0.4, easing: "ease-out" }, { property: "opacity", from: 0, to: 1, at: 0, duration: 0.25 }]
     : [{ property: "opacity", from: 0, to: 1, at: 0, duration: 0.3, easing: "ease-out" }];
-  return <frame at={at} duration={d} x={0} y={0} width={W} height={H} layout="none" origin="center" animate={ent} motionBlur={enter === "whip"}>
-    <frame x={0} y={0} width={W} height={H} layout="none" origin="center" animate={cam}>{children}</frame>
+  return <frame at={at} duration={d} x={0} y={0} width={W} height={H} layout="none">
+    <frame x={0} y={0} width={W} height={H} layout="none" origin="center" animate={ent} motionBlur={enter === "whip"}>{body}</frame>
+    {enter === "whip" && !first ? SpeedLines({ at: 0, dur: 0.6, cols: ["#FFFFFF", "#FF5C8D", "#FFD34D"] }) : null}
   </frame>;
 }
