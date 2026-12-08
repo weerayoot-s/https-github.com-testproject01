@@ -1,0 +1,179 @@
+{
+ "end": 14.3,
+ "stop": 13.9,
+ "bpm": 100,
+ "music_db": -9,
+ "duck": 0.35,
+ "tense": [],
+ "fast": [
+  [
+   4.6,
+   9.0
+  ]
+ ],
+ "sparkles": [
+  0.0,
+  4.6,
+  9.0
+ ],
+ "events": [
+  {
+   "t": 0.05,
+   "s": "pop/n06_neutral_popup",
+   "g": 0.45,
+   "note": "title 1"
+  },
+  {
+   "t": 1.2,
+   "s": "pop/mm11_digital_pop",
+   "g": 0.4
+  },
+  {
+   "t": 1.62,
+   "s": "pop/mm11_digital_pop",
+   "g": 0.4
+  },
+  {
+   "t": 1.5,
+   "s": "whoosh/mm26_soft_sweep",
+   "g": 0.5,
+   "note": "sky starts racing"
+  },
+  {
+   "t": 2.04,
+   "s": "impact/ar11_plate_impact_01",
+   "g": 0.7,
+   "note": "2x"
+  },
+  {
+   "t": 2.04,
+   "s": "pop/mm10_classic_pop",
+   "g": 0.5
+  },
+  {
+   "t": 3.0,
+   "s": "pop/n06_neutral_popup",
+   "g": 0.35
+  },
+  {
+   "t": 3.15,
+   "s": "pop/mm10_classic_pop",
+   "g": 0.5,
+   "note": "portal pops"
+  },
+  {
+   "t": 3.95,
+   "s": "whoosh/n10_soft_air_whoosh",
+   "g": 0.6,
+   "note": "portal zoom"
+  },
+  {
+   "t": 4.6,
+   "s": "synth:clock_ticks",
+   "g": 0.25,
+   "d": 4.0,
+   "note": "spinning earth"
+  },
+  {
+   "t": 6.4,
+   "s": "pop/n06_neutral_popup",
+   "g": 0.45,
+   "note": "1 day tag"
+  },
+  {
+   "t": 7.2,
+   "s": "synth:tick",
+   "g": 0.3
+  },
+  {
+   "t": 7.3,
+   "s": "synth:tick",
+   "g": 0.3
+  },
+  {
+   "t": 7.4,
+   "s": "synth:tick",
+   "g": 0.3
+  },
+  {
+   "t": 7.5,
+   "s": "synth:tick",
+   "g": 0.3
+  },
+  {
+   "t": 7.6,
+   "s": "synth:tick",
+   "g": 0.3
+  },
+  {
+   "t": 7.7,
+   "s": "synth:tick",
+   "g": 0.3
+  },
+  {
+   "t": 7.8,
+   "s": "impact/mm41_small_stamp",
+   "g": 0.65,
+   "note": "12"
+  },
+  {
+   "t": 8.0,
+   "s": "pop/n06_neutral_popup",
+   "g": 0.4
+  },
+  {
+   "t": 8.65,
+   "s": "whoosh/mm18_whip_transition",
+   "g": 0.55,
+   "note": "whip"
+  },
+  {
+   "t": 9.06,
+   "s": "pop/n06_neutral_popup",
+   "g": 0.45
+  },
+  {
+   "t": 9.5,
+   "s": "synth:tick",
+   "g": 0.3
+  },
+  {
+   "t": 9.6,
+   "s": "synth:tick",
+   "g": 0.3
+  },
+  {
+   "t": 9.7,
+   "s": "synth:tick",
+   "g": 0.3
+  },
+  {
+   "t": 9.8,
+   "s": "impact/mm41_small_stamp",
+   "g": 0.6,
+   "note": "6"
+  },
+  {
+   "t": 10.7,
+   "s": "synth:ding",
+   "g": 0.3,
+   "note": "happy breakfast"
+  },
+  {
+   "t": 10.9,
+   "s": "pop/mm10_classic_pop",
+   "g": 0.4
+  },
+  {
+   "t": 12.1,
+   "s": "katana:powerdown/kint__minimize_002",
+   "g": 0.55,
+   "note": "sudden night"
+  },
+  {
+   "t": 12.15,
+   "s": "pop/mm11_digital_pop",
+   "g": 0.45
+  }
+ ]
+}

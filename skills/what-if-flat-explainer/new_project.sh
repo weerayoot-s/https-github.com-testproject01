@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# usage: bash /home/user/nf-skill/new_project.sh <slug> [voice-file]
+# usage: bash /home/user/wf-skill/new_project.sh <slug> [voice-file]
 # Creates /home/user/what-if/<slug>/{edit,audio,fonts,pv} with the engine and fonts.
 # Existing files are never overwritten, so re-running it keeps your scenes.
 set -e

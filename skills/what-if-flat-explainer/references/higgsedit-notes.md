@@ -52,3 +52,16 @@ root frame is the 9th scene component. Inside it, count the children that the sc
 - Leave the voice in the higgsedit project (`p.cut(voice)`), so previews and renders stay in sync. The
   final audio track is replaced by `mix_final.wav` at the mux step.
 - Loudness is set by two-pass loudnorm in `nfaudio.py`; the AAC mux lands within ±0.3 LU of -14.
+
+## More fixes (found while building the Violet Flat kit)
+
+| symptom | fix |
+|---|---|
+| `"rotation" is not a frame field` | static rotation is not a prop. Animate it with two equal keyframes: `{property:"rotation", keyframes:[{at:0,value:-80},{at:0.05,value:-80}]}` |
+| "keyframes must be an array of at least two" | a one-keyframe chain is refused; repeat the value at a second time |
+| a path needs transparency | paths have no `opacity` prop: use `#RRGGBBAA` colours, or wrap in a frame and animate its opacity |
+| a line should "draw on" | give the path `morphTo` with the same command skeleton (e.g. `M a L a`) and animate `morphProgress` from 1 to 0 |
+| blur | there is no static blur prop: animate `blur` from b to b over the frame's duration (`blurA(b, dur)`) |
+| a circle clip | a frame with `clip={true}` and `radius = width/2` clips to a circle (used by `Lens` and the portal) |
+| a portal shows a hard rectangle while small | the 9:16 picture does not fill the circle; `VScene` paints `portal.bg` behind it, so set it to the new scene's darkest colour |
+| one path, many shapes | join several `p.e()`/`p.rr()` strings with spaces into one `d` and draw them in one node; this keeps cell fields and star fields fast |

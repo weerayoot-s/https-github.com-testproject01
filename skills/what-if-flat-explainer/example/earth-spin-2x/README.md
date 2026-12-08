@@ -17,8 +17,8 @@ identity).
 
 To rebuild it in the sandbox:
 ```
-bash /home/user/nf-skill/new_project.sh earth-spin-2x-check <raw voice.mp3>
-cd /home/user/what-if/earth-spin-2x-check/audio && python3 /home/user/nf-skill/audio/tighten.py ../voice.mp3
-cp /home/user/nf-skill/example/earth-spin-2x/*.jsx ../edit/ && cp /home/user/nf-skill/example/earth-spin-2x/sfx_plan.json .
+bash /home/user/wf-skill/new_project.sh earth-spin-2x-check <raw voice.mp3>
+cd /home/user/what-if/earth-spin-2x-check/audio && python3 /home/user/wf-skill/audio/tighten.py ../voice.mp3
+cp /home/user/wf-skill/example/earth-spin-2x/*.jsx ../edit/ && cp /home/user/wf-skill/example/earth-spin-2x/sfx_plan.json .
 cd ../edit && higgsedit build edit.jsx
 ```
