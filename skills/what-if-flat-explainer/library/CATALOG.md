@@ -1,7 +1,8 @@
 # Library catalogue
 
 Generated from `lb-index.jsx`. Pictures: `catalog/<category>-<page>.jpg` (12 props a page, in this order),
-`catalog/tones.jpg`, `catalog/scenes-1.jpg`, `catalog/scenes-2.jpg`, `catalog/scenes-time.jpg`.
+`catalog/tones.jpg`, `catalog/scenes-1.jpg`, `catalog/scenes-2.jpg` (all backdrops in this order), `catalog/scenes-thai.jpg`,
+`catalog/scenes-rooms.jpg` (kitchen and office), `catalog/scenes-time.jpg` (day, dawn, dusk, night).
 Every prop also takes the standard `x, y, s, at, dur, enter, idle, tone, rot, flip, a, seed` (see README.md).
 
 
@@ -144,9 +145,62 @@ Every prop also takes the standard `x, y, s, at, dur, enter, idle, tone, rot, fl
 | `data.pin` | หมุดแผนที่ | `Pin` (lb-data) | col; enter drop |
 | `data.hourglass` | นาฬิกาทราย | `Hourglass` (lb-data) | col, sand |
 
+## food
+
+| key | ชื่อ | component | own options |
+|---|---|---|---|
+| `food.tomyum` | ต้มยำกุ้ง | `TomYum` (lb-food) |  |
+| `food.padthai` | ผัดไทย | `PadThai` (lb-food) |  |
+| `food.somtam` | ส้มตำ | `SomTam` (lb-food) |  |
+| `food.mangostickyrice` | ข้าวเหนียวมะม่วง | `MangoStickyRice` (lb-food) |  |
+| `food.thaitea` | ชาไทย | `ThaiTea` (lb-food) |  |
+| `food.noodle` | ก๋วยเตี๋ยว | `NoodleSoup` (lb-food) |  |
+| `food.kraphao` | ข้าวกะเพราไข่ดาว | `KraphaoEgg` (lb-food) |  |
+| `food.mooping` | หมูปิ้ง | `MooPing` (lb-food) |  |
+| `food.greencurry` | แกงเขียวหวาน | `GreenCurry` (lb-food) |  |
+| `food.coconut` | มะพร้าวน้ำหอม | `Coconut` (lb-food) |  |
+| `food.durian` | ทุเรียน | `Durian` (lb-food) |  |
+| `food.khaomangai` | ข้าวมันไก่ | `KhaoManGai` (lb-food) |  |
+
+## animal
+
+| key | ชื่อ | component | own options |
+|---|---|---|---|
+| `animal.elephant` | ช้าง | `Elephant` (lb-animals) | col; faces left |
+| `animal.cat` | แมว | `Cat` (lb-animals) | col |
+| `animal.dog` | หมา | `Dog` (lb-animals) | col |
+| `animal.chicken` | ไก่ | `Chicken` (lb-animals) | col; faces left |
+| `animal.pig` | หมู | `Pig` (lb-animals) | col; faces left |
+| `animal.buffalo` | ควาย | `Buffalo` (lb-animals) | col; faces left |
+| `animal.monkey` | ลิง | `Monkey` (lb-animals) | col |
+| `animal.tiger` | เสือ (หัว) | `Tiger` (lb-animals) | col |
+| `animal.rabbit` | กระต่าย | `Rabbit` (lb-animals) | col |
+| `animal.frog` | กบ | `Frog` (lb-animals) | col |
+| `animal.turtle` | เต่า | `Turtle` (lb-animals) | col, skin; faces left |
+| `animal.crab` | ปู | `Crab` (lb-animals) | col |
+| `animal.mosquito` | ยุง | `Mosquito` (lb-animals) | faces left |
+| `animal.duck` | เป็ด | `Duck` (lb-animals) | col; faces left |
+| `animal.bee` | ผึ้ง | `Bee` (lb-animals) | faces left |
+
+## thai
+
+| key | ชื่อ | component | own options |
+|---|---|---|---|
+| `thai.temple` | โบสถ์/วัด | `Temple` (lb-thai) | roof, wall |
+| `thai.chedi` | เจดีย์ | `Chedi` (lb-thai) | col |
+| `thai.prang` | พระปรางค์ | `Prang` (lb-thai) | col |
+| `thai.house` | เรือนไทย | `ThaiHouse` (lb-thai) | col, roof |
+| `thai.spirithouse` | ศาลพระภูมิ | `SpiritHouse` (lb-thai) |  |
+| `thai.sala` | ศาลาไทย | `Sala` (lb-thai) |  |
+| `thai.tuktuk` | ตุ๊กตุ๊ก | `TukTuk` (lb-thai) | col, roof; faces left |
+| `thai.longtail` | เรือหางยาว | `LongtailBoat` (lb-thai) | col, canopy; faces left |
+| `thai.songthaew` | รถสองแถว | `Songthaew` (lb-thai) | col; faces left |
+| `thai.skytrain` | รถไฟฟ้า | `Skytrain` (lb-thai) | col (stripe) |
+| `thai.flag` | ธงชาติไทย | `ThaiFlag` (lb-thai) | wave |
+
 ## Backdrops (ฉาก)
 
-Call `Backdrop({ k, dur, seed, time, ... })`. `all` = fits every style (use `time` to match it).
+Use with `Backdrop({ k, time, dur, seed, ... })`. Styles: the clip styles the backdrop belongs to (`all` = any).
 
 | key | ชื่อ | styles | options |
 |---|---|---|---|
@@ -165,7 +219,7 @@ Call `Backdrop({ k, dur, seed, time, ... })`. `all` = fits every style (use `tim
 | `indoor.lab` | ห้องแล็บ | all |  |
 | `indoor.classroom` | ห้องเรียน (กระดานดำ) | all | board, size |
 | `indoor.bedroom` | ห้องนอนกลางคืน | violet | clock, sleeper |
-| `indoor.office` | ออฟฟิศ | violet | night |
+| `indoor.office` | ออฟฟิศ (โต๊ะ เก้าอี้ จอ) | all | chair, who (seated character), monitor, mx |
 | `space.orbit` | โลกจากวงโคจร | dusk, violet |  |
 | `space.violet` | อวกาศสีม่วง | violet |  |
 | `space.night` | อวกาศกลางคืน | night |  |
@@ -175,3 +229,8 @@ Call `Backdrop({ k, dur, seed, time, ... })`. `all` = fits every style (use `tim
 | `body.grain` | พื้นเกรนสีหลัก | grain | col blue / yellow / red |
 | `body.blood` | กระแสเลือด | grain |  |
 | `body.gut` | ผนังลำไส้ | grain |  |
+| `thai.temple` | ลานวัด | all | time |
+| `thai.ricefield` | ทุ่งนา ต้นตาล | all | time, buffalo |
+| `thai.floatingmarket` | ตลาดน้ำ | all | time |
+| `thai.river` | แม่น้ำกับพระปรางค์ยามพลบ | all | time (default dusk) |
+| `thai.andaman` | ทะเลอันดามัน เกาะหินปูน | all | time |

@@ -10,14 +10,17 @@ import { Building } from "./lb-city.jsx";
 import { Sun } from "./lb-space.jsx";
 import { Iceberg } from "./lb-disaster.jsx";
 import { Flask, TestTube, Microscope } from "./lb-science.jsx";
+import { Mug } from "./lb-home.jsx";
+import { Office, Chair, Desk } from "./violet.jsx";
+import { Clock } from "./props.jsx";
 
-const O = 700, p0 = pen(0, 0, 1);
+export const O = 700, p0 = pen(0, 0, 1);
 export const SKY = { day: ["#3A86DA", "#78C0F2", "#D2EEFF"], dawn: ["#3B4C9E", "#E79BB0", "#FFD9A8"], dusk: [D.sky0, D.sky2, D.horizon], night: ["#141A45", "#2B3278", "#4A4F9E"] };
 const TINT = { dawn: ["#FFB08A", 0.12], dusk: ["#3A2D63", 0.32], night: ["#1B2160", 0.48] };
 export const tint = (col, time) => (TINT[time] ? mixc(col, TINT[time][0], TINT[time][1]) : col);
-const grad = (x, y, w, h, cols, stops = [0, 0.6, 1]) => <rect x={x} y={y} width={w} height={h} fill={{ kind: "linear", angle: 180, stops: cols.map((c, i) => ({ offset: stops[i], color: c })) }} />;
-const full = (col) => <rect x={-O} y={-O} width={W + 2 * O} height={H + 2 * O} fill={col} />;
-const ridge = (y, amp, seed, n = 9, x0 = -O, x1 = W + O, bottom = H + O) => {
+export const grad = (x, y, w, h, cols, stops = [0, 0.6, 1]) => <rect x={x} y={y} width={w} height={h} fill={{ kind: "linear", angle: 180, stops: cols.map((c, i) => ({ offset: stops[i], color: c })) }} />;
+export const full = (col) => <rect x={-O} y={-O} width={W + 2 * O} height={H + 2 * O} fill={col} />;
+export const ridge = (y, amp, seed, n = 9, x0 = -O, x1 = W + O, bottom = H + O) => {
   const R = rng(seed), pts = [];
   for (let i = 0; i <= n; i++) pts.push([x0 + ((x1 - x0) * i) / n, y + (R() - 0.5) * 2 * amp]);
   const a = ["M", x0, bottom, "L", pts[0][0], pts[0][1]];
@@ -35,7 +38,7 @@ export function SkyLight({ time = "day", x = 790, y = 420, s = 0.8 }) {
   if (time === "dusk") return Glow({ cx: x, cy: y + 300, r: 520, color: D.horizon, a: 0.45 });
   return Sun({ x, y, s, enter: "none", col: time === "dawn" ? "#FFB45A" : "#FFD24A" });
 }
-const clouds = (time, seed, ys = [260, 520, 760]) => {
+export const clouds = (time, seed, ys = [260, 520, 760]) => {
   if (time === "dusk") return StreakClouds({ rows: [[ys[1], -80, 560], [ys[1] + 90, 420, 900], [ys[2], 80, 420]], seed });
   const R = rng(seed + 5), col = time === "night" ? "#5A64A8" : time === "dawn" ? "#FFE3D6" : "#FFFFFF";
   return ys.map((y, i) => Cloud({ x: [220, 830, 500][i % 3] + (R() - 0.5) * 180, y, s: 0.7 + R() * 0.6, enter: "none", col, a: time === "night" ? 0.6 : 0.95 }));
@@ -110,13 +113,36 @@ export function Underwater({ seed = 11, dur = 10, fish = true }) {
 }
 // 10. kitchen (indoor.kitchen)
 export function Kitchen({ time = "day" }) {
-  const win = SKY[time] ?? SKY.day;
-  return [full("#F6E3C4"), P(p0.rr(-O, 0, W + 2 * O, 420, 0), "#EDD3AA"), P(p0.rr(80, -40, 920, 330, 20), "#E8A25A"),
+  const win = SKY[time] ?? SKY.day, wood = "#C98B4E", door = "#E0A866";
+  const pot = [L(p0.raw(["M", 610, 1080, "C", 590, 1040, 630, 1010, 610, 970, "M", 670, 1080, "C", 650, 1040, 690, 1010, 670, 970]), "#FFFFFF90", 10),
+    P(p0.rr(548, 1112, 24, 14, 6) + " " + p0.rr(748, 1112, 24, 14, 6), "#3A3A4A"), P(p0.rr(560, 1100, 200, 140, 26), "#D84A3A"), P(p0.rr(560, 1100, 200, 24, 10), "#B83A2E"),
+    P(p0.e(660, 1098, 108, 16), "#E8E2D6"), P(p0.e(660, 1080, 16, 9), "#3A3A4A")];
+  const jars = [[830, "#F2C14E", 70], [900, "#E8682A", 56], [966, "#7CB342", 64]].map(([x, col, h]) => [P(p0.rr(x - 26, 640 - h, 52, h, 12), "#FFFFFFB0"),
+    P(p0.rr(x - 22, 640 - h * 0.7, 44, h * 0.7 - 4, 10), col), P(p0.rr(x - 28, 632 - h, 56, 14, 5), "#8A5A3C")]).flat();
+  return [full("#F6E3C4"), P(p0.rr(-O, 0, W + 2 * O, 420, 0), "#EDD3AA"),
+    // upper cabinets: a row of doors with knobs and a shadow line under them
+    P(p0.rr(-O, -O, W + 2 * O, O + 360, 0), wood), P(Array.from({ length: 6 }, (_, i) => p0.rr(14 + i * 178, 20, 164, 310, 14)).join(" "), door),
+    L(p0.raw(Array.from({ length: 6 }, (_, i) => ["M", 40 + i * 178, 46, "L", 40 + i * 178, 300]).flat()), "#F2C48A", 8),
+    P(Array.from({ length: 6 }, (_, i) => p0.e(i % 2 ? 30 + i * 178 : 160 + i * 178, 290, 9)).join(" "), "#6B4A33"), P(p0.rr(-O, 360, W + 2 * O, 18, 0), "#D9B98C"),
     P(p0.rr(330, 420, 420, 380, 16), "#8A5A3C"), grad(350, 440, 380, 340, win), L(p0.raw(["M", 540, 440, "L", 540, 780, "M", 350, 610, "L", 730, 610]), "#8A5A3C", 14),
+    ...jars, P(p0.rr(790, 640, 270, 18, 6), "#8A5A3C"), P(p0.rr(800, 658, 16, 40, 4) + " " + p0.rr(1030, 658, 16, 40, 4), "#6B4A33"),
     L(p0.raw(Array.from({ length: 14 }, (_, i) => ["M", -O, 880 + i * 60, "L", W + O, 880 + i * 60]).flat()), "#E5CBA0", 4),
-    P(p0.rr(-O, 1240, W + 2 * O, 40, 0), "#6B4A33"), P(p0.rr(-O, 1280, W + 2 * O, 640 + O, 0), "#C98B4E"),
+    ...pot, P(p0.rr(300, 1180, 160, 60, 10), "#E9C08A"), P(p0.e(340, 1176, 22, 10) + " " + p0.e(400, 1178, 26, 11), "#7CB342"),
+    P(p0.rr(-O, 1240, W + 2 * O, 40, 0), "#6B4A33"), P(p0.rr(-O, 1280, W + 2 * O, 640 + O, 0), wood),
     P(Array.from({ length: 6 }, (_, i) => p0.rr(20 + i * 180, 1330, 160, 300, 12)).join(" "), "#B87A40"), P(Array.from({ length: 6 }, (_, i) => p0.rr(80 + i * 180, 1360, 40, 10, 5)).join(" "), "#F2E2C4"),
     P(p0.rr(-60, 560, 280, 760, 24), "#E9EEF6"), P(p0.rr(-60, 830, 280, 12, 0), "#B8C0D2"), P(p0.rr(170, 640, 14, 120, 7) + " " + p0.rr(170, 900, 14, 160, 7), "#9AA3BC")];
+}
+// 10b. office, furnished (indoor.office): the violet Office room + wall clock, poster, plant, chair and desk.
+// who = nodes drawn between the chair and the desk (a seated character); chair = false leaves it out.
+export function OfficeFull({ seed = 12, dur = 10, chair = true, who = null, monitor = true, mx = 800 }) {
+  const leaf = [[-40, -150, 30, 70], [40, -150, 30, 70], [-70, -90, 26, 60], [70, -90, 26, 60], [0, -190, 30, 74]].map(([x, y, rx, ry]) => p0.e(90 + x, 1200 + y, rx, ry)).join(" ");
+  return [...[Office({ seed })].flat(),
+    P(p0.rr(712, 692, 236, 176, 12), "#3B6FB6"), P(p0.rr(724, 704, 212, 152, 6), "#FFFFFF"),
+    P([0, 1, 2, 3].map((i) => p0.rr(750 + i * 44, 830 - (i + 1) * 26, 30, (i + 1) * 26, 4)).join(" "), "#E2678A"),
+    Clock({ cx: 262, cy: 960, r: 66, dur, turns: 0 }),
+    P(leaf, "#3FA37A"), L(p0.raw(["M", 90, 1220, "L", 90, 1030, "M", 90, 1180, "L", 40, 1080, "M", 90, 1180, "L", 140, 1080]), "#2E8B57", 8), P(p0.rr(40, 1200, 100, 140, 16), "#E2678A"),
+    chair ? Chair({ x: 540, y: 1080, s: 0.9 }) : null, who,
+    ...[Desk({ y: 1330, monitor, mx })].flat(), Mug({ x: 300, y: 1282, s: 0.32, enter: "none", col: "#4E61B6", steam: false })];
 }
 // 11. science lab (indoor.lab)
 export function Lab({ seed = 12 }) {

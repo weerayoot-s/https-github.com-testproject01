@@ -11,12 +11,15 @@ import * as BO from "./lb-body.jsx";
 import * as SC from "./lb-science.jsx";
 import * as DI from "./lb-disaster.jsx";
 import * as DA from "./lb-data.jsx";
+import * as FO from "./lb-food.jsx";
+import * as AN from "./lb-animals.jsx";
+import * as TH from "./lb-thai.jsx";
 import * as SN from "./lb-scenes.jsx";
 import { Globe, Clock, TV, Satellite } from "./props.jsx";
 import { Street, Space } from "./scene.jsx";
 import { Asteroid, Moon as DMoon, Flare, Fireball, Mushroom } from "./dusk.jsx";
 import { Pill, Rod, Spiky, Stomach, Liver, Kidneys, GrainBG, BloodFlow, Villi, G } from "./grain.jsx";
-import { Brain, Germ, Calendar, VSpace, VioletBG, MicroBG, CellField, Bedroom, Office } from "./violet.jsx";
+import { Brain, Germ, Calendar, VSpace, VioletBG, MicroBG, CellField, Bedroom } from "./violet.jsx";
 
 // engine components, wrapped to the library standard (centre x, y; s = 1 about 300 px)
 const wrap = (fn) => (o) => Wrap(o, (cx, cy, s) => fn(cx, cy, s, o));
@@ -79,6 +82,19 @@ export const PROPS = [
   ["data.arrow", DA.Arrow, "ลูกศร", "len, curve, col, w; rot"], ["data.check", DA.Check, "ถูก", "col"], ["data.cross", DA.Cross, "ผิด", "col"], ["data.warn", DA.Warn, "ป้ายเตือน", "col"],
   ["data.bubble", DA.Bubble, "กรอบคำพูด", "text, w, tail, col, ink"], ["data.qmark", DA.QMark, "เครื่องหมายคำถาม", "col"], ["data.pin", DA.Pin, "หมุดแผนที่", "col; enter drop"],
   ["data.hourglass", DA.Hourglass, "นาฬิกาทราย", "col, sand"],
+  ["food.tomyum", FO.TomYum, "ต้มยำกุ้ง", ""], ["food.padthai", FO.PadThai, "ผัดไทย", ""], ["food.somtam", FO.SomTam, "ส้มตำ", ""],
+  ["food.mangostickyrice", FO.MangoStickyRice, "ข้าวเหนียวมะม่วง", ""], ["food.thaitea", FO.ThaiTea, "ชาไทย", ""], ["food.noodle", FO.NoodleSoup, "ก๋วยเตี๋ยว", ""],
+  ["food.kraphao", FO.KraphaoEgg, "ข้าวกะเพราไข่ดาว", ""], ["food.mooping", FO.MooPing, "หมูปิ้ง", ""], ["food.greencurry", FO.GreenCurry, "แกงเขียวหวาน", ""],
+  ["food.coconut", FO.Coconut, "มะพร้าวน้ำหอม", ""], ["food.durian", FO.Durian, "ทุเรียน", ""], ["food.khaomangai", FO.KhaoManGai, "ข้าวมันไก่", ""],
+  ["animal.elephant", AN.Elephant, "ช้าง", "col; faces left"], ["animal.cat", AN.Cat, "แมว", "col"], ["animal.dog", AN.Dog, "หมา", "col"],
+  ["animal.chicken", AN.Chicken, "ไก่", "col; faces left"], ["animal.pig", AN.Pig, "หมู", "col; faces left"], ["animal.buffalo", AN.Buffalo, "ควาย", "col; faces left"],
+  ["animal.monkey", AN.Monkey, "ลิง", "col"], ["animal.tiger", AN.Tiger, "เสือ (หัว)", "col"], ["animal.rabbit", AN.Rabbit, "กระต่าย", "col"],
+  ["animal.frog", AN.Frog, "กบ", "col"], ["animal.turtle", AN.Turtle, "เต่า", "col, skin; faces left"], ["animal.crab", AN.Crab, "ปู", "col"],
+  ["animal.mosquito", AN.Mosquito, "ยุง", "faces left"], ["animal.duck", AN.Duck, "เป็ด", "col; faces left"], ["animal.bee", AN.Bee, "ผึ้ง", "faces left"],
+  ["thai.temple", TH.Temple, "โบสถ์/วัด", "roof, wall"], ["thai.chedi", TH.Chedi, "เจดีย์", "col"], ["thai.prang", TH.Prang, "พระปรางค์", "col"],
+  ["thai.house", TH.ThaiHouse, "เรือนไทย", "col, roof"], ["thai.spirithouse", TH.SpiritHouse, "ศาลพระภูมิ", ""], ["thai.sala", TH.Sala, "ศาลาไทย", ""],
+  ["thai.tuktuk", TH.TukTuk, "ตุ๊กตุ๊ก", "col, roof; faces left"], ["thai.longtail", TH.LongtailBoat, "เรือหางยาว", "col, canopy; faces left"],
+  ["thai.songthaew", TH.Songthaew, "รถสองแถว", "col; faces left"], ["thai.skytrain", TH.Skytrain, "รถไฟฟ้า", "col (stripe)"], ["thai.flag", TH.ThaiFlag, "ธงชาติไทย", "wave"],
 ];
 export const LIB = Object.fromEntries(PROPS.map(([k, C, th, note]) => [k, { C, th, note }]));
 export const Use = ({ k, ...o }) => { const e = LIB[k]; if (!e) throw new Error(`library: no prop "${k}"`); return e.C(o); };
@@ -91,7 +107,7 @@ export const SCENES = [
   ["nature.desert", SN.Desert, "ทะเลทราย", "all", "time"], ["nature.mountains", SN.Mountains, "เทือกเขา", "all", "time"], ["nature.polar", SN.Polar, "ขั้วโลก", "all", "time"],
   ["nature.underwater", SN.Underwater, "ใต้ทะเล", "all", "fish"],
   ["indoor.kitchen", SN.Kitchen, "ห้องครัว", "all", "time (window)"], ["indoor.lab", SN.Lab, "ห้องแล็บ", "all", ""], ["indoor.classroom", SN.Classroom, "ห้องเรียน (กระดานดำ)", "all", "board, size"],
-  ["indoor.bedroom", (o) => Bedroom({ dur: o.dur ?? 10 }), "ห้องนอนกลางคืน", "violet", "clock, sleeper"], ["indoor.office", () => Office({}), "ออฟฟิศ", "violet", "night"],
+  ["indoor.bedroom", (o) => Bedroom({ dur: o.dur ?? 10 }), "ห้องนอนกลางคืน", "violet", "clock, sleeper"], ["indoor.office", SN.OfficeFull, "ออฟฟิศ (โต๊ะ เก้าอี้ จอ)", "all", "chair, who (seated character), monitor, mx"],
   ["space.orbit", SN.Orbit, "โลกจากวงโคจร", "dusk, violet", ""], ["space.violet", (o) => VSpace({ dur: o.dur ?? 10, seed: o.seed ?? 4 }), "อวกาศสีม่วง", "violet", ""],
   ["space.night", (o) => Space({ seed: o.seed ?? 3 }), "อวกาศกลางคืน", "night", ""],
   ["abstract.studio", SN.Studio, "ฉากสตูดิโอ (ข้อมูล/กราฟ)", "all", "col"], ["abstract.violet", (o) => VioletBG({ dur: o.dur ?? 10 }), "พื้นม่วงโบเก้", "violet", ""],
@@ -99,6 +115,9 @@ export const SCENES = [
   ["body.grain", (o) => GrainBG({ col: o.col ?? G.blue, dur: o.dur ?? 10, seed: o.seed ?? 3 }), "พื้นเกรนสีหลัก", "grain", "col blue | yellow | red"],
   ["body.blood", (o) => [GrainBG({ col: G.blue, dur: o.dur ?? 10 }), BloodFlow({ dur: o.dur ?? 10, area: [-200, 600, W + 400, 800] })], "กระแสเลือด", "grain", ""],
   ["body.gut", (o) => [GrainBG({ col: G.red, dur: o.dur ?? 10 }), Villi({ y: 1100 })], "ผนังลำไส้", "grain", ""],
+  ["thai.temple", TH.ThaiTemple, "ลานวัด", "all", "time"], ["thai.ricefield", TH.RiceField, "ทุ่งนา ต้นตาล", "all", "time, buffalo"],
+  ["thai.floatingmarket", TH.FloatingMarket, "ตลาดน้ำ", "all", "time"], ["thai.river", TH.River, "แม่น้ำกับพระปรางค์ยามพลบ", "all", "time (default dusk)"],
+  ["thai.andaman", TH.Andaman, "ทะเลอันดามัน เกาะหินปูน", "all", "time"],
 ];
 export const SCN = Object.fromEntries(SCENES.map(([k, C, th, styles, note]) => [k, { C, th, styles, note }]));
 export const Backdrop = ({ k, ...o }) => { const e = SCN[k]; if (!e) throw new Error(`library: no scene "${k}"`); return e.C(o); };
