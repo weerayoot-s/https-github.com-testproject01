@@ -1,3 +1,4 @@
+import { T } from "./timemap.jsx";
 import { pen, P, L, C, W, H } from "./lib.jsx";
 import { Sky, Moon, Shophouses, Ground, PolesWires, StreetLamp, NoodleCart } from "./set.jsx";
 import { Hero, Cat, Uncle } from "./chars.jsx";
@@ -25,22 +26,22 @@ export function Space({ seed = 3 }) { return Sky({ top: "#0B0F30", bottom: "#1A1
 
 // S1 hook 0 - 5.4
 export function S1() {
-  const t0 = 0, t1 = 5.4, d = t1 - t0;
+  const t0 = T(0), t1 = T(5.4), d = t1 - t0;
   return <Scene t0={t0} t1={t1} first={true}>
     {Street({})}
     {Cat({ x: 130, y: GY + 80, s: 0.9 })}
-    <Show at={0} dur={1.5} fade={0.01}>{Hero({ x: 330, y: GY + 86, s: 1.05, expr: "curious" })}</Show>
-    <Show at={1.5} dur={d - 1.5} fade={0.01}>{Hero({ x: 330, y: GY + 86, s: 1.05, expr: "shock", pose: "shrug" })}</Show>
+    <Show at={0} dur={T(1.5)} fade={0.01}>{Hero({ x: 330, y: GY + 86, s: 1.05, expr: "curious" })}</Show>
+    <Show at={T(1.5)} dur={d - T(1.5)} fade={0.01}>{Hero({ x: 330, y: GY + 86, s: 1.05, expr: "shock", pose: "shrug" })}</Show>
     <PopChip x={70} y={340} w={420} text="ถ้าโลกหมุนเร็วขึ้น..." at={0.15} dur={d - 0.15} />
-    <PopBig x={60} y={420} text="×2" at={1.7} dur={d - 1.7} size={400} />
-    <PopBox x={640} y={430} w={320} h={320} at={1.9} dur={d - 1.9}>{Globe({ cx: 160, cy: 160, r: 130, dur: d - 1.9, passes: 4 })}</PopBox>
+    <PopBig x={60} y={420} text="×2" at={T(1.7)} dur={d - T(1.7)} size={400} />
+    <PopBox x={640} y={430} w={320} h={320} at={T(1.9)} dur={d - T(1.9)}>{Globe({ cx: 160, cy: 160, r: 130, dur: d - T(1.9), passes: 4 })}</PopBox>
   </Scene>;
 }
 
 // S2 day length 5.4 - 10.5
 export function S2() {
-  const t0 = 5.4, t1 = 10.5, d = t1 - t0 + 0.25, o = 0.25; // local = global - (t0-0.25)
-  const L0 = (g) => +(g - (t0 - 0.25)).toFixed(3);
+  const t0 = T(5.4), t1 = T(10.5), d = t1 - t0 + 0.25, o = 0.25; // local = global - (t0-0.25)
+  const L0 = (g) => +(T(g) - (t0 - 0.25)).toFixed(3);
   return <Scene t0={t0} t1={t1}>
     {Space({ seed: 21 })}
     <rect x={-20} y={1500} width={1120} height={500} fill="#262A58" />
@@ -59,8 +60,8 @@ export function S2() {
 
 // S3 day/night 10.5 - 16.3
 export function S3() {
-  const t0 = 10.5, t1 = 16.3, d = t1 - t0 + 0.25;
-  const L0 = (g) => +(g - (t0 - 0.25)).toFixed(3);
+  const t0 = T(10.5), t1 = T(16.3), d = t1 - t0 + 0.25;
+  const L0 = (g) => +(T(g) - (t0 - 0.25)).toFixed(3);
   const dark = L0(14.6);
   const skyKF = [{ at: 0, value: 0 }, { at: 0.8, value: 1 }, { at: dark - 0.9, value: 1 }, { at: dark, value: 0 }, { at: d - 0.01, value: 0 }];
   return <Scene t0={t0} t1={t1}>
@@ -85,8 +86,8 @@ export function S3() {
 
 // S4 speed 16.3 - 27.6
 export function S4() {
-  const t0 = 16.3, t1 = 27.6, d = t1 - t0 + 0.25;
-  const L0 = (g) => +(g - (t0 - 0.25)).toFixed(3);
+  const t0 = T(16.3), t1 = T(27.6), d = t1 - t0 + 0.25;
+  const L0 = (g) => +(T(g) - (t0 - 0.25)).toFixed(3);
   const sw = L0(20.86);
   return <Scene t0={t0} t1={t1} push={0.04}>
     {Space({ seed: 4 })}
@@ -107,8 +108,8 @@ export function S4() {
 
 // S5 weight 27.6 - 39.8
 export function S5() {
-  const t0 = 27.6, t1 = 39.8, d = t1 - t0 + 0.25;
-  const L0 = (g) => +(g - (t0 - 0.25)).toFixed(3);
+  const t0 = T(27.6), t1 = T(39.8), d = t1 - t0 + 0.25;
+  const L0 = (g) => +(T(g) - (t0 - 0.25)).toFixed(3);
   const bad = L0(32.0), res = L0(37.6), num = L0(35.6);
   return <Scene t0={t0} t1={t1} push={0.04}>
     {Street({ cart: false, uncle: false })}

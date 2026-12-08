@@ -1,3 +1,4 @@
+import { T } from "./timemap.jsx";
 import { pen, P, L, C, W, H } from "./lib.jsx";
 import { Sky, Moon, NoodleCart } from "./set.jsx";
 import { Hero, Cat, Uncle } from "./chars.jsx";
@@ -5,7 +6,7 @@ import { Globe, Satellite, TV, Flood } from "./props.jsx";
 import { PopBox, Show, PopChip, PopBig, BigL } from "./ui.jsx";
 import { Scene, Street, Space, GY } from "./scenes1.jsx";
 
-const Lf = (t0) => (g) => +(g - (t0 - 0.25)).toFixed(3);
+const Lf = (t0) => (g) => +(T(g) - (t0 - 0.25)).toFixed(3);
 
 function Arrow({ x, y, dir = 1 }) {
   const p = pen(0, 0, 1);
@@ -15,7 +16,7 @@ function Arrow({ x, y, dir = 1 }) {
 
 // S6a oceans on globe 39.8 - 47.9
 export function S6a() {
-  const t0 = 39.8, t1 = 47.9, d = t1 - t0 + 0.25, L0 = Lf(t0);
+  const t0 = T(39.8), t1 = T(47.9), d = t1 - t0 + 0.25, L0 = Lf(t0);
   return <Scene t0={t0} t1={t1} push={0.05}>
     {Space({ seed: 9 })}
     {Globe({ cx: 540, cy: 1000, r: 360, dur: d, passes: 2, bulge: { at: L0(44.3) } })}
@@ -30,7 +31,7 @@ export function S6a() {
 
 // S6b street flood 47.9 - 56.5
 export function S6b() {
-  const t0 = 47.9, t1 = 56.5, d = t1 - t0 + 0.25, L0 = Lf(t0);
+  const t0 = T(47.9), t1 = T(56.5), d = t1 - t0 + 0.25, L0 = Lf(t0);
   const rise = 3.6;
   const bob = [{ property: "offsetY", keyframes: [{ at: 0, value: 0, easing: "hold" }, { at: 0.4, value: 0, easing: "ease-out" }, { at: rise, value: -230 }] },
     { property: "rotation", keyframes: [{ at: 0, value: 0 }, { at: 1.1, value: -3 }, { at: 2.2, value: 2 }, { at: 3.3, value: 0 }], repeat: 2, easing: "ease-in-out" }];
@@ -51,7 +52,7 @@ export function S6b() {
 
 // S7 storms 56.5 - 64.8
 export function S7() {
-  const t0 = 56.5, t1 = 64.8, d = t1 - t0 + 0.25, L0 = Lf(t0);
+  const t0 = T(56.5), t1 = T(64.8), d = t1 - t0 + 0.25, L0 = Lf(t0);
   return <Scene t0={t0} t1={t1} push={0.05}>
     {Space({ seed: 13 })}
     {Globe({ cx: 540, cy: 1020, r: 380, dur: d, passes: 2, storms: true })}
@@ -65,7 +66,7 @@ export function S7() {
 
 // S8a satellite 64.8 - 71.6
 export function S8a() {
-  const t0 = 64.8, t1 = 71.6, d = t1 - t0 + 0.25, L0 = Lf(t0);
+  const t0 = T(64.8), t1 = T(71.6), d = t1 - t0 + 0.25, L0 = Lf(t0);
   const go = L0(68.6);
   const p = pen(0, 0, 1);
   return <Scene t0={t0} t1={t1} push={0.03}>
@@ -83,7 +84,7 @@ export function S8a() {
 
 // S8b TV static 71.6 - 75.0
 export function S8b() {
-  const t0 = 71.6, t1 = 75.0, d = t1 - t0 + 0.25, L0 = Lf(t0);
+  const t0 = T(71.6), t1 = T(75.0), d = t1 - t0 + 0.25, L0 = Lf(t0);
   return <Scene t0={t0} t1={t1} push={0.04}>
     {Street({})}
     {TV({ x: 690, y: GY - 230, w: 240, staticAt: L0(73.2), dur: d })}
@@ -94,20 +95,15 @@ export function S8b() {
   </Scene>;
 }
 
-// S9 ending 75.0 - 82.0
+// S9 ending: last line, then a short music tail
+export const END = +(T(79.85) + 1.4).toFixed(3);
 export function S9() {
-  const t0 = 75.0, t1 = 82.0, d = t1 - t0 + 0.25, L0 = Lf(t0);
-  const end = L0(80.0);
-  return <Scene t0={t0} t1={t1} push={0.04}>
+  const t0 = T(75.0), t1 = END, d = t1 - t0 + 0.25, L0 = Lf(t0);
+  return <Scene t0={t0} t1={t1} push={0.05}>
     {Street({})}
     {Hero({ x: 380, y: GY + 86, s: 1.1, expr: "happy", pose: "shrug" })}
     {Cat({ x: 150, y: GY + 80, s: 0.9 })}
-    <PopChip x={60} y={300} w={560} h={70} size={38} text="หมุนแบบเดิม = ดีที่สุด" at={L0(76.6)} dur={end - L0(76.6)} bg="#3CCFB4" />
-    <Show at={end} dur={d - end} fade={0.35}>
-      <rect x={0} y={0} width={W} height={H} fill="#0B0F30E0" />
-      {Globe({ cx: 540, cy: 760, r: 230, dur: d - end, passes: 0 })}
-    </Show>
-    <PopChip x={340} y={1060} w={400} text="ตอนหน้า" at={end + 0.2} dur={d - end - 0.2} />
-    <PopBig x={40} y={1150} text="ถ้าโลกหยุดหมุน?" at={end + 0.4} dur={d - end - 0.4} size={130} w={1000} align="center" />
+    <PopChip x={60} y={300} w={560} h={70} size={38} text="หมุนแบบเดิม = ดีที่สุด" at={L0(76.6)} dur={d - L0(76.6)} bg="#3CCFB4" />
+    <PopBig x={60} y={390} text="ดีที่สุด!" at={L0(78.6)} dur={d - L0(78.6)} size={200} />
   </Scene>;
 }

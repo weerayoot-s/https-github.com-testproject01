@@ -1,3 +1,4 @@
+import { T } from "./timemap.jsx";
 import { C, W, H } from "./lib.jsx";
 import { Caption } from "./ui.jsx";
 
@@ -6,7 +7,7 @@ function split(a, b, phrases) {
   const tot = phrases.reduce((x, p) => x + thaiLen(p.map(q => q[0]).join("")), 0);
   let t = a; return phrases.map(p => { const dt = (b - a) * thaiLen(p.map(q => q[0]).join("")) / tot; const r = [+t.toFixed(2), +(t + dt).toFixed(2), p]; t += dt; return r; });
 }
-export const CAPS = [
+const RAW = [
   [0.18, 0.88, [["ถ้าวันหนึ่ง..."]]],
   [1.59, 3.2, [["โลกหมุนเร็วขึ้น"], ["2 เท่า", 1]]],
   [3.2, 4.78, [["ชีวิตเราจะเปลี่ยนไปแค่ไหน?"]]],
@@ -44,6 +45,7 @@ export const CAPS = [
   [76.6, 78.6, [["โลกหมุนช้าๆ"], ["แบบที่เป็นอยู่นี่แหละ"]]],
   [78.6, 79.85, [["ดีที่สุดแล้ว", 1]]],
 ];
+export const CAPS = RAW.map(([a, b, w]) => [T(a), T(b), w]);
 export function Captions({ total }) {
   return <frame at={0} duration={total} width={W} height={H} layout="none">
     <rect x={0} y={1420} width={W} height={500} fill={{ kind: "linear", angle: 180, stops: [{ offset: 0, color: "#0A0C2A", opacity: 0 }, { offset: 0.5, color: "#0A0C2A", opacity: 0.55 }, { offset: 1, color: "#0A0C2A", opacity: 0.7 }] }} />
