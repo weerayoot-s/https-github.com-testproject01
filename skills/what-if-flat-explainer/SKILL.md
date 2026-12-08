@@ -1,6 +1,6 @@
 ---
 name: what-if-flat-explainer
-description: Make a vertical 9:16 Thai "ถ้า...?" What-if science explainer in a Higgsfield Content Factory flat style, Night Flat, Violet Flat, Grain Primary (medical / inside-the-body) or Dusk Anime (space, disasters, "how big is it"), from the user's Thai voice-over. Everything is drawn in code with higgsedit in the Higgsfield sandbox, so it costs zero generation credits. Night Flat is a night street under a big cratered moon with Phum (mint hoodie "Mr.OodDog"), an orange cat, Uncle Piak's noodle cart, big red pop numbers and Thai captions. Violet Flat is violet rooms (night bedroom with a 3:07 clock, sky-blue office), pink and lavender cell fields, brains, lens and portal zooms, round-head characters in pajamas or an indigo "Mr.OodDog" hoodie, small white-on-colour tags with leader lines and dark number boxes. Grain Primary is flat cobalt, yellow and red print-grain fields with peach anatomy that glows (gullet, stomach, gut villi, blood, body map, liver, kidneys), white pills, rod and spiky bacteria, and a camera that rides the pill through the body, with white navy-outlined captions. Dusk Anime is a painted anime dusk sky (violet to peach, streak clouds lit from below, lens-flare stars) over a lit skyline and still water, with huge cream serif numbers, mono caps labels, thin leader-line callouts, Earth from orbit, meteors, flashes and fireballs, and karaoke captions with a gold key word. All four get tightened pauses, synth music + recorded SFX at -14 LUFS, and are saved to Higgsfield as a Content Factory result. Use this whenever the user asks for a Night Flat, Violet Flat, Grain Primary or Dusk Anime clip ("สไตล์ Night Flat", "สไตล์ Violet Flat", "Grain Primary", "Dusk Anime", a screenshot of a style page), a medical or health explainer (where a pill or food goes in the body, how a drug or vaccine works), a space or disaster what-if (an asteroid hits, the Moon disappears), a What-if video such as "ถ้าโลกหมุนเร็วขึ้น 2 เท่า", sends a Lumina TTS voice file for such a clip, asks for a Thai What-if script with Lumina voice tags (@อารมณ์=...), or wants music/SFX, pauses or the style changed on one of these clips.
+description: Make a vertical 9:16 Thai "ถ้า...?" What-if science explainer in a Higgsfield Content Factory flat style, Night Flat, Violet Flat, Grain Primary (medical / inside-the-body) or Dusk Anime (space, disasters, "how big is it"), from the user's Thai voice-over. Everything is drawn in code with higgsedit in the Higgsfield sandbox, so it costs zero generation credits. Night Flat is a night street under a big cratered moon with Phum (mint hoodie "Mr.OodDog"), an orange cat, Uncle Piak's noodle cart, big red pop numbers and Thai captions. Violet Flat is violet rooms (night bedroom with a 3:07 clock, sky-blue office), pink and lavender cell fields, brains, lens and portal zooms, round-head characters in pajamas or an indigo "Mr.OodDog" hoodie, small white-on-colour tags with leader lines and dark number boxes. Grain Primary is flat cobalt, yellow and red print-grain fields with peach anatomy that glows (gullet, stomach, gut villi, blood, body map, liver, kidneys), white pills, rod and spiky bacteria, and a camera that rides the pill through the body, with white navy-outlined captions. Dusk Anime is a painted anime dusk sky (violet to peach, streak clouds lit from below, lens-flare stars) over a lit skyline and still water, with huge cream serif numbers, mono caps labels, thin leader-line callouts, Earth from orbit, meteors, flashes and fireballs, and karaoke captions with a gold key word. All four get tightened pauses, synth music + recorded SFX at -14 LUFS, and are saved to Higgsfield as a Content Factory result. A built-in library of 99 ready props (space, nature, city, home, body, science, disaster, data) and 25 backdrops (sky, city, ocean, beach, forest, desert, mountains, polar, underwater, kitchen, lab, classroom, studio, orbit, body) works in every style. Use this whenever the user asks for a Night Flat, Violet Flat, Grain Primary or Dusk Anime clip ("สไตล์ Night Flat", "สไตล์ Violet Flat", "Grain Primary", "Dusk Anime", a screenshot of a style page), a medical or health explainer (where a pill or food goes in the body, how a drug or vaccine works), a space or disaster what-if (an asteroid hits, the Moon disappears), a What-if video such as "ถ้าโลกหมุนเร็วขึ้น 2 เท่า", sends a Lumina TTS voice file for such a clip, asks for a Thai What-if script with Lumina voice tags (@อารมณ์=...), or wants music/SFX, pauses or the style changed on one of these clips.
 ---
 
 # What-if flat explainer (Night Flat + Violet Flat + Grain Primary + Dusk Anime)
@@ -46,6 +46,7 @@ only the scenes.
 | `audio/nfaudio.py` | music bed + SFX + mix + two-pass -14 LUFS, driven by a JSON cue sheet; `list` browses the SFX |
 | `new_project.sh` | makes `/home/user/what-if/<slug>/` with the whole engine, fonts and folders |
 | `fonts/` | Kanit Bold/ExtraBold/Black (full Thai+Latin, OFL) |
+| `library/` | **the prop and scene library**: 99 props in 8 categories (space, nature, city, home, body, science, disaster, data) and 25 full-screen backdrops, one standard for all (`x, y, s, at, enter, idle, tone`), picked by key with `Use`/`Backdrop`; pictures in `library/catalog/`, keys and Thai names in `library/CATALOG.md` |
 | `references/lumina-script.md` | how to write the script with Lumina TTS voice tags |
 | `references/engine-api.md` | every component of both kits, their props and the frame layout zones |
 | `references/violet-style.md` | the Violet Flat study: shot list of the reference, palette, rules, what maps to which component |
@@ -129,7 +130,10 @@ character expressions per beat, prop and its key moment, SFX cues. Shared rules 
 - 8-11 scenes of 3-9 s, cut on pauses. A new idea gets a new scene, and consecutive scenes change set.
 - Pop each word or number on the syllable that says it, not before.
 - Characters react: swap expressions on the beat (`<Show>` in Night Flat, `Swap` in Violet).
-- Give every key fact a picture.
+- Give every key fact a picture. **Pick it from the library first** (`library/CATALOG.md`, pictures in
+  `library/catalog/`): a backdrop for the set (`Backdrop({k, time})`) and props by key
+  (`<Use k="home.bulb" ... tone="<style>"/>`). Draw something new only when nothing fits, and then
+  add it to the library (README "Add a prop") so the next clip can reuse it.
 
 **Night Flat:** alternate Street and Space. Each scene gets one big red `PopBig` (≤4 Thai words or a
 number) plus 1-2 cream chips, and captions run underneath. Props that worked: clock for day length,
@@ -173,7 +177,8 @@ globe for speed and oceans, scale for weight, satellite and TV static, flood on 
 ### 5. Build the edit
 
 In `edit/`, write the scene files and `edit.jsx`, modelled on the example for the style (copy its
-patterns; reuse props across styles, e.g. Night Flat's `Globe` sits well in Violet `VSpace`). Read
+patterns; reuse props across styles, e.g. Night Flat's `Globe` sits well in Violet `VSpace`). The
+library files (`lb-*.jsx`) are already in `edit/`: `import { Use, Backdrop } from "./lb-index.jsx"`. Read
 `references/engine-api.md` for the components and layout zones and `references/higgsedit-notes.md`
 before writing JSX: most build errors have a one-line fix there. Then:
 ```
