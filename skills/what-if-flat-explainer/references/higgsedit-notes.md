@@ -78,3 +78,11 @@ root frame is the 9th scene component. Inside it, count the children that the sc
 | the render is a blank colour | the build failed but `render` still ran on the old project. Always chain `higgsedit build edit.jsx && higgsedit render ...` |
 | "the animation would end at 30s but the node is only 1s long" | a static blur or rotation written as a long `from/to` must fit too: use two equal keyframes at 0 and 0.05 (`blur2`, `rot2` in grain.jsx) |
 | a looping opacity `repeat` overruns a short scene | only loop when `floor(dur / period) >= 2`; `repeat: 2` on a 3.4 s scene with a 2 s period fails |
+
+## More fixes (found while building the Dusk Anime kit)
+
+| symptom | fix |
+|---|---|
+| "text outside paragraph script Thai" on a label like "TIDES · แรงน้ำ…" | split it into script runs (`runs`/`MixText` in dusk.jsx), one text node per run, inside a `row` |
+| "chain ends at 3.6s but the node is only 2.5s long" inside a `Swap` | each Swap item lasts until the next item starts: build its scene for that length (`CITY(gone, …)`), not the whole scene's |
+| a font file from the system | `p.add("/usr/share/fonts/...")` works for any ttf/otf in the sandbox (C059 serif, DejaVu mono) |

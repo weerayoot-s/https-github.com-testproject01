@@ -228,3 +228,26 @@ See `grain-style.md` for the look and when to use what. Coordinates are canvas p
 - Scenes: use `VScene` / `Lv` / `Swap` from violet.jsx; every entrance works (dive, pullback, wipe,
   punch, portal, whip, dissolve, cut).
 - `nfaudio.py mix` accepts a silent voice file for a music + SFX only demo (it assumes a typical voice level).
+
+## Dusk Anime (`engine/dusk.jsx`)
+
+Fonts: `await loadDuskFonts(p)` after `loadFonts(p)`; fills `DF.serif` (C059 Bold, numbers) and
+`DF.mono` (DejaVu Sans Mono Bold, labels). Thai always falls back to Kanit (`TA`).
+
+- `D`: palette (sky0..sky3, horizon, cream, gold, grey, flare, fire0..3, cloud*, water*, ocean, land, atmo, city*, win).
+- `runs(s)`, `MixText({s, x, y, w, size, col, mono=true, justify, weight})`: one row of text nodes, one per script run.
+- `DuskSky({y=1100, seed, stars=90, dur, glowX=700, warm=1})`: gradient sky to the horizon at `y`, twinkling stars, horizon glow. Drawn 700 px past the screen.
+- `StreakClouds({rows=[[y, x, w], ...], seed, lit, drift, dur})`: long thin clouds lit from below.
+- `DCity({y, seed, x0, x1})`: skyline with lit windows (violet `Skyline`).
+- `Water({y, seed, rx, col})`: still water with ripple lines and a reflection column at `rx`.
+- `Flare({cx, cy, s, col, glow, dur, at})`: lens-flare star with cross rays.
+- `SpeedBurst({cx, cy, n, seed, dur, col})`: radial speed lines.
+- `Asteroid({cx, cy, r, seed})`, `Trail({hx, hy, deg=-135, len, w})`, `BowShock({cx, cy, r, deg})`.
+- `EarthLimb({cx=540, cy=2300, r=1500, seed, lights})`: the planet from orbit with atmosphere and city lights.
+- `Fireball({cx, cy, r, seed})`, `Mushroom({cx, by, s, seed})`, `Moon({cx, cy, r=110, seed, halo})`.
+- `BigNum({text, unit, sub, y=220, size=190, at, dur, x})`: huge cream serif number, smaller unit, mono `sub` (Thai/Latin mixed is fine).
+- `Callout({pts, label, sub, at, dur, size=34, col})`: a thin polyline that draws on from `pts[0]` (a dot) with the label at the end.
+- `DCap({words: [[text, t], ...], at, dur, y=1440, size=64, hi=[], w=920})`: karaoke line; words grey → white at `t`, indices in `hi` turn gold.
+
+Rules: a `Swap` item's subtree must be built for the item's own length; a mixed Thai/Latin label must
+go through `MixText` (or `BigNum`/`Callout`, which use it).

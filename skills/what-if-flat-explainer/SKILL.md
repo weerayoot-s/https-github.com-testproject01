@@ -1,11 +1,11 @@
 ---
 name: what-if-flat-explainer
-description: Make a vertical 9:16 Thai "ถ้า...?" What-if science explainer in a Higgsfield Content Factory flat style, Night Flat, Violet Flat or Grain Primary (medical / inside-the-body), from the user's Thai voice-over. Everything is drawn in code with higgsedit in the Higgsfield sandbox, so it costs zero generation credits. Night Flat is a night street under a big cratered moon with Phum (mint hoodie "Mr.OodDog"), an orange cat, Uncle Piak's noodle cart, big red pop numbers and Thai captions. Violet Flat is violet rooms (night bedroom with a 3:07 clock, sky-blue office), pink and lavender cell fields, brains, lens and portal zooms, round-head characters in pajamas or an indigo "Mr.OodDog" hoodie, small white-on-colour tags with leader lines and dark number boxes. Grain Primary is flat cobalt, yellow and red print-grain fields with peach anatomy that glows (gullet, stomach, gut villi, blood, body map, liver, kidneys), white pills, rod and spiky bacteria, and a camera that rides the pill through the body, with white navy-outlined captions. All three get tightened pauses, synth music + recorded SFX at -14 LUFS, and are saved to Higgsfield as a Content Factory result. Use this whenever the user asks for a Night Flat, Violet Flat or Grain Primary clip ("สไตล์ Night Flat", "สไตล์ Violet Flat", "Grain Primary", a screenshot of a style page), a medical or health explainer (where a pill or food goes in the body, how a drug or vaccine works), a What-if video such as "ถ้าโลกหมุนเร็วขึ้น 2 เท่า", sends a Lumina TTS voice file for such a clip, asks for a Thai What-if script with Lumina voice tags (@อารมณ์=...), or wants music/SFX, pauses or the style changed on one of these clips.
+description: Make a vertical 9:16 Thai "ถ้า...?" What-if science explainer in a Higgsfield Content Factory flat style, Night Flat, Violet Flat, Grain Primary (medical / inside-the-body) or Dusk Anime (space, disasters, "how big is it"), from the user's Thai voice-over. Everything is drawn in code with higgsedit in the Higgsfield sandbox, so it costs zero generation credits. Night Flat is a night street under a big cratered moon with Phum (mint hoodie "Mr.OodDog"), an orange cat, Uncle Piak's noodle cart, big red pop numbers and Thai captions. Violet Flat is violet rooms (night bedroom with a 3:07 clock, sky-blue office), pink and lavender cell fields, brains, lens and portal zooms, round-head characters in pajamas or an indigo "Mr.OodDog" hoodie, small white-on-colour tags with leader lines and dark number boxes. Grain Primary is flat cobalt, yellow and red print-grain fields with peach anatomy that glows (gullet, stomach, gut villi, blood, body map, liver, kidneys), white pills, rod and spiky bacteria, and a camera that rides the pill through the body, with white navy-outlined captions. Dusk Anime is a painted anime dusk sky (violet to peach, streak clouds lit from below, lens-flare stars) over a lit skyline and still water, with huge cream serif numbers, mono caps labels, thin leader-line callouts, Earth from orbit, meteors, flashes and fireballs, and karaoke captions with a gold key word. All four get tightened pauses, synth music + recorded SFX at -14 LUFS, and are saved to Higgsfield as a Content Factory result. Use this whenever the user asks for a Night Flat, Violet Flat, Grain Primary or Dusk Anime clip ("สไตล์ Night Flat", "สไตล์ Violet Flat", "Grain Primary", "Dusk Anime", a screenshot of a style page), a medical or health explainer (where a pill or food goes in the body, how a drug or vaccine works), a space or disaster what-if (an asteroid hits, the Moon disappears), a What-if video such as "ถ้าโลกหมุนเร็วขึ้น 2 เท่า", sends a Lumina TTS voice file for such a clip, asks for a Thai What-if script with Lumina voice tags (@อารมณ์=...), or wants music/SFX, pauses or the style changed on one of these clips.
 ---
 
-# What-if flat explainer (Night Flat + Violet Flat + Grain Primary)
+# What-if flat explainer (Night Flat + Violet Flat + Grain Primary + Dusk Anime)
 
-A vertical (1080×1920, 30 fps) Thai explainer in one of three Higgsfield Content Factory What-if
+A vertical (1080×1920, 30 fps) Thai explainer in one of four Higgsfield Content Factory What-if
 styles, built from code. The user's voice-over drives the timing. Every scene, character and label is
 drawn with the bundled higgsedit JSX engine. The music bed is synthesized and the SFX come from
 libraries already in the Higgsfield sandbox. No image, video or audio generation credits are used.
@@ -13,16 +13,16 @@ libraries already in the Higgsfield sandbox. No image, video or audio generation
 All styles share one pipeline (script → tighten → timings → scenes → music/SFX → render →
 register). Only the drawing kit and a few layout rules differ.
 
-| | Night Flat | Violet Flat | Grain Primary |
-|---|---|---|---|
-| look | indigo night street, huge cream moon, lit shophouses | deep violet rooms, pink/lavender cells, bokeh, glowing brain | flat cobalt / yellow / red print-grain fields, glowing peach anatomy |
-| cast | ภูมิ (mint hoodie `Mr.OodDog`), orange cat, ลุงเปี๊ยก | round-head ภูมิ in indigo `Mr.OodDog` hoodie or lavender pajamas | no characters: the pill (or food, germ, cell) is the hero |
-| text | big red PopBig + cream chips + Thai captions | word-by-word white Title, small colour Tags with leader lines, dark NumBox; no captions | white captions with a navy outline, key word yellow; navy/red end card |
-| moves | slow push, crossfades | camera always moves; portal, whip, zoom and dissolve entrances | camera rides the subject (`Cam`), cuts between colour fields, lens insets, dives |
-| fits | what-if about the world | what-if about the body / mind | medical, health, "where does it go" |
-| engine | `chars`, `set`, `props`, `scene`, `ui`, `captions` | `violet.jsx` (+ `ui` fonts, any `props` such as `Globe`) | `grain.jsx` (+ `VScene`, `Lv`, `Swap`, `Lens` from violet.jsx) |
-| preset_id | `f310baeb-c11e-4886-af40-0dc0297b6829` | `8836843e-9e18-4ff5-a674-69a59a1644d6` | `35b896b4-89af-4ad1-8e8a-32d1708067e2` |
-| proven on | `example/earth-spin-2x/` (73 s, 11 scenes) | `example/violet-demo/` (14 s, 3 scenes, same voice) | `example/grain-demo/` (19 s, 6 scenes, music + SFX, no voice yet) |
+| | Night Flat | Violet Flat | Grain Primary | Dusk Anime |
+|---|---|---|---|---|
+| look | indigo night street, huge cream moon, lit shophouses | deep violet rooms, pink/lavender cells, bokeh, glowing brain | flat cobalt / yellow / red print-grain fields, glowing peach anatomy | painted dusk sky violet → peach, streak clouds, lens flares, skyline over still water |
+| cast | ภูมิ (mint hoodie `Mr.OodDog`), orange cat, ลุงเปี๊ยก | round-head ภูมิ in indigo `Mr.OodDog` hoodie or lavender pajamas | no characters: the pill (or food, germ, cell) is the hero | none: the sky, the city, the planet and the number are the heroes |
+| text | big red PopBig + cream chips + Thai captions | word-by-word white Title, small colour Tags with leader lines, dark NumBox; no captions | white captions with a navy outline, key word yellow; navy/red end card | huge cream serif numbers + mono caps labels, thin callouts, karaoke captions (key word gold) |
+| moves | slow push, crossfades | camera always moves; portal, whip, zoom and dissolve entrances | camera rides the subject (`Cam`), cuts between colour fields, lens insets, dives | cuts, slow push-ins, speed-line bursts, white flashes; pullback/dive/punch fit too |
+| fits | what-if about the world | what-if about the body / mind | medical, health, "where does it go" | space, disasters, scale ("how far / how big / how strong") |
+| engine | `chars`, `set`, `props`, `scene`, `ui`, `captions` | `violet.jsx` (+ `ui` fonts, any `props` such as `Globe`) | `grain.jsx` (+ `VScene`, `Lv`, `Swap`, `Lens` from violet.jsx) | `dusk.jsx` (+ `VScene`, `Lv`, `Swap` from violet.jsx, `Flash`, `Grade` from fx.jsx) |
+| preset_id | `f310baeb-c11e-4886-af40-0dc0297b6829` | `8836843e-9e18-4ff5-a674-69a59a1644d6` | `35b896b4-89af-4ad1-8e8a-32d1708067e2` | `c43adbd5-e2db-4c99-9cfb-51befe289b55` |
+| proven on | `example/earth-spin-2x/` (73 s, 11 scenes) | `example/violet-demo/` (14 s, 3 scenes, same voice) | `example/grain-demo/` (19 s, 6 scenes, music + SFX, no voice yet) | `example/dusk-demo/` (16.6 s, 4 scenes, music + SFX, no voice yet) |
 
 **Hybrid Night × Violet:** if the user asks to mix the two, or wants transitions with depth and
 strong colour play, read `references/transitions-color.md`. Use Night Flat sets for everyday beats and
@@ -31,7 +31,7 @@ and `punch`, and change the `Grade` mood on each turn of the story. Proven on `e
 (register it with the preset of the style that dominates).
 
 **Choosing the style:** use the one the user names or shows (a screenshot of the style page counts).
-For medical and health topics default to Grain Primary. If they say none, ask once in one line; Night Flat was their first channel style. The two styles
+For medical and health topics default to Grain Primary; for space, disasters and scale default to Dusk Anime. If they say none, ask once in one line; Night Flat was their first channel style. The styles
 can share a topic and the same voice file, so a clip can be redone in the other style by redrawing
 only the scenes.
 
@@ -50,12 +50,15 @@ only the scenes.
 | `references/engine-api.md` | every component of both kits, their props and the frame layout zones |
 | `references/violet-style.md` | the Violet Flat study: shot list of the reference, palette, rules, what maps to which component |
 | `engine/grain.jsx` | Grain Primary: palette `G`, `GrainBG`, `Sparkles`, `Tube`, `Glowing`, `HeadSide`, `Stomach`, `Villi`, `BloodFlow`, `BodyMap`, `Liver`, `Kidneys`, `Pill`, `Blister`, `Rod`, `Spiky`, `GCap`, `GEnd`, `Cam`, `Move` |
+| `engine/dusk.jsx` | Dusk Anime: palette `D`, `loadDuskFonts`, `DuskSky`, `StreakClouds`, `DCity`, `Water`, `Flare`, `SpeedBurst`, `Asteroid`, `Trail`, `BowShock`, `EarthLimb`, `Fireball`, `Mushroom`, `Moon`, `BigNum`, `Callout`, `DCap`, `MixText` |
+| `references/dusk-style.md` | the Dusk Anime study: shot list, rules, Thai adaptation, component map |
 | `references/grain-style.md` | the Grain Primary study: shot list, rules, Thai adaptation, medical-fact rules, component map |
 | `engine/fx.jsx` | depth transitions (ZoomLink, Flyby) and colour play (MOODS, Grade, NightSweep, ColorWipe, Flash, Burst, Shockwave, SpeedLines) |
 | `references/transitions-color.md` | the study of depth zooms, colour moods and the hybrid rules |
 | `references/higgsedit-notes.md` | higgsedit essentials and every error hit so far, with fixes |
 | `example/earth-spin-2x/` | the full Night Flat clip: scenes, captions, edit.jsx, sfx_plan.json, script |
 | `example/grain-demo/` | Grain Primary: the paracetamol journey (gullet → stomach → villi/blood → body → liver/kidneys → end card), a component gallery and a full Lumina script for the 60 s version |
+| `example/dusk-demo/` | Dusk Anime: "ถ้าดวงจันทร์หายไป" (moon vanishes → pullback to orbit → dive to the tide line → moonless night), a component gallery and a Lumina script |
 | `example/hybrid-demo/` | Night × Violet: street → pullback → space → dive → office (night sweeps in) → colour wipe → punch |
 | `example/violet-demo/` | the Violet Flat demo (hook bedroom → portal to space → breakfast goes dark) and a gallery of every Violet component |
 
@@ -156,6 +159,16 @@ globe for speed and oceans, scale for weight, satellite and TV static, flood on 
 - Facts must be label-level and right; end a drug topic with "ถามแพทย์หรือเภสัชกร".
 - Draw backgrounds past the screen (`GrainBG over`, `Villi x0/x1`, wide `BloodFlow` areas) so a
   zoom portal never shows a rectangle.
+
+**Dusk Anime** (details in `references/dusk-style.md`):
+- Open and close on the dusk skyline over water; the change the what-if makes shows in that same
+  picture (the moon gone, a meteor, a flash).
+- One huge cream `BigNum` per beat, with the unit and a mono caps `sub`; point at things with thin
+  `Callout` lines. Never two big numbers on screen at once.
+- Karaoke `DCap` for every line (2-4 words per beat, one gold key word).
+- Saturated colour only for light events (`Flash`, `BowShock`, `Fireball`); the rest stays dusky.
+- Labels that mix Thai and Latin go through `MixText`; a `Swap` item's scene must be built for that
+  item's length (`CITY(gone, …)`, not the whole scene's).
 
 ### 5. Build the edit
 
