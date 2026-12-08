@@ -196,6 +196,8 @@ def mix(a):
     plan = json.load(open(a.plan)); N = int(SR * plan["end"]); cat = catalog()
     v = np.zeros(N); vy = load(a.voice)[:N]; v[:len(vy)] = vy
     gate = np.abs(v) > .02; vr = float(np.sqrt(np.mean(v[gate] ** 2))); vpk = float(np.max(np.abs(v)))
+    if not gate.any():  # silent / no voice-over (music + SFX demo): assume a typical voice level
+        gate[:] = False; vr, vpk = 0.08, 0.35
     m = music(plan, N) if plan.get("music", True) else np.zeros(N)
     if np.any(m):
         mg = np.abs(m) > 1e-4; m *= vr * 10 ** (plan.get("music_db", -9) / 20) / float(np.sqrt(np.mean(m[mg] ** 2)))

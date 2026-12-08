@@ -205,3 +205,26 @@ See `transitions-color.md` for when to use what.
   `ColorWipe({at, dur, cols, angle})`, `SpeedLines({at, dur, n, cols, dir})`,
   `Shockwave({cx, cy, at, dur, n, cols, r, grow, width})`, `Burst({cx, cy, n, cols, dur, spin, r, a})`,
   `Flyby({at, dur, n, kind, cols, out})`, `ZoomLink({outer, inner, f, S, dur, dir, bg, halo})`, `env(d, in, out)`, `smoothstep`.
+
+## grain.jsx: Grain Primary kit
+
+See `grain-style.md` for the look and when to use what. Coordinates are canvas pixels (1080×1920).
+- `G` palette (blue, yellow, red + D/L shades, peach, flesh, cream, navy, pill).
+- `GrainBG({col, seed, ghosts:"cells"|"rods"|null, dur, sparkle=14, over=700})`: the field, its
+  mottled blotches, print grain, specks and `Sparkles({n, seed, dur, area, col})`.
+- `Tube({pts, w=150, fill, edge, glow, specks})`: glowing tube along a smooth curve through `pts`.
+  `curve(p, pts)` is the open smooth path; `Glowing({d, fill, edge, w, glow})` gives any path the
+  outline + blurred halo.
+- Anatomy: `HeadSide({x, y, s})` (mouth at x+175·s, y), `Stomach({cx, cy, s, acid})` (gullet enters at
+  cx+160·s, cy-280·s), `Villi({y, n, x0, x1})`, `BloodCell`, `BloodFlow({n, dur, dx, area})`,
+  `BodyMap({cx, cy, s, vessels})` (heart ≈ cx+40, cy-60), `Liver({cx, cy, s})`, `Kidneys({cx, cy, s})`
+  (bladder at cy+600·s).
+- Medicine and bugs: `Pill({cx, cy, r, ring, deg})`, `Blister({x, y, cols, rows, gone, cell})`,
+  `Rod({cx, cy, len, w, deg, col})`, `Spiky({cx, cy, r, col, n, glow})`, `Turn({cx, cy, deg})`.
+- Text: `GCap({words:[[text, t], ...], at, dur, y=1180, size=78, hi})` (times scene-local; plain strings
+  use `step`), `GEnd({lines:[[text, colour], ...], at, dur, y, size, step})`, `GPop`.
+- Camera: `Cam({keys:[[t, scale, fx, fy], ...]})` keeps (fx, fy) at the screen centre at that scale;
+  `Move({keys:[[t, dx, dy], ...]})` moves a group. Put captions outside `Cam`.
+- Scenes: use `VScene` / `Lv` / `Swap` from violet.jsx; every entrance works (dive, pullback, wipe,
+  punch, portal, whip, dissolve, cut).
+- `nfaudio.py mix` accepts a silent voice file for a music + SFX only demo (it assumes a typical voice level).

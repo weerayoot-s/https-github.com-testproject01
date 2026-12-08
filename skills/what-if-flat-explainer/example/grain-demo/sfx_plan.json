@@ -1,0 +1,184 @@
+{
+ "end": 19.0,
+ "stop": 18.2,
+ "bpm": 104,
+ "music_db": -9,
+ "duck": 0.35,
+ "tense": [],
+ "fast": [
+  [
+   6.6,
+   12.8
+  ]
+ ],
+ "sparkles": [
+  0.0,
+  3.4,
+  6.6,
+  9.8,
+  12.8,
+  15.8
+ ],
+ "events": [
+  {
+   "t": 0.15,
+   "s": "pop/n06_neutral_popup",
+   "g": 0.45
+  },
+  {
+   "t": 0.6,
+   "s": "pop/mm10_classic_pop",
+   "g": 0.5,
+   "note": "1 tablet"
+  },
+  {
+   "t": 0.9,
+   "s": "whoosh/mm26_soft_sweep",
+   "g": 0.45,
+   "note": "gulp, ride down"
+  },
+  {
+   "t": 1.75,
+   "s": "pop/mm11_digital_pop",
+   "g": 0.4
+  },
+  {
+   "t": 2.15,
+   "s": "pop/mm11_digital_pop",
+   "g": 0.45
+  },
+  {
+   "t": 2.4,
+   "s": "whoosh/n10_soft_air_whoosh",
+   "g": 0.5
+  },
+  {
+   "t": 3.4,
+   "s": "whoosh/mm19_sharp_cut",
+   "g": 0.45,
+   "note": "cut to stomach"
+  },
+  {
+   "t": 3.55,
+   "s": "pop/n06_neutral_popup",
+   "g": 0.4
+  },
+  {
+   "t": 4.6,
+   "s": "impact/mm41_small_stamp",
+   "g": 0.45,
+   "note": "pill lands"
+  },
+  {
+   "t": 5.2,
+   "s": "synth:water_rush",
+   "g": 0.3,
+   "d": 1.0,
+   "note": "coating melts"
+  },
+  {
+   "t": 5.25,
+   "s": "pop/mm10_classic_pop",
+   "g": 0.45
+  },
+  {
+   "t": 5.4,
+   "s": "synth:wind",
+   "g": 0.3,
+   "d": 1.2
+  },
+  {
+   "t": 5.4,
+   "s": "whoosh/n10_soft_air_whoosh",
+   "g": 0.55,
+   "note": "dive"
+  },
+  {
+   "t": 7.0,
+   "s": "pop/n06_neutral_popup",
+   "g": 0.4
+  },
+  {
+   "t": 7.4,
+   "s": "synth:water_amb",
+   "g": 0.25,
+   "d": 2.4
+  },
+  {
+   "t": 8.2,
+   "s": "pop/mm11_digital_pop",
+   "g": 0.45
+  },
+  {
+   "t": 8.6,
+   "s": "whoosh/mm26_soft_sweep",
+   "g": 0.55,
+   "note": "pullback"
+  },
+  {
+   "t": 8.6,
+   "s": "synth:wind",
+   "g": 0.28,
+   "d": 1.2
+  },
+  {
+   "t": 10.3,
+   "s": "pop/n06_neutral_popup",
+   "g": 0.4
+  },
+  {
+   "t": 10.6,
+   "s": "synth:ding",
+   "g": 0.3
+  },
+  {
+   "t": 11.5,
+   "s": "impact/mm41_small_stamp",
+   "g": 0.5,
+   "note": "30-60 min"
+  },
+  {
+   "t": 12.45,
+   "s": "whoosh/mm19_sharp_cut",
+   "g": 0.55,
+   "note": "colour wipe"
+  },
+  {
+   "t": 13.0,
+   "s": "pop/mm10_classic_pop",
+   "g": 0.45
+  },
+  {
+   "t": 13.3,
+   "s": "pop/mm11_digital_pop",
+   "g": 0.4
+  },
+  {
+   "t": 14.4,
+   "s": "pop/mm10_classic_pop",
+   "g": 0.45
+  },
+  {
+   "t": 14.7,
+   "s": "synth:water_rush",
+   "g": 0.3,
+   "d": 0.9
+  },
+  {
+   "t": 15.6,
+   "s": "whoosh/n10_soft_air_whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 16.1,
+   "s": "pop/n06_neutral_popup",
+   "g": 0.45
+  },
+  {
+   "t": 16.7,
+   "s": "impact/ar11_plate_impact_01",
+   "g": 0.6,
+   "note": "4,000 mg"
+  }
+ ]
+}

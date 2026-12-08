@@ -76,3 +76,5 @@ root frame is the 9th scene component. Inside it, count the children that the sc
 | a mask wipe stops halfway | `maskWidth` grows around the mask's own centre, so the right edge sits at `x + width/2`. Animate to twice the reach |
 | "stops[0].opacity must be a number from 0 to 1" | a strength multiplier pushed an opacity over 1: clamp it (`c01` in fx.jsx) |
 | the render is a blank colour | the build failed but `render` still ran on the old project. Always chain `higgsedit build edit.jsx && higgsedit render ...` |
+| "the animation would end at 30s but the node is only 1s long" | a static blur or rotation written as a long `from/to` must fit too: use two equal keyframes at 0 and 0.05 (`blur2`, `rot2` in grain.jsx) |
+| a looping opacity `repeat` overruns a short scene | only loop when `floor(dur / period) >= 2`; `repeat: 2` on a 3.4 s scene with a 2 s period fails |
